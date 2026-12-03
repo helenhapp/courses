@@ -1,0 +1,1930 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Навчальні матеріали" />
+
+    <link rel="icon" type="image/svg+xml" href="../media/icons/carambola.svg" />
+
+    <title>English Lesson 24</title>
+
+    <script>
+      const savedTheme = localStorage.getItem("lms_theme") || "light";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+
+      const hljsThemeLink =
+        savedTheme === "dark"
+          ? "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
+          : "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css";
+
+      document.head.insertAdjacentHTML(
+        "beforeend",
+        `<link id="hljs-theme" rel="stylesheet" href="${hljsThemeLink}" />`,
+      );
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Tektur:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"
+    ></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css"
+    />
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"
+    ></script>
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/xml/xml.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/htmlmixed/htmlmixed.min.js"
+    ></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css"
+    />
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"
+    ></script>
+
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"
+    ></script>
+
+    <link rel="stylesheet" href="../style.css?v=14.0" />
+    <script src="../script.js?v=14.0" defer></script>
+  </head>
+
+  <body>
+    <!-- transition curtain -->
+    <div class="transition-curtain"></div>
+
+    <!-- top-bar -->
+    <div id="nav-container">
+      <nav class="top-bar">
+        <div class="logo-container">
+          <img
+            src="../media/icons/carambola.svg"
+            alt="Logo"
+            class="site-logo"
+          />
+        </div>
+
+        <div class="top-bar__controls">
+          <button
+            id="translator-toggle-btn"
+            class="top-bar-btn"
+            type="button"
+            title="Translator"
+            aria-expanded="false"
+          >
+            🌍 <span class="btn-label">Translator</span>
+          </button>
+
+          <button
+            id="notes-toggle-btn"
+            class="top-bar-btn"
+            type="button"
+            title="Lesson Notes"
+            aria-expanded="false"
+          >
+            📝 <span class="btn-label">Notes</span>
+          </button>
+
+          <label class="toggle-switch" aria-label="Перемикач теми">
+            <input type="checkbox" id="theme-checkbox" />
+            <span class="slider">
+              <span class="icon sun"
+                ><img src="../media/icons/stars.svg"
+              /></span>
+              <span class="icon moon"
+                ><img src="../media/icons/moon.svg"
+              /></span>
+            </span>
+          </label>
+          <button
+            id="dyslexia-mode-btn"
+            class="wide-toggle"
+            title="Шрифт для дислектиків"
+          >
+            Aa
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- 🌍 TRANSLATOR POP-UP -->
+    <div id="translator-popup" class="top-popup" hidden>
+      <div class="top-popup__header">
+        <h4>🌍 Translator</h4>
+        <button type="button" class="top-popup__close" aria-label="Close">
+          ✕
+        </button>
+      </div>
+
+      <div
+        class="translator-module"
+        data-source-lang="en"
+        data-target-lang="uk"
+      >
+        <div class="translator-lang-labels">
+          <span class="lang-source">Англійська</span>
+          <button type="button" class="swap-lang-btn" title="Swap languages">
+            ⇄
+          </button>
+          <span class="lang-target">Українська</span>
+        </div>
+
+        <div class="translator-inputs">
+          <input
+            type="text"
+            class="translator-input"
+            placeholder="Type a word..."
+          />
+          <button type="button" class="translate-btn">Translate</button>
+        </div>
+
+        <div class="translator-output" style="display: none"></div>
+      </div>
+    </div>
+
+    <!-- 📝 NOTES POP-UP -->
+    <div id="notes-popup" class="top-popup" hidden>
+      <div class="top-popup__header">
+        <h4>📝 Lesson Notes</h4>
+        <div class="top-popup__actions">
+          <span id="notes-status" class="notes-status">Saved</span>
+          <button type="button" class="top-popup__close" aria-label="Close">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <textarea
+        id="lesson-notes-textarea"
+        class="notes-textarea"
+        placeholder="Write your notes here... They are saved automatically."
+      ></textarea>
+    </div>
+
+    <!-- lesson header -->
+    <header>
+      <div class="title-container">
+        <h1 id="lesson-title">English: 24</h1>
+      </div>
+
+      <p class="topic">must / have to / should</p>
+
+      <hr class="pretty-divider" />
+    </header>
+
+    <!-- lesson content -->
+    <main>
+      <!-- tab buttons -->
+      <div class="tabs-nav">
+        <button class="tab-btn active" data-target="part-1">Vocabulary</button>
+        <button class="tab-btn" data-target="part-2">Grammar</button>
+        <button class="tab-btn" data-target="part-3">
+          Reading &amp; Speaking
+        </button>
+        <!-- <button class="tab-btn" data-target="part-4">Homework</button> -->
+      </div>
+
+      <!-- 🍓 PART 1: VOCABULARY -->
+      <section id="part-1" class="lesson-wrapper tab-content active show">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/strawberry.svg"
+                class="star"
+                alt="strawberry"
+              />
+              <span>Vocabulary</span>
+            </h2>
+          </div>
+
+          <div class="lesson-content">
+            <p>
+              <span class="bold">Target words:</span>
+              <span class="accent-string gloss" data-tr="самотній">lonely</span>
+              ·
+              <span class="accent-string gloss" data-tr="дозволений, дозволено"
+                >allowed</span
+              >
+              ·
+              <span class="accent-string gloss" data-tr="обирати, вибирати"
+                >choose</span
+              >
+              ·
+              <span
+                class="accent-string gloss"
+                data-tr="схвалений, затверджений"
+                >approved</span
+              >
+              ·
+              <span class="accent-string gloss" data-tr="захищати"
+                >protect</span
+              >
+              ·
+              <span class="accent-string gloss" data-tr="безглуздий, дурнуватий"
+                >silly</span
+              >
+              ·
+              <span class="accent-string gloss" data-tr="штраф">fine</span>
+            </p>
+            <h4>A. True or False? Defend</h4>
+            <p class="task-description">
+              Прочитай кожне речення вголос. Скажи <strong>True</strong> чи
+              <strong>False</strong>. Якщо <em>False</em> — виправ речення, щоб
+              воно стало правдивим.
+            </p>
+            <ol style="line-height: 2">
+              <li>
+                A <span class="bold">lonely</span> person has lots of friends
+                around and feels great.
+              </li>
+              <li>
+                If something is <span class="bold">allowed</span>, you can’t do
+                it.
+              </li>
+              <li>
+                When you <span class="bold">choose</span> something, you
+                <span class="gloss" data-tr="обирати">pick</span> the thing you
+                want.
+              </li>
+              <li>
+                An <span class="bold">approved</span> document is a document
+                that is
+                <span class="gloss" data-tr="офіційно">officially</span>
+                <span class="gloss" data-tr="прийнятий, схвалений"
+                  >accepted</span
+                >.
+              </li>
+              <li>
+                If you <span class="bold">protect</span> someone, you put them
+                in <span class="gloss" data-tr="небезпека">danger</span>.
+              </li>
+              <li>
+                A <span class="bold">silly</span> idea is a very clever idea.
+              </li>
+              <li>
+                A <span class="bold">fine</span> is money you pay when you
+                <span class="gloss" data-tr="порушуєш правило"
+                  >break a rule</span
+                >.
+              </li>
+            </ol>
+            <h4>B. Explain</h4>
+            <p class="task-description">
+              Обери три слова зі списку і поясни їх
+              <strong>англійською</strong>, не називаючи саме слово. Викладач
+              має здогадатися, яке це слово.
+            </p>
+            <div class="callout2" style="margin-bottom: 16px">
+              <p style="margin: 0">
+                <span class="bold">Фрази-підказки:</span>
+                <span class="italic"
+                  >It's a person / a thing / a place that… · You use it to… ·
+                  It's when… · It's the opposite of… · For example…</span
+                >
+              </p>
+            </div>
+
+            <h4>C. Read aloud (British)</h4>
+            <p class="task-description">
+              Прочитай слова вголос за транскрипцією.
+            </p>
+            <div class="tablecontainer">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Word</th>
+                    <th>Transcription</th>
+                    <th>Word</th>
+                    <th>Transcription</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <span class="bold gloss" data-tr="морська свинка"
+                        >guinea pig</span
+                      >
+                    </td>
+                    <td><span class="accent-string">/ˈɡɪni pɪɡ/</span></td>
+                    <td>
+                      <span class="bold gloss" data-tr="Швейцарія"
+                        >Switzerland</span
+                      >
+                    </td>
+                    <td><span class="accent-string">/ˈswɪtsələnd/</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="bold gloss" data-tr="звичайний"
+                        >ordinary</span
+                      >
+                    </td>
+                    <td><span class="accent-string">/ˈɔːdnri/</span></td>
+                    <td>
+                      <span class="bold gloss" data-tr="Данія">Denmark</span>
+                    </td>
+                    <td><span class="accent-string">/ˈdenmɑːk/</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="bold gloss" data-tr="жувальна гумка, жуйка"
+                        >chewing gum</span
+                      >
+                    </td>
+                    <td><span class="accent-string">/ˈtʃuːɪŋ ɡʌm/</span></td>
+                    <td>
+                      <span class="bold gloss" data-tr="Сардинія"
+                        >Sardinia</span
+                      >
+                    </td>
+                    <td><span class="accent-string">/sɑːˈdɪniə/</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="bold gloss" data-tr="компаньйон, товариш"
+                        >companion</span
+                      >
+                    </td>
+                    <td><span class="accent-string">/kəmˈpæniən/</span></td>
+                    <td>
+                      <span class="bold gloss" data-tr="Сінгапур"
+                        >Singapore</span
+                      >
+                    </td>
+                    <td><span class="accent-string">/ˌsɪŋəˈpɔː/</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="bold gloss" data-tr="соціальний, товариський"
+                        >social</span
+                      >
+                    </td>
+                    <td><span class="accent-string">/ˈsəʊʃl/</span></td>
+                    <td>
+                      <span class="bold gloss" data-tr="італійський, італієць"
+                        >Italian</span
+                      >
+                    </td>
+                    <td><span class="accent-string">/ɪˈtæliən/</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="bold gloss" data-tr="дозвіл"
+                        >permission</span
+                      >
+                    </td>
+                    <td><span class="accent-string">/pəˈmɪʃn/</span></td>
+                    <td>
+                      <span class="bold gloss" data-tr="Азія">Asia</span>
+                    </td>
+                    <td><span class="accent-string">/ˈeɪʒə/</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="bold gloss" data-tr="схвалений, затверджений"
+                        >approved</span
+                      >
+                    </td>
+                    <td><span class="accent-string">/əˈpruːvd/</span></td>
+                    <td>
+                      <span class="bold gloss" data-tr="острів">island</span>
+                    </td>
+                    <td><span class="accent-string">/ˈaɪlənd/</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="bold gloss" data-tr="вважати, розглядати"
+                        >consider</span
+                      >
+                    </td>
+                    <td><span class="accent-string">/kənˈsɪdə/</span></td>
+                    <td>
+                      <span class="bold gloss" data-tr="природа">nature</span>
+                    </td>
+                    <td><span class="accent-string">/ˈneɪtʃə/</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <textarea
+              id="l24r-v-notes"
+              class="test-textarea"
+              placeholder="Vocabulary &amp; pronunciation notes..."
+            ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 🍉 PART 2: GRAMMAR -->
+      <section id="part-2" class="lesson-wrapper tab-content">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/watermelon.svg"
+                class="star"
+                alt="watermelon"
+              />
+              <span>Grammar</span>
+            </h2>
+          </div>
+
+          <div class="lesson-content">
+            <!-- ===================== BLOCK 1 ===================== -->
+            <h3 id="g-block-1">
+              Блок 1. <em>must / have to</em>: обов'язок, заборона, "не
+              обов'язково"
+            </h3>
+
+            <!-- Exercise 1: Notice (before Theory) -->
+            <details class="task" name="l24">
+              <summary><h4>Exercise 1. Notice</h4></summary>
+              <div>
+                <p>Прочитай правила однієї мовної школи:</p>
+                <ul style="list-style-type: square">
+                  <li>
+                    You <span class="bold">must</span> be on time for every
+                    lesson.
+                  </li>
+                  <li>
+                    You <span class="bold">mustn't</span> eat or drink near the
+                    computers — you can break them.
+                  </li>
+                  <li>
+                    You <span class="bold">don't have to</span> bring a
+                    <span class="gloss" data-tr="словник">dictionary</span> — we
+                    have free ones in class.
+                  </li>
+                  <li>
+                    You <span class="bold">have to</span> speak English during
+                    the lesson.
+                  </li>
+                </ul>
+                <p>
+                  Розсортуй виділені конструкції усно у 3 групи за значенням:
+                </p>
+                <ol style="line-height: 2">
+                  <li><span class="bold">обов'язково</span> (немає вибору);</li>
+                  <li><span class="bold">заборонено / небезпечно</span>;</li>
+                  <li>
+                    <span class="bold">не обов'язково</span> (можна, але не
+                    треба).
+                  </li>
+                </ol>
+                <p>
+                  Подивись на дієслово після кожної конструкції: де є
+                  <span class="bold">to</span>, а де його немає?
+                </p>
+
+                <textarea
+                  id="l24r-ex1"
+                  class="test-textarea"
+                  placeholder="Teacher notes / mistakes..."
+                ></textarea>
+              </div>
+            </details>
+
+            <h4>Theory</h4>
+
+            <p>
+              І <span class="bold">must</span>, і
+              <span class="bold">have to</span> перекладаються як
+              <span class="accent">"повинен / мусити / треба"</span> — коли є
+              обов'язок і вибору немає.
+            </p>
+
+            <p>
+              <span class="bold">У чому різниця між must і have to?</span> У
+              ствердженні (+) вони дуже схожі (у звичайній розмові їх часто
+              можна взаємозамінювати), але мають різний відтінок:
+            </p>
+            <ul style="list-style-type: square">
+              <li>
+                <span class="bold">must</span> —
+                <span class="bold">особисте рішення</span> (я сам(а) вважаю, що
+                це важливо) або <span class="bold">офіційне правило</span> на
+                табличці чи в законі:<br />
+                <span class="italic"
+                  >I <span class="bold">must</span> buy a gift for my
+                  friend.</span
+                >
+                <span class="small"
+                  >(Я мушу купити подарунок другу — це моє рішення.)</span
+                ><br />
+                <span class="italic"
+                  >Students <span class="bold">must</span> follow the
+                  rules.</span
+                >
+                <span class="small"
+                  >(Учні повинні дотримуватися правил — офіційне правило.)</span
+                >
+              </li>
+              <li>
+                <span class="bold">have to</span> —
+                <span class="bold">зовнішня вимога або обставини</span> (цього
+                вимагає школа, батьки, розклад чи ситуація):<br />
+                <span class="italic"
+                  >Every student <span class="bold">has to</span> pass this
+                  test.</span
+                >
+                <span class="small"
+                  >(Кожен учень має скласти цей тест — такі вимоги
+                  школи/вчителя.)</span
+                ><br />
+                <span class="italic"
+                  >I <span class="bold">have to</span> wake up at 7 a.m. on
+                  Mondays.</span
+                >
+                <span class="small"
+                  >(Мені доводиться прокидатися о 7-й — бо такий розклад.)</span
+                >
+              </li>
+            </ul>
+
+            <p>
+              А от у <span class="bold">запереченні (–)</span> їхні значення
+              стають зовсім різними:
+            </p>
+
+            <div class="tablecontainer">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Значення і переклад</th>
+                    <th>Формула</th>
+                    <th>Приклади</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <span class="bold">Обов'язок (+)</span><br />
+                      <span class="small">повинен / мусить / треба</span>
+                    </td>
+                    <td>
+                      Subject + <span class="bold">must</span> + V1<br />
+                      Subject + <span class="bold">have / has to</span> + V1
+                    </td>
+                    <td>
+                      Students <span class="bold">must follow</span> the
+                      rules.<br />
+                      <span class="small"
+                        >(Учні повинні дотримуватися правил.)</span
+                      ><br />
+                      Every student <span class="bold">has to pass</span> a
+                      test.<br />
+                      <span class="small">(Кожен учень має скласти тест.)</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="bold">Заборона (–)</span><br />
+                      <span class="small">не можна / заборонено</span>
+                    </td>
+                    <td>
+                      Subject + <span class="bold">mustn't</span> + V1<br />
+                      <span class="small">(mustn't = must not)</span>
+                    </td>
+                    <td>
+                      You
+                      <span class="bold"
+                        >mustn't
+                        <span class="gloss" data-tr="торкатися"
+                          >touch</span
+                        ></span
+                      >
+                      this button.<br />
+                      <span class="small"
+                        >(Тобі не можна торкатися цієї кнопки.)</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="bold">Не обов'язково (–)</span><br />
+                      <span class="small">не обов'язково / не треба</span>
+                    </td>
+                    <td>
+                      Subject +
+                      <span class="bold">don't / doesn't have to</span> + V1
+                    </td>
+                    <td>
+                      They
+                      <span class="bold">don't have to bring</span> food.<br />
+                      <span class="small"
+                        >(Їм не обов'язково приносити їжу.)</span
+                      ><br />
+                      She <span class="bold">doesn't have to wear</span> a
+                      <span class="gloss" data-tr="форма">uniform</span>.<br />
+                      <span class="small"
+                        >(Їй не треба носити форму — але можна, якщо
+                        хоче.)</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="bold">Питання (?)</span><br />
+                      <span class="small">Чи треба / чи повинен…?</span>
+                    </td>
+                    <td>
+                      <span class="bold">Do / Does</span> + Subject +
+                      <span class="bold">have to</span> + V1?
+                    </td>
+                    <td>
+                      <span class="bold">Do</span> students
+                      <span class="bold">have to</span> wear a uniform?<br />
+                      <span class="small"
+                        >(Учням треба носити форму?) — Yes, they
+                        <span class="bold">do</span>. / No, they
+                        <span class="bold">don't</span>.</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout2" style="margin: 18px 0">
+              <p style="margin: 0">
+                <span class="bold">mustn't ≠ don't have to</span>
+              </p>
+            </div>
+
+            <p><span class="bold">Як правильно будувати речення:</span></p>
+            <ul style="list-style-type: square">
+              <li>
+                <span class="bold">must / mustn't</span> — не змінюється за
+                особами (немає <em>-s</em> для <em>he / she / it</em>), а після
+                нього одразу йде V1 <span class="bold">без to</span>: ✗
+                <span class="italic">He musts go</span>, ✗
+                <span class="italic">He must to go</span>.
+              </li>
+              <li>
+                <span class="bold">have to</span> — поводиться як звичайне
+                дієслово в Present Simple: для <em>he / she / it</em> стає
+                <span class="bold">has to</span>, а заперечення та питання
+                утворює з <span class="bold">do / does</span>.
+              </li>
+              <li>
+                Для питань про обов'язок зазвичай використовуємо саме
+                <span class="bold">Do / Does … have to?</span> (не
+                <em>Do you must…?</em> і не <em>You don't must…</em>).
+              </li>
+              <li>
+                <span class="bold">Вимова:</span>
+                <span class="bold">must</span>
+                <span class="accent-string">/mʌst/</span>,
+                <span class="bold">mustn't</span>
+                <span class="accent-string">/ˈmʌsnt/</span> (<em>t</em> не
+                вимовляємо), <span class="bold">have to</span>
+                <span class="accent-string">/ˈhæftə/</span>,
+                <span class="bold">has to</span>
+                <span class="accent-string">/ˈhæstə/</span>.
+              </li>
+            </ul>
+
+            <!-- Exercises 2–4 -->
+            <details class="task" name="l24">
+              <summary><h4>Exercises 2–4 (Block 1)</h4></summary>
+              <div>
+                <p class="bold">Exercise 2. Retrieve (по пам'яті)</p>
+                <p>Закрий теорію вище і розкажи своїми словами:</p>
+                <ol type="a" style="line-height: 2">
+                  <li>що йде після <em>must</em> і після <em>have to</em>;</li>
+                  <li>
+                    як утворити питання і заперечення "не обов'язково" з
+                    <em>have to</em>;
+                  </li>
+                  <li>
+                    різницю між <em>mustn't</em> і <em>don't have to</em> (з
+                    власними прикладами).
+                  </li>
+                </ol>
+                <textarea
+                  id="l24r-ex2"
+                  class="test-textarea"
+                  placeholder="a) ..."
+                ></textarea>
+
+                <p class="bold" style="margin-top: 25px">
+                  Exercise 3. Decide: Rule or choice?
+                </p>
+                <p>
+                  Для кожної ситуації скажи
+                  <span class="bold">одне речення</span> з
+                  <em>have to / must / mustn't / don't have to</em> і назви
+                  значення одним словом:
+                  <span class="bold"
+                    >обов'язково / заборонено / не обов'язково</span
+                  >.
+                </p>
+
+                <div class="tablecontainer">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th style="width: 45px">#</th>
+                        <th>Situation</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><span class="bold">1</span></td>
+                        <td>In a library: shout</td>
+                      </tr>
+                      <tr>
+                        <td><span class="bold">2</span></td>
+                        <td>
+                          On a motorbike: wear a
+                          <span class="gloss" data-tr="шолом">helmet</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><span class="bold">3</span></td>
+                        <td>At home: wear a helmet</td>
+                      </tr>
+                      <tr>
+                        <td><span class="bold">4</span></td>
+                        <td>
+                          At the airport: show your
+                          <span class="gloss" data-tr="паспорт">passport</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><span class="bold">5</span></td>
+                        <td>
+                          In an online shop: pay by card
+                          <span class="small">(you can also pay cash)</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><span class="bold">6</span></td>
+                        <td>
+                          In a lab: touch the red button
+                          <span class="small">(it's dangerous!)</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><span class="bold">7</span></td>
+                        <td>On Sunday: go to school</td>
+                      </tr>
+                      <tr>
+                        <td><span class="bold">8</span></td>
+                        <td>
+                          On a plane:
+                          <span
+                            class="gloss"
+                            data-tr="пристебнути ремінь безпеки"
+                            >fasten your seat belt</span
+                          >
+                          during
+                          <span class="gloss" data-tr="зліт (літака)"
+                            >take-off</span
+                          >
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <textarea
+                  id="l24r-ex3"
+                  class="test-textarea"
+                  placeholder="1. ..."
+                ></textarea>
+
+                <p class="bold" style="margin-top: 25px">
+                  Exercise 4. Translate (UA → EN)
+                </p>
+                <ol style="line-height: 2">
+                  <li>
+                    Туристи повинні дотримуватися місцевих (local) правил.
+                  </li>
+                  <li>Тобі не можна тут паркуватися.</li>
+                  <li>Тобі не обов'язково приходити рано.</li>
+                  <li>Їй треба купувати квиток?</li>
+                  <li>Мені не треба рано вставати — сьогодні вихідний.</li>
+                  <li>Дітям не можна дивитися цей фільм.</li>
+                </ol>
+                <textarea
+                  id="l24r-ex4"
+                  class="test-textarea"
+                  placeholder="1. ..."
+                ></textarea>
+              </div>
+            </details>
+
+            <hr />
+
+            <!-- ===================== BLOCK 2 ===================== -->
+            <h3 id="g-block-2">Блок 2. <em>should / shouldn't</em>: порада</h3>
+
+            <!-- Exercise 5: Notice (before Theory) -->
+            <details class="task" name="l24">
+              <summary><h4>Exercise 5. Notice</h4></summary>
+              <div>
+                <p>Прочитай речення, які друг каже перед іспитом:</p>
+                <ul style="list-style-type: square">
+                  <li>
+                    You <span class="bold">should</span>
+                    <span class="gloss" data-tr="висипатися"
+                      >get enough sleep</span
+                    >
+                    before the test.
+                  </li>
+                  <li>
+                    You <span class="bold">shouldn't</span> study all night —
+                    your brain needs a rest.
+                  </li>
+                  <li>
+                    I think you <span class="bold">should</span> read every
+                    question
+                    <span class="gloss" data-tr="уважно">carefully</span>.
+                  </li>
+                </ul>
+                <ol type="a" style="line-height: 2">
+                  <li>
+                    Подивись на дієслова після <em>should / shouldn't</em>: чи є
+                    перед ними <em>to</em> або якісь закінчення?
+                  </li>
+                  <li>Це обов'язок чи порада? Як ти це зрозуміла?</li>
+                  <li>
+                    Порівняй:
+                    <span class="italic"
+                      >You <span class="bold">have to</span> talk to the
+                      teacher.</span
+                    >
+                    і
+                    <span class="italic"
+                      >You <span class="bold">should</span> talk to the
+                      teacher.</span
+                    >
+                    У чому різниця за значенням?
+                  </li>
+                </ol>
+                <textarea
+                  id="l24r-ex5"
+                  class="test-textarea"
+                  placeholder="Teacher notes / mistakes..."
+                ></textarea>
+              </div>
+            </details>
+
+            <h4>Theory</h4>
+            <p>
+              <span class="bold">should</span> перекладається як
+              <span class="accent">"варто / слід / краще (зробити)"</span>, а
+              <span class="bold">shouldn't</span> —
+              <span class="accent">"не варто / краще не (робити)"</span>. Це
+              порада або гарна ідея, але остаточний вибір завжди залишається за
+              людиною.
+            </p>
+
+            <div class="tablecontainer">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Значення і переклад</th>
+                    <th>Формула</th>
+                    <th>Приклади</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <span class="bold">Порада (+)</span><br />
+                      <span class="small">варто / слід</span>
+                    </td>
+                    <td>Subject + <span class="bold">should</span> + V1</td>
+                    <td>
+                      You <span class="bold">should learn</span> a few local
+                      words.<br />
+                      <span class="small"
+                        >(Тобі варто вивчити кілька місцевих слів.)</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="bold">Порада (–)</span><br />
+                      <span class="small">не варто / краще не</span>
+                    </td>
+                    <td>
+                      Subject + <span class="bold">shouldn't</span> + V1<br />
+                      <span class="small">(shouldn't = should not)</span>
+                    </td>
+                    <td>
+                      You <span class="bold">shouldn't go</span> to bed so
+                      late.<br />
+                      <span class="small"
+                        >(Тобі не варто лягати спати так пізно.)</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="bold">Питання (?)</span><br />
+                      <span class="small">Чи варто мені…?</span>
+                    </td>
+                    <td><span class="bold">Should</span> + Subject + V1?</td>
+                    <td>
+                      <span class="bold">Should</span> I learn another
+                      language?<br />
+                      <span class="small"
+                        >(Мені варто вивчити ще одну мову?) — Yes, you
+                        <span class="bold">should</span>. / No, you
+                        <span class="bold">shouldn't</span>.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="bold">М'яка порада</span><br />
+                      <span class="small">Я (не) думаю, що варто…</span>
+                    </td>
+                    <td>
+                      <span class="bold">I think you should…</span> /<br />
+                      <span class="bold">I don't think you should…</span>
+                    </td>
+                    <td>
+                      I think you should rest more.<br />
+                      <span class="small"
+                        >(Думаю, тобі варто більше відпочивати.)</span
+                      ><br />
+                      I <span class="bold">don't think</span> you should go
+                      there.<br />
+                      <span class="small"
+                        >(Не думаю, що тобі варто туди йти. Заперечення ставимо
+                        до <em>think</em>.)</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p><span class="bold">Як правильно будувати й розрізняти:</span></p>
+            <ul style="list-style-type: square">
+              <li>
+                <span class="bold">Форма:</span> <em>should</em> однакове для
+                всіх осіб (без <em>-s</em>), після нього йде V1
+                <span class="bold">без to</span>, а в питаннях
+                <span class="bold">не потрібен do / does</span>: ✗
+                <span class="italic">He shoulds go</span>, ✗
+                <span class="italic">You should to go</span>, ✗
+                <span class="italic">Do I should go?</span>
+              </li>
+              <li>
+                <span class="bold">should vs must / have to:</span>
+                <em>should</em> = гарна ідея, але вибір є.
+                <em>must / have to</em> = обов'язок, вибору немає.
+              </li>
+              <li>
+                <span class="bold">Do I have to…? ≠ Should I…?</span><br />
+                <span class="italic">Do I have to read this book?</span> = чи це
+                обов'язково (за програмою)?<br />
+                <span class="italic">Should I read this book?</span> = чи варто
+                її прочитати (чи вона цікава)?
+              </li>
+              <li>
+                <span class="bold">Вимова:</span>
+                <span class="bold">should</span>
+                <span class="accent-string">/ʃʊd/</span>,
+                <span class="bold">shouldn't</span>
+                <span class="accent-string">/ˈʃʊdnt/</span> (<em>l</em> не
+                вимовляємо).
+              </li>
+            </ul>
+
+            <div class="callout2" style="margin: 18px 0">
+              <p style="margin-top: 0">
+                <span class="bold">Інші способи говорити про правила:</span>
+              </p>
+              <ul style="list-style-type: square; margin-bottom: 0">
+                <li>
+                  <span class="bold">be (not) allowed to</span> + V1 — (не)
+                  дозволено.<br />
+                  <span class="italic"
+                    >You aren't allowed to take photos here.</span
+                  >
+                  <span class="small">(Тут не дозволено фотографувати.)</span>
+                </li>
+                <li>
+                  <span class="bold">be not supposed to</span> + V1 — не
+                  годиться / не мали б (правило є, але його інколи
+                  порушують).<br />
+                  <span class="italic"
+                    >You aren't supposed to use your phone in class.</span
+                  >
+                  <span class="small"
+                    >(На уроці не годиться користуватися телефоном.)</span
+                  >
+                </li>
+                <li>
+                  <span class="bold">can't</span> + V1 — не можна (м'якший
+                  розмовний синонім <em>mustn't</em>).<br />
+                  <span class="italic">You can't park here.</span>
+                  <span class="small">(Тут не можна паркуватися.)</span>
+                </li>
+              </ul>
+            </div>
+
+            <p class="bold">Modal meter (від "проти" до "за"):</p>
+            <p class="bold">Modal meter (від "проти" до "за"):</p>
+            <div class="tablecontainer">
+              <table>
+                <thead>
+                  <tr>
+                    <th>⛔ mustn't</th>
+                    <th>🙁 shouldn't</th>
+                    <th>⚪ don't have to</th>
+                    <th>💡 could</th>
+                    <th>👍 should</th>
+                    <th>✅ must / have to</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>заборонено, небезпечно</td>
+                    <td>краще не робити</td>
+                    <td>можна, але не обов'язково</td>
+                    <td>можна спробувати (варіант)</td>
+                    <td>краще зробити</td>
+                    <td>обов'язково</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      You <span class="bold">mustn't</span> wear a jacket here,
+                      it's too hot.
+                    </td>
+                    <td>
+                      You <span class="bold">shouldn't</span> wear a jacket —
+                      it's warm.
+                    </td>
+                    <td>
+                      You <span class="bold">don't have to</span> wear a jacket.
+                    </td>
+                    <td>You <span class="bold">could</span> wear a jacket.</td>
+                    <td>
+                      You <span class="bold">should</span> wear a jacket — it's
+                      windy.
+                    </td>
+                    <td>
+                      You <span class="bold">must / have to</span> wear a
+                      jacket.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Exercises 6–7 -->
+            <details class="task" name="l24">
+              <summary><h4>Exercises 6–7 (Block 2)</h4></summary>
+              <div>
+                <p class="bold">Exercise 6. Retrieve &amp; Meter game</p>
+                <p>
+                  <span class="bold">6a. Retrieve:</span> закрий теорію: як
+                  утворити питання з <em>should</em>? Чим
+                  <em>should</em> відрізняється від <em>have to</em>?
+                </p>
+                <p>
+                  <span class="bold">6b. Meter game:</span> для кожного речення
+                  скажи, яке його місце на шкалі (⛔ 🙁 ⚪ 💡 👍 ✅), і
+                  перефразуй його за підказкою в дужках.
+                </p>
+                <ol style="line-height: 2">
+                  <li>
+                    You must wear a helmet.
+                    <span class="small">(→ слабше: порада)</span>
+                  </li>
+                  <li>
+                    You should drink more water.
+                    <span class="small">(→ сильніше: обов'язок)</span>
+                  </li>
+                  <li>
+                    You mustn't touch that
+                    <span class="gloss" data-tr="дріт">wire</span>.
+                    <span class="small">(→ слабше: не варто)</span>
+                  </li>
+                  <li>
+                    You don't have to wait for me.
+                    <span class="small">(→ слабше: не варто)</span>
+                  </li>
+                  <li>
+                    You could read a book instead.
+                    <span class="small">(→ сильніше: варто)</span>
+                  </li>
+                  <li>
+                    You shouldn't stay up too late.
+                    <span class="small">(→ сильніше: заборона)</span>
+                  </li>
+                </ol>
+                <textarea
+                  id="l24r-ex6"
+                  class="test-textarea"
+                  placeholder="6a) ... 6b) ..."
+                ></textarea>
+
+                <p class="bold" style="margin-top: 25px">
+                  Exercise 7. Translate (UA → EN)
+                </p>
+                <ol style="line-height: 2">
+                  <li>Тобі варто більше відпочивати.</li>
+                  <li>
+                    Тобі не варто їсти так багато
+                    <span class="gloss" data-tr="sweets">солодкого</span>.
+                  </li>
+                  <li>Мені варто вивчати іншу мову?</li>
+                  <li>
+                    Що нам робити?
+                    <span class="small">(використай <em>should</em>)</span>
+                  </li>
+                  <li>Я не думаю, що тобі варто туди йти.</li>
+                </ol>
+                <textarea
+                  id="l24r-ex7"
+                  class="test-textarea"
+                  placeholder="1. ..."
+                ></textarea>
+              </div>
+            </details>
+
+            <hr />
+
+            <!-- ===================== BLOCK 3 ===================== -->
+            <h3 id="g-block-3">
+              Блок 3. <em>had to</em> — обов'язок у минулому
+            </h3>
+
+            <h4>Theory</h4>
+            <p>
+              У <span class="bold">must</span> немає форми минулого часу. Щоб
+              сказати про обов'язок у минулому
+              <span class="accent">("мусив / довелося / треба було")</span>,
+              завжди використовуємо <span class="bold">had to</span>
+              <span class="small"
+                >(так само, як для <em>can</em> у майбутньому ми брали
+                <em>will be able to</em>)</span
+              >. Зручно, що <span class="bold">had to</span> однакове для всіх
+              осіб (<em>I, you, he, she, they…</em>).
+            </p>
+
+            <div class="tablecontainer">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Значення і переклад</th>
+                    <th>Формула</th>
+                    <th>Приклади</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <span class="bold">Обов'язок (+)</span><br />
+                      <span class="small">мусив / довелося / треба було</span>
+                    </td>
+                    <td>Subject + <span class="bold">had to</span> + V1</td>
+                    <td>
+                      Yesterday the guide
+                      <span class="bold">had to change</span> the plan.<br />
+                      <span class="small"
+                        >(Учора гіду довелося змінити план.)</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="bold">Не обов'язково (–)</span><br />
+                      <span class="small">не треба було / не мусили</span>
+                    </td>
+                    <td>
+                      Subject + <span class="bold">didn't have to</span> + V1
+                    </td>
+                    <td>
+                      Last week they
+                      <span class="bold">didn't have to wear</span>
+                      uniforms.<br />
+                      <span class="small"
+                        >(Минулого тижня їм не треба було носити форму.)</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="bold">Питання (?)</span><br />
+                      <span class="small">Чи треба було / чи довелося…?</span>
+                    </td>
+                    <td>
+                      <span class="bold">Did</span> + Subject +
+                      <span class="bold">have to</span> + V1?
+                    </td>
+                    <td>
+                      <span class="bold">Did</span> you
+                      <span class="bold">have to</span> wake up early?<br />
+                      <span class="small"
+                        >(Тобі довелося рано прокидатися?) — Yes, I
+                        <span class="bold">did</span>. / No, I
+                        <span class="bold">didn't</span>.</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout2" style="margin: 18px 0">
+              <p style="margin-top: 0">
+                <span class="bold">⚠️ Пам'ятай про did!</span>
+              </p>
+              <p style="margin-bottom: 8px">
+                У запереченні та питанні минулий час забирає на себе
+                <span class="bold">did / didn't</span>, тому повертаємо
+                <span class="bold">have to</span> (не <em>had to</em>):<br />
+                ✓
+                <span class="italic"
+                  >They <span class="bold">didn't have to</span> wait.</span
+                >
+                / ✗ <span class="italic">They didn't had to wait.</span><br />
+                ✓
+                <span class="italic"
+                  ><span class="bold">Did</span> she
+                  <span class="bold">have to</span> go?</span
+                >
+                / ✗ <span class="italic">Did she had to go?</span>
+              </p>
+              <p class="small" style="margin-bottom: 0">
+                💡 А як сказати "не можна було" в минулому? Замість
+                <em>mustn't</em> кажуть <span class="bold">couldn't</span> або
+                <span class="bold">wasn't / weren't allowed to</span> (<em
+                  >We couldn't take photos there</em
+                >).
+              </p>
+            </div>
+
+            <details class="task" name="l24">
+              <summary><h4>Exercise 8. Time machine</h4></summary>
+              <div>
+                <p>Перенеси речення в минуле, використовуючи слова в дужках:</p>
+                <ol style="line-height: 2">
+                  <li>
+                    The guide has to wake up at 6 a.m. (<em>yesterday</em>)
+                  </li>
+                  <li>
+                    She must finish her project today. (<em>yesterday</em>)
+                  </li>
+                  <li>He doesn't have to cook today. (<em>yesterday</em>)</li>
+                  <li>Do they have to wear uniforms? (<em>last week</em>)</li>
+                  <li>
+                    We don't have to pay for the tickets. (<em>last month</em>)
+                  </li>
+                </ol>
+                <textarea
+                  id="l24r-ex8"
+                  class="test-textarea"
+                  placeholder="1. ..."
+                ></textarea>
+              </div>
+            </details>
+
+            <!-- exercise 9 -->
+            <details class="task" name="l24">
+              <summary><h4>Exercise 9. Mixed review</h4></summary>
+              <div>
+                <p>
+                  Заповни пропуски правильною формою з трьох блоків:
+                  <span class="bold"
+                    >must, have to, mustn't, don't have to, should, shouldn't,
+                    had to, didn't have to</span
+                  >. Звертай увагу на <span class="bold">час</span> (теперішній
+                  чи минулий) та <span class="bold">особу</span> (<em
+                    >he / she / it</em
+                  >).
+                </p>
+                <ol>
+                  <li>
+                    Yesterday I missed the bus, so I
+                    <input
+                      type="text"
+                      id="l24r-ex9-1"
+                      class="test-input"
+                      style="width: 175px"
+                      autocomplete="off"
+                    />
+                    walk to school.
+                  </li>
+                  <li>
+                    You
+                    <input
+                      type="text"
+                      id="l24r-ex9-2"
+                      class="test-input"
+                      style="width: 175px"
+                      autocomplete="off"
+                    />
+                    take photos in this museum — look at the red sign!
+                  </li>
+                  <li>
+                    It's a really interesting book. I think you
+                    <input
+                      type="text"
+                      id="l24r-ex9-3"
+                      class="test-input"
+                      style="width: 175px"
+                      autocomplete="off"
+                    />
+                    read it!
+                  </li>
+                  <li>
+                    Tomorrow is Saturday, so Mia
+                    <input
+                      type="text"
+                      id="l24r-ex9-4"
+                      class="test-input"
+                      style="width: 175px"
+                      autocomplete="off"
+                    />
+                    wake up early.
+                  </li>
+                  <li>
+                    You
+                    <input
+                      type="text"
+                      id="l24r-ex9-5"
+                      class="test-input"
+                      style="width: 175px"
+                      autocomplete="off"
+                    />
+                    watch scary films before bed — you won't sleep well.
+                  </li>
+                  <li>
+                    Last Sunday we
+                    <input
+                      type="text"
+                      id="l24r-ex9-6"
+                      class="test-input"
+                      style="width: 175px"
+                      autocomplete="off"
+                    />
+                    cook because Grandma invited us to dinner.
+                  </li>
+                  <li>
+                    <input
+                      type="text"
+                      id="l24r-ex9-7a"
+                      class="test-input"
+                      autocomplete="off"
+                    />
+                    we
+                    <input
+                      type="text"
+                      id="l24r-ex9-7b"
+                      class="test-input"
+                      autocomplete="off"
+                    />
+                    bring our laptops tomorrow, or can we leave them at home?
+                  </li>
+                  <li>
+                    <input
+                      type="text"
+                      id="l24r-ex9-8"
+                      class="test-input"
+                      autocomplete="off"
+                    />
+                    I take an umbrella? It looks cloudy outside.
+                  </li>
+                  <li>
+                    <input
+                      type="text"
+                      id="l24r-ex9-9a"
+                      class="test-input"
+                      autocomplete="off"
+                    />
+                    you
+                    <input
+                      type="text"
+                      id="l24r-ex9-9b"
+                      class="test-input"
+                      autocomplete="off"
+                    />
+                    wait a long time at the airport yesterday?
+                  </li>
+                  <li>
+                    Every
+                    <span class="gloss" data-tr="пасажир">passenger</span>
+                    <input
+                      type="text"
+                      id="l24r-ex9-10"
+                      class="test-input"
+                      style="width: 175px"
+                      autocomplete="off"
+                    />
+                    show their ticket before getting on the train.
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 🍇 PART 3: READING & SPEAKING -->
+      <section id="part-3" class="lesson-wrapper tab-content">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img src="../media/icons/grapes.svg" class="star" alt="grapes" />
+              <span>Reading &amp; Speaking</span>
+            </h2>
+          </div>
+
+          <div class="lesson-content">
+            <h3 id="l24-reading">Reading</h3>
+            <div class="callout2" style="margin-bottom: 20px">
+              <h4 style="margin: 0">Unusual Rules Around the World</h4>
+              <p>
+                Every day we follow some rules and most of them
+                <span class="gloss" data-tr="здаються">seem</span> normal to us
+                because we know them well. But when people learn about life in
+                other countries, some local rules can
+                <span class="gloss" data-tr="здаватися, звучати">sound</span>
+                <span class="gloss" data-tr="дивними">strange</span> or funny to
+                them. <span class="gloss" data-tr="однак">However</span>, many
+                of them have a good reason. Here are a few examples.
+              </p>
+              <p>
+                In Switzerland,
+                <span class="gloss" data-tr="морські свинки">guinea pigs</span>
+                are popular pets, but
+                <span class="gloss" data-tr="власники">owners</span> aren't
+                allowed to keep just one of them. People
+                <span class="gloss" data-tr="вважають">consider</span> them
+                social animals and think that a single guinea pig can feel
+                <span class="gloss" data-tr="самотньою">lonely</span>, so it
+                must have a
+                <span class="gloss" data-tr="компаньйон, друг">companion</span>.
+              </p>
+              <p>
+                In Denmark, parents have to
+                <span class="gloss" data-tr="обирати">choose</span> their baby's
+                first name from an
+                <span class="gloss" data-tr="затвердженого списку"
+                  >approved list</span
+                >
+                or ask for
+                <span class="gloss" data-tr="дозвіл">permission</span> to use a
+                new one. For example, Benji and Molli are
+                <span class="gloss" data-tr="прийняті, дозволені">accepted</span
+                >, but Monkey and Pluto aren't. This helps to
+                <span class="gloss" data-tr="захистити">protect</span> children
+                from names that could cause them problems.
+              </p>
+              <p>
+                On the Italian
+                <span class="gloss" data-tr="острові">island</span> of Sardinia,
+                <span class="gloss" data-tr="відвідувачі">visitors</span>
+                mustn't take sand or
+                <span class="gloss" data-tr="мушлі">shells</span> home from the
+                beach. If many people do this, it
+                <span class="gloss" data-tr="шкодить">damages</span>
+                <span class="gloss" data-tr="природі">nature</span>, so those
+                who break the rule can get a big
+                <span class="gloss" data-tr="штраф">fine</span>.
+              </p>
+              <p>
+                In Singapore, a small country in Asia, ordinary shops aren't
+                allowed to sell chewing gum because some people used to
+                <span class="gloss" data-tr="приклеювати">stick</span> it on
+                <span class="gloss" data-tr="ліфти">lifts</span> and train
+                doors.
+              </p>
+              <p style="margin-bottom: 0">
+                Tourists don't have to know every
+                <span class="gloss" data-tr="закон">law</span> in the world, but
+                they should check local rules before a trip. And people
+                shouldn't call a rule
+                <span class="gloss" data-tr="дурним, безглуздим">silly</span>
+                before they know why it exists.
+              </p>
+            </div>
+
+            <h4>Questions</h4>
+            <ol>
+              <li>
+                Why aren't people in Switzerland allowed to keep just one guinea
+                pig?
+              </li>
+              <li>
+                What do parents in Denmark have to do when they choose a name?
+                Why?
+              </li>
+              <li>Why mustn't tourists take sand or shells from Sardinia?</li>
+              <li>Why can't ordinary shops in Singapore sell chewing gum?</li>
+              <li>Which rule do you think is the most useful? Why?</li>
+            </ol>
+            <textarea
+              id="l24r-q-notes"
+              class="test-textarea"
+              placeholder="Teacher notes / corrections..."
+            ></textarea>
+
+            <h3 id="s-stage-1">Stage 1. A Day in the Life</h3>
+            <p class="task-description">
+              Обери персонажа з таблиці і склади про нього
+              <span class="bold">4 речення</span>: що він/вона зазвичай
+              <span class="bold">has to</span>,
+              <span class="bold">mustn't</span>,
+              <span class="bold">doesn't have to</span> робити — і що йому/їй
+              <span class="bold">had to</span> зробити вчора.
+            </p>
+
+            <div class="tablecontainer">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width: 170px">Character</th>
+                    <th>Usual day</th>
+                    <th>Yesterday's problem</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <span class="bold">Alex</span><br />
+                      <span class="small"
+                        >(<span class="gloss" data-tr="бібліотекар"
+                          >librarian</span
+                        >)</span
+                      >
+                    </td>
+                    <td>works in a quiet city library</td>
+                    <td>the library computer broke</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="bold">Chloe</span><br />
+                      <span class="small"
+                        >(<span class="gloss" data-tr="пекар">baker</span
+                        >)</span
+                      >
+                    </td>
+                    <td>
+                      bakes bread and cakes in a small
+                      <span class="gloss" data-tr="пекарня">bakery</span>
+                    </td>
+                    <td>there was no milk left in the morning</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="bold">Ben</span><br />
+                      <span class="small">(cat café worker)</span>
+                    </td>
+                    <td>looks after 12 friendly cats in a café</td>
+                    <td>
+                      one cat jumped onto a very high
+                      <span class="gloss" data-tr="полиця">shelf</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout2" style="margin: 16px 0">
+              <p style="margin: 0">
+                <span class="bold">Example:</span>
+                <span class="italic"
+                  >Alex has to keep the library quiet. He mustn't lose the
+                  books. He doesn't have to wear a uniform. Yesterday he had to
+                  write everything in a notebook.</span
+                >
+              </p>
+            </div>
+
+            <hr />
+
+            <h3 id="s-stage-2">Stage 2. Help the Characters!</h3>
+            <p class="task-description">
+              Звернися до кожного з персонажів (<span class="bold">You…</span>)
+              і повідом їм <span class="bold">1 правило</span> (<em
+                >have to / mustn't / don't have to</em
+              >) та <span class="bold">1 пораду</span> (<em
+                >should / shouldn't</em
+              >).
+            </p>
+
+            <div class="tablecontainer">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width: 90px">Who</th>
+                    <th>Situation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="bold">Emma</span></td>
+                    <td>
+                      "I'm going on a 10-hour train trip to another city
+                      tomorrow. It's my first long trip!"
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">Max</span></td>
+                    <td>
+                      "I have a big maths test tomorrow, and it's already 11
+                      p.m."
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">Lily</span></td>
+                    <td>
+                      "I want to get a big dog, but I live in a small flat and
+                      I'm busy all day."
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">Sam</span></td>
+                    <td>
+                      "The film starts in 5 minutes, and I'm still running to
+                      the cinema!"
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">Noah</span></td>
+                    <td>
+                      "I'm baking a birthday cake for the first time. I'm not
+                      sure how to start!"
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout2" style="margin: 16px 0">
+              <p style="margin: 0">
+                <span class="bold">Useful phrases:</span>
+                <span class="italic"
+                  >You have to… · You mustn't… · You don't have to… · I think
+                  you should… · You shouldn't…</span
+                >
+              </p>
+            </div>
+
+            <hr />
+
+            <h3 id="s-stage-3">Stage 3. Welcome to Carambola Island!</h3>
+            <p>
+              Уяви, що ти керуєш <span class="bold">островом відпочинку</span>.
+              Склади коротку пам'ятку для гостей і поясни,
+              <span class="bold">чому</span> ці правила потрібні.
+            </p>
+
+            <h4>Island card</h4>
+            <div class="tablecontainer">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width: 170px">Fact</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="bold">Beaches</span></td>
+                    <td>
+                      very clean, with
+                      <span class="gloss" data-tr="морські черепахи"
+                        >sea turtles</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">Transport</span></td>
+                    <td>
+                      <span class="gloss" data-tr="велосипеди">bicycles</span>
+                      only (no cars)
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">Animals</span></td>
+                    <td>
+                      hundreds of
+                      <span class="gloss" data-tr="привітні">friendly</span>
+                      cats
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">Food</span></td>
+                    <td>free breakfast and dinner every day</td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">Activities</span></td>
+                    <td>
+                      swimming,
+                      <span class="gloss" data-tr="малювання">painting</span>,
+                      board games,
+                      <span class="gloss" data-tr="спостереження за зірками"
+                        >stargazing</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              <span class="bold">Правила острова:</span> придумай
+              <span class="bold">5 правил</span> для гостей (використай
+              <em>have to / must</em>, <em>mustn't</em>,
+              <em>don't have to</em> та <em>should</em>) і додай
+              <span class="bold">because…</span>
+            </p>
+
+            <textarea
+              id="l24r-s-notes"
+              class="test-textarea"
+              placeholder="Speaking notes..."
+            ></textarea>
+
+            <hr />
+
+            <h3 id="s-wrap-up">Wrap-up: Brain dump</h3>
+            <ol style="line-height: 2">
+              <li>
+                Скажи по одному реченню з <span class="bold">must</span>,
+                <span class="bold">mustn't</span>,
+                <span class="bold">don't have to</span>,
+                <span class="bold">should</span>.
+                <span class="bold">had to</span>.
+              </li>
+              <li>
+                Поясни одним реченням: <em>mustn't</em> ≠
+                <em>don't have to</em>.
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 🍊 PART 4: HOMEWORK -->
+      <section id="part-4" class="lesson-wrapper tab-content">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/orange.svg"
+                class="star"
+                alt="an orange"
+              />
+              <span>Homework</span>
+            </h2>
+          </div>
+
+          <div class="lesson-content">
+            <h3>Homework</h3>
+
+            <p>
+              Вивчи теорію і на початку наступного уроку своїми словами поясни
+              (з кількома прикладами):
+            </p>
+            <ol style="line-height: 2">
+              <li>
+                різницю між <span class="bold">mustn't</span> і
+                <span class="bold">don't have to</span>;
+              </li>
+              <li>
+                різницю між <span class="bold">must / have to</span> і
+                <span class="bold">should</span>;
+              </li>
+              <li>як сказати про обов'язок у минулому.</li>
+            </ol>
+
+            <div class="callout2" style="margin-bottom: 18px">
+              <p style="margin: 0">
+                <span class="bold">(Необов'язково)</span> Придумай 4 правила для
+                будь-якого місця (зоопарк, басейн, музей…): 1 з
+                <span class="bold">must / have to</span>, 1 з
+                <span class="bold">mustn't</span>, 1 з
+                <span class="bold">don't have to</span>, 1 з
+                <span class="bold">should</span>. Розкажи їх усно.
+              </p>
+            </div>
+
+            <textarea
+              id="l24r-hw-text"
+              class="test-textarea"
+              placeholder="..."
+            ></textarea>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>🌷 🍓 🌿 Made by Olena Hapchyna 🌿 🍓 🌷</p>
+
+      <div class="footer-credits">
+        <span
+          >Fruit icons by
+          <a
+            href="https://www.svgrepo.com/collection/fruits-vectors/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >An Nguyen</a
+          ></span
+        >
+        |
+        <a href="../credits.html" target="_blank">Credits &amp; Licenses</a>
+      </div>
+    </footer>
+
+    <button
+      id="scrollToTopBtn"
+      class="scroll-to-top"
+      aria-label="Scroll to top"
+    >
+      <img src="../media/icons/apple.svg" />
+    </button>
+
+    <dialog id="clear-confirm-dialog" class="custom-dialog">
+      <div class="dialog-content">
+        <h3>⚠️ Attention!</h3>
+        <p>Do you really want to delete ALL your answers and start over?</p>
+        <div class="dialog-actions">
+          <button type="button" id="dialog-cancel-btn">No</button>
+          <button type="button" id="dialog-confirm-btn">Yes, delete</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      document.querySelectorAll(".gloss").forEach(function (el) {
+        var pill = document.createElement("span");
+        pill.className = "tr-pill";
+        pill.textContent = el.getAttribute("data-tr");
+        el.insertAdjacentElement("afterend", pill);
+        function toggle() {
+          pill.classList.toggle("show");
+        }
+        el.addEventListener("click", toggle);
+        el.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+      });
+
+      document.addEventListener("click", (event) => {
+        const word = event.target.closest(".reveal");
+        if (word) {
+          word.classList.toggle("revealed");
+        }
+      });
+    </script>
+  </body>
+</html>
