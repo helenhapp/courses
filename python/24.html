@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Навчальні матеріали з Python" />
+
+    <link rel="icon" type="image/svg+xml" href="../media/icons/carambola.svg" />
+
+    <title>Python Lesson 24</title>
+
+    <script>
+      const savedTheme = localStorage.getItem("lms_theme") || "light";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+
+      const hljsThemeLink =
+        savedTheme === "dark"
+          ? "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
+          : "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css";
+
+      document.head.insertAdjacentHTML(
+        "beforeend",
+        `<link id="hljs-theme" rel="stylesheet" href="${hljsThemeLink}" />`,
+      );
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Tektur:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"
+    ></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css"
+    />
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"
+    ></script>
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/xml/xml.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/htmlmixed/htmlmixed.min.js"
+    ></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css"
+    />
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"
+    ></script>
+
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"
+    ></script>
+
+    <link rel="stylesheet" href="../style.css?v=10.0" />
+    <script src="../script.js?v=10.0" defer></script>
+  </head>
+
+  <body>
+    <!-- transition curtain -->
+    <div class="transition-curtain"></div>
+
+    <!-- top-bar -->
+    <div id="nav-container">
+      <nav class="top-bar">
+        <div class="logo-container">
+          <img
+            src="../media/icons/carambola.svg"
+            alt="Logo"
+            class="site-logo"
+          />
+        </div>
+
+        <div class="top-bar__controls">
+          <label class="toggle-switch" aria-label="Перемикач теми">
+            <input type="checkbox" id="theme-checkbox" />
+            <span class="slider">
+              <span class="icon sun"
+                ><img src="../media/icons/stars.svg"
+              /></span>
+              <span class="icon moon"
+                ><img src="../media/icons/moon.svg"
+              /></span>
+            </span>
+          </label>
+          <button
+            id="dyslexia-mode-btn"
+            class="wide-toggle"
+            title="Шрифт для дислектиків"
+          >
+            Aa
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- lesson header -->
+    <header>
+      <div class="title-container"><h1 id="lesson-title">Python: 24</h1></div>
+      <p class="topic">ООП: класи, об'єкти, методи</p>
+      <hr class="pretty-divider" />
+    </header>
+
+    <main>
+      <div class="tabs-nav">
+        <button class="tab-btn active" data-target="part-1">
+          Клас і об'єкт
+        </button>
+        <button class="tab-btn" data-target="part-2">Конструктор</button>
+        <button class="tab-btn" data-target="part-3">Методи</button>
+        <button class="tab-btn" data-target="part-4">Нові об'єкти</button>
+      </div>
+
+      <!-- 🍓 PART 1 -->
+      <section id="part-1" class="lesson-wrapper tab-content active show">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/strawberry.svg"
+                class="star"
+                alt="strawberry"
+              /><span>Клас і об'єкт</span>
+            </h2>
+          </div>
+          <div class="lesson-content">
+            <h3 id="p1-intro">Про що цей урок</h3>
+            <p>
+              До цього ми зберігали дані в змінних, списках і словниках, а дії
+              виконували функціями. Сьогодні ми вивчимо інший спосіб
+              організувати програму —
+              <span class="bold">об'єктно-орієнтоване програмування (ООП)</span
+              >. Теорію ми розбиратимемо на прикладі книжок, а в завданнях
+              створимо власний набір математичних класів: точки, прямокутники,
+              дроби й трикутники. Усе пишемо в одному файлі
+              <span class="accent-string">geometry.py</span>.
+            </p>
+
+            <hr />
+
+            <h3 id="p1-why">1. Яку проблему розв'язує ООП</h3>
+            <p>
+              Опишемо книжку словником і напишемо функцію, яка щось із нею
+              робить:
+            </p>
+            <pre><code class="language-python">book = {"title": "Emma", "author": "Jane Austen", "pages": 474}
+
+def info(book):
+    return f"{book['title']} by {book['author']}"</code></pre>
+            <p>
+              Це працює, але дані (<span class="accent-string">book</span>) і
+              дії з ними (<span class="accent-string">info</span>) живуть
+              окремо. Коли програма росте, виникають проблеми: функцію можна
+              викликати з невідповідним словником, у словнику можна забути ключ,
+              а десятки функцій важко відстежувати. ООП пропонує зберігати
+              <span class="bold"
+                >дані та дії, що з ними пов'язані, в одному місці</span
+              >.
+            </p>
+
+            <hr />
+
+            <h3 id="p1-class">2. Клас і об'єкт</h3>
+            <p>
+              Уяви креслення будинку й самі будинки. Креслення описує, як має
+              виглядати будинок, але жити в ньому не можна. За одним кресленням
+              можна збудувати багато будинків, і кожен буде окремим.
+            </p>
+            <ul style="list-style-type: square">
+              <li>
+                <span class="accent">Клас</span> — "креслення": опис того, які
+                дані й дії матимуть створені за ним речі.
+              </li>
+              <li>
+                <span class="accent">Об'єкт</span> (екземпляр класу) — конкретна
+                річ, створена за цим кресленням.
+              </li>
+              <li>
+                <span class="accent">Атрибут</span> — змінна, що належить
+                конкретному об'єкту.
+              </li>
+            </ul>
+            <p>Найпростіший клас виглядає так:</p>
+            <pre><code class="language-python">class Book:
+    pass</code></pre>
+            <p>
+              Слово <span class="accent-string">class</span> починає опис класу,
+              назву класу пишуть з великої літери, а
+              <span class="accent-string">pass</span> означає "тіло порожнє,
+              нічого описувати поки що не будемо".
+            </p>
+
+            <hr />
+
+            <h3 id="p1-objects">3. Створення об'єктів і атрибути</h3>
+            <p>
+              Щоб створити об'єкт, викликаємо клас так, ніби це функція.
+              Атрибути додаємо через крапку:
+            </p>
+            <pre><code class="language-python">b1 = Book()
+b2 = Book()
+
+b1.title = "Emma"
+b1.pages = 474
+b2.title = "Persuasion"
+b2.pages = 249
+
+print(b1.title, b1.pages)    # Emma 474
+print(b2.title, b2.pages)    # Persuasion 249
+print(type(b1))              # &lt;class '__main__.Book'&gt;</code></pre>
+            <p>
+              Зверни увагу: <span class="accent-string">b1</span> і
+              <span class="accent-string">b2</span> — два
+              <span class="bold">різні, незалежні</span> об'єкти. Якщо змінити
+              <span class="accent-string">b1.pages</span>, то
+              <span class="accent-string">b2.pages</span> залишиться без змін.
+              Слова <span class="accent-string">title</span> і
+              <span class="accent-string">pages</span> тут — атрибути.
+            </p>
+
+            <hr />
+
+            <h3 id="p1-task">Завдання</h3>
+
+            <!-- task 1 -->
+            <details class="task" name="l24-p1">
+              <summary><h4>Завдання 1: Точки на площині</h4></summary>
+              <div>
+                <ol>
+                  <li>
+                    Створи файл <span class="accent-string">geometry.py</span> і
+                    порожній клас
+                    <span class="accent-string">Point</span> (точка на
+                    координатній площині).
+                  </li>
+                  <li>
+                    Створи два об'єкти й задай їм атрибути
+                    <span class="accent-string">x</span> та
+                    <span class="accent-string">y</span>: перша точка
+                    <span class="accent-string">(1, 2)</span>, друга
+                    <span class="accent-string">(4, 6)</span>.
+                  </li>
+                  <li>Виведи координати обох точок у форматі як нижче.</li>
+                  <li>
+                    Зміни координату <span class="accent-string">x</span> першої
+                    точки й переконайся, що друга точка не змінилася.
+                  </li>
+                </ol>
+                <details class="answer">
+                  <summary>💡 Підказка</summary>
+                  <p>
+                    Об'єкт створюється викликом класу:
+                    <span class="accent-string">p1 = Point()</span>. Атрибути
+                    додають через крапку:
+                    <span class="accent-string">p1.x = 1</span>. Для виведення
+                    зручно використати f-рядок:
+                    <span class="accent-string">f"({p1.x}, {p1.y})"</span>.
+                  </p>
+                </details>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <pre style="margin-bottom: 0"><code class="markdown">(1, 2)
+(4, 6)</code></pre>
+                </details>
+              </div>
+            </details>
+
+            <!-- task 2 -->
+            <details class="task" name="l24-p1">
+              <summary><h4>Завдання 2: Відстань вручну</h4></summary>
+              <div>
+                <ol>
+                  <li>
+                    Використовуючи точки із завдання 1, обчисли відстань між
+                    ними за формулою
+                    <span class="accent-string"
+                      >√((x₂ − x₁)² + (y₂ − y₁)²)</span
+                    >
+                    (функція <span class="accent-string">math.sqrt</span>).
+                  </li>
+                  <li>
+                    Запиши цю відстань в одному рядку коду, звертаючись до
+                    атрибутів через крапку.
+                  </li>
+                  <li>
+                    Поміркуй: що довелося б робити, якби треба було обчислювати
+                    відстань між десятьма різними парами точок?
+                  </li>
+                </ol>
+                <details class="answer">
+                  <summary>💡 Підказка</summary>
+                  <p>
+                    Різниця координат:
+                    <span class="accent-string">p2.x - p1.x</span>. Піднести до
+                    квадрата можна через
+                    <span class="accent-string">** 2</span>, а корінь знайти
+                    через
+                    <span class="accent-string">math.sqrt(...)</span> (потрібен
+                    <span class="accent-string">import math</span>). Усю формулу
+                    можна записати в один рядок.
+                  </p>
+                </details>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <p>(якщо закоментувати пункт 4 із завдання 1)</p>
+                  <pre
+                    style="margin-bottom: 0"
+                  ><code class="markdown">5.0</code></pre>
+                </details>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 🍉 PART 2 -->
+      <section id="part-2" class="lesson-wrapper tab-content">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/watermelon.svg"
+                class="star"
+                alt="watermelon"
+              /><span>Конструктор __init__</span>
+            </h2>
+          </div>
+          <div class="lesson-content">
+            <h3 id="p2-problem">1. Навіщо потрібен конструктор</h3>
+            <p>
+              У попередній частині ми додавали атрибути вручну після створення.
+              Це незручно, а ще легко щось забути: об'єкт без потрібного
+              атрибута зламає програму під час звернення до нього. Було б краще,
+              щоб об'єкт <span class="bold">одразу</span> створювався з усіма
+              потрібними даними. Для цього в класі є спеціальний метод
+              <span class="accent-string">__init__</span> —
+              <span class="accent">конструктор</span>.
+            </p>
+
+            <hr />
+
+            <h3 id="p2-init">2. Як працює __init__ і self</h3>
+            <pre><code class="language-python">class Book:
+    def __init__(self, title, pages):
+        self.title = title
+        self.pages = pages
+
+b1 = Book("Emma", 474)
+b2 = Book("Persuasion", 249)
+print(b1.title, b2.pages)</code></pre>
+            <p>
+              Розберемо, що відбувається в рядку
+              <span class="accent-string">b1 = Book("Emma", 474)</span>, крок за
+              кроком:
+            </p>
+            <ol>
+              <li>Python створює новий порожній об'єкт.</li>
+              <li>
+                Автоматично викликає
+                <span class="accent-string">__init__</span> і передає йому цей
+                об'єкт як <span class="accent-string">self</span>, а далі наші
+                аргументи: <span class="accent-string">title = "Emma"</span>,
+                <span class="accent-string">pages = 474</span>.
+              </li>
+              <li>
+                Рядок
+                <span class="accent-string">self.title = title</span> створює в
+                об'єкта атрибут <span class="accent-string">title</span> і кладе
+                туди значення параметра.
+              </li>
+              <li>
+                Готовий об'єкт потрапляє у змінну
+                <span class="accent-string">b1</span>.
+              </li>
+            </ol>
+            <p>
+              <span class="accent-string">self</span> — це
+              <span class="bold">той самий об'єкт, який зараз створюється</span>
+              (або з яким працює метод). Саме тому під час створення об'єкта в
+              дужках ми пишемо тільки
+              <span class="accent-string">"Emma", 474</span>:
+              <span class="accent-string">self</span> Python підставляє сам.
+            </p>
+            <p>
+              Часта плутанина: у
+              <span class="accent-string">self.title = title</span> ліворуч
+              <span class="bold">атрибут об'єкта</span> (він житиме разом з
+              об'єктом), праворуч — <span class="bold">параметр</span> (він
+              існує лише всередині <span class="accent-string">__init__</span> і
+              зникне після його завершення).
+            </p>
+
+            <hr />
+
+            <h3 id="p2-more">3. Значення за замовчуванням та обробка даних</h3>
+            <p>
+              Параметрам конструктора можна задати значення, які
+              використовуються, якщо аргумент не передали. Такі параметри йдуть
+              <span class="bold">після</span> обов'язкових. Також у конструкторі
+              можна не лише зберігати дані, а й обробляти їх або обчислювати
+              нові атрибути.
+            </p>
+            <pre><code class="language-python">class Book:
+    def __init__(self, title, pages, rating=0):
+        self.title = title.strip().title()
+        self.pages = pages
+        self.rating = rating
+        average_words = 250
+        self.words = pages * average_words     # новий атрибут, обчислений із pages
+
+b1 = Book("  the secret adversary ", 352)
+b2 = Book("Emma", 474, rating=5)
+print(b1.title, b1.rating, b1.words)</code></pre>
+
+            <hr />
+
+            <h3 id="p2-task">Завдання</h3>
+
+            <!-- task 3 -->
+            <details class="task" name="l24-p2">
+              <summary>
+                <h4>Завдання 3: Клас Point із конструктором</h4>
+              </summary>
+              <div>
+                <ol>
+                  <li>
+                    Перепиши клас <span class="accent-string">Point</span> із
+                    конструктором, який приймає
+                    <span class="accent-string">x</span> та
+                    <span class="accent-string">y</span>.
+                  </li>
+                  <li>
+                    Зроби обидва параметри необов'язковими: якщо координата не
+                    вказана, вона дорівнює <span class="accent-string">0</span>.
+                  </li>
+                  <li>
+                    Створи чотири точки:
+                    <span class="accent-string">Point()</span>,
+                    <span class="accent-string">Point(3)</span>,
+                    <span class="accent-string">Point(2, 5)</span> та
+                    <span class="accent-string">Point(y=4)</span>.
+                  </li>
+                  <li>
+                    Виведи їх координати у форматі
+                    <span class="accent-string">(x, y)</span> (через цикл).
+                  </li>
+                </ol>
+                <details class="answer">
+                  <summary>💡 Підказка</summary>
+                  <p>
+                    Значення за замовчуванням записують у списку параметрів
+                    конструктора:
+                    <span class="accent-string"
+                      >def __init__(self, x=0, y=0)</span
+                    >. У виклику
+                    <span class="accent-string">Point(y=4)</span> значення
+                    передається за іменем, тому
+                    <span class="accent-string">x</span> залишається нулем. Для
+                    циклу склади всі чотири точки в список.
+                  </p>
+                </details>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <pre style="margin-bottom: 0"><code class="markdown">(0, 0)
+(3, 0)
+(2, 5)
+(0, 4)</code></pre>
+                </details>
+              </div>
+            </details>
+
+            <!-- task 4 -->
+            <details class="task" name="l24-p2">
+              <summary><h4>Завдання 4: Дріб, що скорочується сам</h4></summary>
+              <div>
+                <p>
+                  Створи клас
+                  <span class="accent-string">Fraction</span> (звичайний дріб).
+                </p>
+                <ol>
+                  <li>
+                    Конструктор приймає
+                    <span class="accent-string">numerator</span> (чисельник) і
+                    <span class="accent-string">denominator</span> (знаменник).
+                  </li>
+                  <li>
+                    Перед збереженням конструктор
+                    <span class="bold">скорочує</span> дріб, поділивши обидва
+                    числа на їхній найбільший спільний дільник (<span
+                      class="accent-string"
+                      >math.gcd(a, b)</span
+                    >). Використай цілочисельне ділення
+                    <span class="accent-string">//</span>, щоб числа залишилися
+                    цілими.
+                  </li>
+                  <li>
+                    Створи кілька дробів і виведи їхні чисельники та знаменники.
+                  </li>
+                </ol>
+                <details class="answer">
+                  <summary>💡 Підказка</summary>
+                  <p>
+                    Спочатку знайди найбільший спільний дільник:
+                    <span class="accent-string"
+                      >g = math.gcd(numerator, denominator)</span
+                    >
+                    (потрібен <span class="accent-string">import math</span>).
+                    Потім збережи в атрибути вже
+                    <span class="bold">поділені</span> на
+                    <span class="accent-string">g</span> значення, а не
+                    початкові.
+                  </p>
+                </details>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <p>
+                    (для <span class="accent-string">Fraction(6, 8)</span>,
+                    <span class="accent-string">Fraction(10, 5)</span> та
+                    <span class="accent-string">Fraction(7, 13)</span>)
+                  </p>
+                  <pre style="margin-bottom: 0"><code class="markdown">3 4
+2 1
+7 13</code></pre>
+                </details>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 🍋 PART 3 -->
+      <section id="part-3" class="lesson-wrapper tab-content">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/lemon.svg"
+                class="star"
+                alt="lemon"
+              /><span>Методи</span>
+            </h2>
+          </div>
+          <div class="lesson-content">
+            <h3 id="p3-what">1. Що таке метод</h3>
+            <p>
+              <span class="accent">Метод</span> — це функція, яка записана
+              всередині класу й працює з даними свого об'єкта. Конструктор, який
+              ми вже писали, теж є методом. Перший параметр методу — завжди
+              <span class="accent-string">self</span>: через нього метод бачить
+              усі атрибути об'єкта.
+            </p>
+            <pre><code class="language-python">class Book:
+    def __init__(self, title, pages):
+        self.title = title
+        self.pages = pages
+        self.pages_read = 0
+
+    def info(self):
+        return f"{self.title}, {self.pages} pages"
+
+b = Book("Emma", 474)
+print(b.info())          # Emma, 474 pages</code></pre>
+            <p>
+              Метод викликається через крапку:
+              <span class="accent-string">b.info()</span>. Усередині дужок
+              <span class="accent-string">self</span> не пишемо: Python
+              підставляє об'єкт <span class="accent-string">b</span> сам.
+              Фактично <span class="accent-string">b.info()</span> — це те саме,
+              що <span class="accent-string">Book.info(b)</span>, тільки
+              коротше.
+            </p>
+            <p>
+              Також зверни увагу: метод <span class="accent-string">info</span>
+              <span class="bold">повертає</span> рядок через
+              <span class="accent-string">return</span>, а виводить його вже код
+              поза методом. Так результат можна використовувати як завгодно.
+            </p>
+
+            <hr />
+
+            <h3 id="p3-params">2. Методи з параметрами, що змінюють об'єкт</h3>
+            <p>
+              Метод може приймати додаткові параметри (після
+              <span class="accent-string">self</span>) та змінювати атрибути
+              об'єкта:
+            </p>
+            <pre><code class="language-python">    def read(self, count):
+        self.pages_read += count
+
+    def progress(self):
+        return self.pages_read / self.pages * 100</code></pre>
+            <pre><code class="language-python">b.read(100)
+b.read(137)
+print(b.progress())     # 50.0</code></pre>
+            <p>
+              Кожен об'єкт має власні дані: якщо створити другу книжку й
+              прочитати з неї кілька сторінок, прогрес першої не зміниться.
+            </p>
+
+            <hr />
+
+            <h3 id="p3-args">3. Об'єкт як аргумент методу</h3>
+            <p>
+              Метод може приймати інший об'єкт і звертатися до його атрибутів та
+              методів:
+            </p>
+            <pre><code class="language-python">class Reader:
+    def __init__(self, name):
+        self.name = name
+        self.total_pages = 0
+
+    def finish(self, book):
+        self.total_pages += book.pages
+
+r = Reader("Anna")
+r.finish(Book("Emma", 474))
+r.finish(Book("Persuasion", 249))
+print(r.name, r.total_pages)    # Anna 723</code></pre>
+            <p>
+              Зверни увагу:
+              <span class="accent-string">total_pages</span> змінюється в
+              об'єкта <span class="accent-string">Reader</span>, а дані про
+              книжку беруться з об'єкта <span class="accent-string">Book</span>.
+            </p>
+
+            <p>
+              Так працюють методи, які порівнюють два об'єкти: "свій" об'єкт
+              доступний як <span class="accent-string">self</span>, а "чужий"
+              передається окремим параметром (його зазвичай називають
+              <span class="accent-string">other</span>).
+            </p>
+            <pre><code class="language-python">    def is_longer_than(self, other):
+        return self.pages &gt; other.pages
+
+emma = Book("Emma", 474)
+persuasion = Book("Persuasion", 249)
+print(emma.is_longer_than(persuasion))   # True</code></pre>
+
+            <hr />
+
+            <h3 id="p3-mistakes">4. Типові помилки</h3>
+            <ul style="list-style-type: square">
+              <li>
+                Забути <span class="accent-string">self</span> першим параметром
+                методу — помилка
+                <span class="accent-string">TypeError</span> під час виклику.
+              </li>
+              <li>
+                Забути <span class="accent-string">self.</span> перед атрибутом
+                всередині методу — Python шукатиме звичайну змінну й не знайде
+                її (<span class="accent-string">NameError</span>).
+              </li>
+              <li>
+                Написати <span class="accent-string">print</span> замість
+                <span class="accent-string">return</span>, а потім намагатися
+                використати результат: метод виведе текст, але нічого не
+                поверне.
+              </li>
+            </ul>
+
+            <hr />
+
+            <h3 id="p3-task">Завдання</h3>
+
+            <!-- task 5 -->
+            <details class="task" name="l24-p3">
+              <summary><h4>Завдання 5: Знайди дві помилки</h4></summary>
+              <div>
+                <p>
+                  У цьому класі <span class="accent">дві помилки</span>. Запусти
+                  код, прочитай повідомлення Python, виправ помилки й
+                  переконайся, що програма виводить
+                  <span class="accent-string">12.56</span> двічі. Поясни своїми
+                  словами, у чому була кожна помилка.
+                </p>
+                <div
+                  class="custom-editor-wrapper python-editor-wrapper"
+                  id="l24-fix-1"
+                >
+                  <div class="editor-header">
+                    <span class="editor-title">Python: Circle</span>
+                    <div class="editor-actions">
+                      <button type="button" class="run-btn" title="Запустити">
+                        ▶️
+                      </button>
+                      <button
+                        type="button"
+                        class="reset-btn"
+                        title="Скинути код"
+                      >
+                        🔄
+                      </button>
+                    </div>
+                  </div>
+                  <textarea class="custom-editor-input">
+class Circle:
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        return 3.14 * radius ** 2
+
+    def circumference():
+        return 2 * 3.14 * self.radius
+
+c = Circle(2)
+print(c.area())
+print(c.circumference())</textarea
+                  >
+                  <pre class="custom-editor-output">Очікування запуску...</pre>
+                </div>
+                <details class="answer">
+                  <summary>💡 Підказка</summary>
+                  <p>
+                    Уважно прочитай повідомлення про помилку: Python називає
+                    рядок і тип помилки. Для першої помилки відповідай собі на
+                    питання: де саме існує змінна
+                    <span class="accent-string">radius</span>, а де вона
+                    невидима? Для другої: скільки параметрів має метод
+                    <span class="accent-string">circumference</span> і скільки
+                    аргументів йому передає Python під час виклику
+                    <span class="accent-string">c.circumference()</span>?
+                  </p>
+                </details>
+              </div>
+            </details>
+
+            <!-- task 6 -->
+            <details class="task" name="l24-p3">
+              <summary><h4>Завдання 6: Методи точки</h4></summary>
+              <div>
+                <p>
+                  Додай до <span class="accent-string">Point</span> два методи:
+                </p>
+                <ol>
+                  <li>
+                    <span class="accent-string">distance_to(other)</span> —
+                    <span class="bold">повертає</span> відстань від цієї точки
+                    до іншої точки (об'єкта
+                    <span class="accent-string">Point</span>).
+                  </li>
+                  <li>
+                    <span class="accent-string">move(dx, dy)</span> — зсуває
+                    точку на <span class="accent-string">dx</span> по осі x та
+                    на <span class="accent-string">dy</span> по осі y (змінює
+                    саму точку, нічого не повертає).
+                  </li>
+                </ol>
+                <p><span class="bold">Перевір:</span></p>
+                <ul style="list-style-type: square">
+                  <li>
+                    відстань між <span class="accent-string">Point()</span> та
+                    <span class="accent-string">Point(3, 4)</span> дорівнює
+                    <span class="accent-string">5.0</span>;
+                  </li>
+                  <li>
+                    відстань між точками однакова в обидва боки:
+                    <span class="accent-string"
+                      >a.distance_to(b) == b.distance_to(a)</span
+                    >;
+                  </li>
+                  <li>
+                    відстань між
+                    <span class="accent-string">Point(1, 1)</span> та
+                    <span class="accent-string">Point(3, 4)</span>, округлена до
+                    сотих, — <span class="accent-string">3.61</span>; після
+                    <span class="accent-string">move(2, 3)</span> першої точки —
+                    <span class="accent-string">0.0</span>.
+                  </li>
+                </ul>
+                <details class="answer">
+                  <summary>💡 Підказка</summary>
+                  <p>
+                    У <span class="accent-string">distance_to</span> використай
+                    ту саму формулу, що й у завданні 2, але замість двох окремих
+                    точок бери <span class="accent-string">self</span> та
+                    <span class="accent-string">other</span>. Метод має
+                    <span class="bold">повертати</span> результат (<span
+                      class="accent-string"
+                      >return</span
+                    >). У <span class="accent-string">move</span> нічого
+                    повертати не треба: достатньо змінити
+                    <span class="accent-string">self.x</span> та
+                    <span class="accent-string">self.y</span>, наприклад
+                    <span class="accent-string">self.x += dx</span>.
+                  </p>
+                </details>
+              </div>
+            </details>
+
+            <!-- task 7 -->
+            <details class="task" name="l24-p3">
+              <summary><h4>Завдання 7: Прямокутник</h4></summary>
+              <div>
+                <p>
+                  Створи клас <span class="accent-string">Rectangle</span> з
+                  атрибутами <span class="accent-string">width</span> і
+                  <span class="accent-string">height</span> та методами:
+                </p>
+                <ul style="list-style-type: square">
+                  <li><span class="accent-string">area()</span> — площа;</li>
+                  <li>
+                    <span class="accent-string">perimeter()</span> — периметр;
+                  </li>
+                  <li>
+                    <span class="accent-string">is_square()</span> —
+                    <span class="accent-string">True</span>, якщо це квадрат;
+                  </li>
+                  <li>
+                    <span class="accent-string">scale(k)</span> — збільшує
+                    обидві сторони в <span class="accent-string">k</span> разів.
+                  </li>
+                </ul>
+                <p>
+                  Створи <span class="accent-string">Rectangle(3, 5)</span>,
+                  виведи площу, периметр і результат
+                  <span class="accent-string">is_square()</span>, потім виклич
+                  <span class="accent-string">scale(2)</span> і виведи площу та
+                  периметр знову. Дай також відповідь: у скільки разів змінилася
+                  площа, коли сторони збільшили вдвічі?
+                </p>
+                <details class="answer">
+                  <summary>💡 Підказка</summary>
+                  <p>
+                    Усі чотири методи працюють лише з
+                    <span class="accent-string">self.width</span> і
+                    <span class="accent-string">self.height</span>. Для
+                    <span class="accent-string">is_square()</span> достатньо
+                    порівняти ці два атрибути, адже результат порівняння вже є
+                    <span class="accent-string">True</span> або
+                    <span class="accent-string">False</span>. Метод
+                    <span class="accent-string">scale(k)</span> змінює атрибути
+                    (подібно до методу
+                    <span class="accent-string">read</span> із теорії). Щоб
+                    відповісти на запитання про площу, порівняй площі до й після
+                    <span class="accent-string">scale(2)</span>.
+                  </p>
+                </details>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <pre
+                    style="margin-bottom: 0"
+                  ><code class="markdown">15 16 False
+60 32</code></pre>
+                </details>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 🍇 PART 4 -->
+      <section id="part-4" class="lesson-wrapper tab-content">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/grapes.svg"
+                class="star"
+                alt="grapes"
+              /><span>Нові об'єкти та __str__</span>
+            </h2>
+          </div>
+          <div class="lesson-content">
+            <h3 id="p4-return">1. Метод, що створює новий об'єкт</h3>
+            <p>
+              Метод може створювати й повертати
+              <span class="bold">новий об'єкт того ж класу</span>, не змінюючи
+              вихідний:
+            </p>
+            <pre><code class="language-python">class Book:
+    def __init__(self, title, pages):
+        self.title = title
+        self.pages = pages
+
+    def sequel(self):
+        return Book(self.title + " II", self.pages + 50)
+
+b = Book("Emma", 474)
+b2 = b.sequel()
+print(b.title, b2.title)    # Emma Emma II</code></pre>
+
+            <hr />
+
+            <h3 id="p4-str">2. Метод __str__</h3>
+            <p>
+              Якщо вивести об'єкт через
+              <span class="accent-string">print(b)</span>, Python покаже щось на
+              кшталт
+              <span class="accent-string"
+                >&lt;__main__.Book object at 0x...&gt;</span
+              >. Це можна виправити, якщо додати до класу метод
+              <span class="accent-string">__str__</span>: він повертає рядок,
+              який Python використовує під час виведення об'єкта.
+            </p>
+            <pre><code class="language-python">    def __str__(self):
+        return f"'{self.title}' ({self.pages} p.)"
+
+print(Book("Emma", 474))      # 'Emma' (474 p.)</code></pre>
+
+            <hr />
+
+            <h3 id="p3-task">Завдання</h3>
+
+            <!-- task 8 -->
+            <details class="task" name="l24-p4">
+              <summary><h4>Завдання 8: Арифметика дробів</h4></summary>
+              <div>
+                <p>
+                  Доповни клас <span class="accent-string">Fraction</span> із
+                  завдання 4 (дроби вже скорочуються в конструкторі):
+                </p>
+                <ol>
+                  <li>
+                    Метод <span class="accent-string">add(other)</span> повертає
+                    <span class="bold">новий</span> дріб — суму двох дробів.
+                  </li>
+                  <li>
+                    Метод
+                    <span class="accent-string">multiply(other)</span> повертає
+                    новий дріб — добуток.
+                  </li>
+                  <li>
+                    Метод <span class="accent-string">__str__</span> повертає
+                    рядок <span class="accent-string">"3/4"</span>, а якщо
+                    знаменник дорівнює 1, то лише чисельник (наприклад
+                    <span class="accent-string">"2"</span>).
+                  </li>
+                </ol>
+                <p>
+                  Перед запуском підрахуй ці приклади на папері, а потім
+                  порівняй із результатом програми.
+                </p>
+                <details class="answer">
+                  <summary>💡 Підказка</summary>
+                  <p>
+                    Сума дробів:
+                    <span class="accent-string"
+                      >a/b + c/d = (a·d + c·b) / (b·d)</span
+                    >, добуток:
+                    <span class="accent-string">(a·c) / (b·d)</span>. Новий дріб
+                    створюй викликом
+                    <span class="accent-string">Fraction(...)</span> з
+                    обчисленими числами: конструктор сам скоротить результат. У
+                    <span class="accent-string">__str__</span> спочатку перевір,
+                    чи знаменник дорівнює 1.
+                  </p>
+                </details>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <pre
+                    style="margin-bottom: 0"
+                  ><code class="markdown">1/2 + 1/3 = 5/6
+2/3 * 3/4 = 1/2
+1/6 + 1/3 = 1/2
+1/2 + 1/2 = 1</code></pre>
+                </details>
+              </div>
+            </details>
+
+            <!-- task 9 -->
+            <details class="task" name="l24-p4">
+              <summary>
+                <h4>Завдання 9: Трикутники за довжинами сторін</h4>
+              </summary>
+              <div>
+                <p>
+                  Створи клас <span class="accent-string">Triangle</span>, який
+                  отримує довжини трьох сторін
+                  <span class="accent-string">a</span>,
+                  <span class="accent-string">b</span>,
+                  <span class="accent-string">c</span> (числа):
+                </p>
+                <ul style="list-style-type: square">
+                  <li>
+                    <span class="accent-string">is_valid()</span> —
+                    <span class="accent-string">True</span>, якщо трикутник із
+                    такими сторонами існує (кожна сторона менша за суму двох
+                    інших);
+                  </li>
+                  <li>
+                    <span class="accent-string">perimeter()</span> — периметр;
+                  </li>
+                  <li>
+                    <span class="accent-string">kind()</span> — повертає
+                    <span class="accent-string">"equilateral"</span> (усі
+                    сторони рівні),
+                    <span class="accent-string">"isosceles"</span> (рівні рівно
+                    дві сторони) або
+                    <span class="accent-string">"scalene"</span> (усі сторони
+                    різні);
+                  </li>
+                  <li>
+                    <span class="accent-string">__str__</span> — повертає рядок
+                    на кшталт
+                    <span class="accent-string">"Triangle(3, 4, 5)"</span>.
+                  </li>
+                </ul>
+                <p>
+                  Створи список із чотирьох трикутників зі сторонами
+                  <span class="accent-string">(3, 4, 5)</span>,
+                  <span class="accent-string">(2, 2, 2)</span>,
+                  <span class="accent-string">(5, 5, 8)</span> та
+                  <span class="accent-string">(1, 2, 5)</span> і виведи для
+                  кожного: або периметр та вид, або повідомлення, що це не
+                  трикутник.
+                </p>
+                <details class="answer">
+                  <summary>💡 Підказка</summary>
+                  <p>
+                    Для <span class="accent-string">is_valid()</span> перевір
+                    усі три нерівності (<span class="accent-string"
+                      >a &lt; b + c</span
+                    >, <span class="accent-string">b &lt; a + c</span>,
+                    <span class="accent-string">c &lt; a + b</span>) та з'єднай
+                    їх через <span class="accent-string">and</span>. У
+                    <span class="accent-string">kind()</span> спочатку перевір
+                    найсильнішу умову (усі три сторони рівні), потім те, чи є
+                    хоча б одна пара рівних сторін. У циклі виводь вид лише для
+                    тих трикутників, у яких
+                    <span class="accent-string">is_valid()</span> повертає
+                    <span class="accent-string">True</span>.
+                  </p>
+                </details>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <pre
+                    style="margin-bottom: 0"
+                  ><code class="markdown">Triangle(3, 4, 5): perimeter 12, scalene
+Triangle(2, 2, 2): perimeter 6, equilateral
+Triangle(5, 5, 8): perimeter 18, isosceles
+Triangle(1, 2, 5): not a triangle</code></pre>
+                </details>
+              </div>
+            </details>
+
+            <!-- task 10 -->
+            <details class="task" name="l24-p4">
+              <summary>
+                <h4>
+                  Завдання 10 (додатково): Обчислюємо π випадковими точками
+                </h4>
+              </summary>
+              <div>
+                <ol>
+                  <li>
+                    Створи клас <span class="accent-string">Circle</span> із
+                    центром (об'єкт <span class="accent-string">Point</span>) і
+                    радіусом та методом
+                    <span class="accent-string">contains(point)</span>, що
+                    перевіряє, чи лежить точка всередині круга.
+                  </li>
+                  <li>
+                    Візьми круг із центром у
+                    <span class="accent-string">(0, 0)</span> та радіусом
+                    <span class="accent-string">1</span>. Згенеруй
+                    <span class="accent-string">100000</span> випадкових точок у
+                    квадраті від <span class="accent-string">-1</span> до
+                    <span class="accent-string">1</span> по обох осях (<span
+                      class="accent-string"
+                      >random.uniform</span
+                    >) і порахуй, скільки з них потрапило в круг.
+                  </li>
+                  <li>
+                    Оціни число π як
+                    <span class="accent-string"
+                      >4 × (кількість у крузі) / (усі точки)</span
+                    >.
+                  </li>
+                  <li>
+                    Поясни, чому ця формула працює (порівняй площі круга й
+                    квадрата).
+                  </li>
+                </ol>
+                <details class="answer">
+                  <summary>💡 Підказка</summary>
+                  <p>
+                    Точка лежить усередині круга, якщо її відстань до центра не
+                    більша за радіус, а відстань тобі вже вміє рахувати
+                    <span class="accent-string">distance_to</span>. Для
+                    випадкових координат використай
+                    <span class="accent-string">random.uniform(-1, 1)</span>
+                    окремо для x та для y. У циклі збільшуй лічильник щоразу,
+                    коли <span class="accent-string">contains</span> повертає
+                    <span class="accent-string">True</span>.
+                  </p>
+                </details>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <p>(значення трохи відрізнятиметься щоразу)</p>
+                  <pre
+                    style="margin-bottom: 0"
+                  ><code class="markdown">pi is approximately 3.14...</code></pre>
+                </details>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!--
+==================== ВІДПОВІДІ (ЛИШЕ ДЛЯ ВЧИТЕЛЯ) ====================
+
+# Завдання 5: radius -> self.radius у area(); def circumference(self):
+# Завдання 2: print(math.sqrt((b.x - a.x) ** 2 + (b.y - a.y) ** 2)) -> 5.0
+
+import math
+import random
+
+class Point:
+    def __init__(self, x=0, y=0):
+        self.x = x
+        self.y = y
+
+    def distance_to(self, other):
+        return math.sqrt((self.x - other.x) ** 2 + (self.y - other.y) ** 2)
+
+    def move(self, dx, dy):
+        self.x += dx
+        self.y += dy
+
+class Rectangle:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def area(self):
+        return self.width * self.height
+
+    def perimeter(self):
+        return 2 * (self.width + self.height)
+
+    def is_square(self):
+        return self.width == self.height
+
+    def scale(self, k):
+        self.width *= k
+        self.height *= k
+# площа збільшується у k * k = 4 рази
+
+class Fraction:
+    def __init__(self, numerator, denominator):
+        g = math.gcd(numerator, denominator)
+        self.numerator = numerator // g
+        self.denominator = denominator // g
+
+    def add(self, other):
+        return Fraction(
+            self.numerator * other.denominator + other.numerator * self.denominator,
+            self.denominator * other.denominator)
+
+    def multiply(self, other):
+        return Fraction(self.numerator * other.numerator, self.denominator * other.denominator)
+
+    def __str__(self):
+        if self.denominator == 1:
+            return str(self.numerator)
+        return f"{self.numerator}/{self.denominator}"
+
+class Triangle:
+    def __init__(self, a, b, c):
+        self.a = a
+        self.b = b
+        self.c = c
+
+    def is_valid(self):
+        return self.a < self.b + self.c and self.b < self.a + self.c and self.c < self.a + self.b
+
+    def perimeter(self):
+        return self.a + self.b + self.c
+
+    def kind(self):
+        if self.a == self.b == self.c:
+            return "equilateral"
+        if self.a == self.b or self.b == self.c or self.a == self.c:
+            return "isosceles"
+        return "scalene"
+
+    def __str__(self):
+        return f"Triangle({self.a}, {self.b}, {self.c})"
+
+class Circle:
+    def __init__(self, center, radius):
+        self.center = center
+        self.radius = radius
+
+    def contains(self, point):
+        return self.center.distance_to(point) <= self.radius
+
+# Завдання 10: inside / total * 4 ~ 3.14 (площа круга pi * r^2, площа квадрата (2r)^2 = 4r^2; частка точок у крузі ~ pi / 4)
+-->
+
+    <footer>
+      <p>🌷 🍓 🌿 Made by Olena Hapchyna 🌿 🍓 🌷</p>
+      <div class="footer-credits">
+        <span
+          >Fruit icons by
+          <a
+            href="https://www.svgrepo.com/collection/fruits-vectors/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >An Nguyen</a
+          ></span
+        >
+        |
+        <a href="../credits.html" target="_blank">Credits &amp; Licenses</a>
+      </div>
+    </footer>
+
+    <button
+      id="scrollToTopBtn"
+      class="scroll-to-top"
+      aria-label="Scroll to top"
+    >
+      <img src="../media/icons/apple.svg" />
+    </button>
+  </body>
+</html>
