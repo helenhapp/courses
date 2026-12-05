@@ -1356,8 +1356,8 @@ details.task summary::before {
   transition: transform 0.2s ease;
   flex-shrink: 0;
 }
-details.answer[open] summary::before,
-details.task[open] summary::before {
+details.answer[open] > summary::before,
+details.task[open] > summary::before {
   transform: rotate(90deg);
 }
 .answer summary,
@@ -1392,7 +1392,7 @@ details.task[open] summary::before {
   margin: 20px 0;
   transition: background 0.4s ease;
 }
-.task summary {
+.task > summary {
   padding: 17px 20px;
 }
 .task > :not(summary) {
@@ -1413,7 +1413,7 @@ details.task[open] summary::before {
 [data-theme="dark"] .task:not([open]):hover {
   background-color: var(--hover-bg);
 }
-.task[open] summary {
+.task[open] > summary {
   padding-bottom: 0;
 }
 .task[open] summary:hover h4 {
