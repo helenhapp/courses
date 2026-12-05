@@ -414,7 +414,8 @@ print(b1.title, b2.pages)</code></pre>
         self.title = title.strip().title()
         self.pages = pages
         self.rating = rating
-        self.words = pages * 250     # новий атрибут, обчислений із pages
+        average_words = 250
+        self.words = pages * average_words     # новий атрибут, обчислений із pages
 
 b1 = Book("  the secret adversary ", 352)
 b2 = Book("Emma", 474, rating=5)
@@ -446,9 +447,11 @@ print(b1.title, b1.rating, b1.words)</code></pre>
                     <span class="accent-string">Point()</span>,
                     <span class="accent-string">Point(3)</span>,
                     <span class="accent-string">Point(2, 5)</span> та
-                    <span class="accent-string">Point(y=4)</span>. Виведи їх
-                    координати у форматі
-                    <span class="accent-string">(x, y)</span>.
+                    <span class="accent-string">Point(y=4)</span>.
+                  </li>
+                  <li>
+                    Виведи їх координати у форматі
+                    <span class="accent-string">(x, y)</span> (через цикл).
                   </li>
                 </ol>
                 <details class="answer">
@@ -500,56 +503,6 @@ print(b1.title, b1.rating, b1.words)</code></pre>
 2 1
 7 13</code></pre>
                 </details>
-              </div>
-            </details>
-
-            <!-- task 5 -->
-            <details class="task" name="l24-p2">
-              <summary><h4>Завдання 5: Знайди дві помилки</h4></summary>
-              <div>
-                <p>
-                  У цьому класі <span class="accent">дві помилки</span>. Запусти
-                  код, прочитай повідомлення Python, виправ помилки й
-                  переконайся, що програма виводить
-                  <span class="accent-string">12.56</span> двічі. Поясни своїми
-                  словами, у чому була кожна помилка.
-                </p>
-                <div
-                  class="custom-editor-wrapper python-editor-wrapper"
-                  id="l24-fix-1"
-                >
-                  <div class="editor-header">
-                    <span class="editor-title">Python: Circle</span>
-                    <div class="editor-actions">
-                      <button type="button" class="run-btn" title="Запустити">
-                        ▶️
-                      </button>
-                      <button
-                        type="button"
-                        class="reset-btn"
-                        title="Скинути код"
-                      >
-                        🔄
-                      </button>
-                    </div>
-                  </div>
-                  <textarea class="custom-editor-input">
-class Circle:
-    def __init__(self, radius):
-        self.radius = radius
-
-    def area(self):
-        return 3.14 * radius ** 2
-
-    def circumference():
-        return 2 * 3.14 * self.radius
-
-c = Circle(2)
-print(c.area())
-print(c.circumference())</textarea
-                  >
-                  <pre class="custom-editor-output">Очікування запуску...</pre>
-                </div>
               </div>
             </details>
           </div>
@@ -650,6 +603,56 @@ print(b.progress())     # 50.0</code></pre>
             <hr />
 
             <h3 id="p3-task">Завдання</h3>
+
+            <!-- task 5 -->
+            <details class="task" name="l24-p3">
+              <summary><h4>Завдання 5: Знайди дві помилки</h4></summary>
+              <div>
+                <p>
+                  У цьому класі <span class="accent">дві помилки</span>. Запусти
+                  код, прочитай повідомлення Python, виправ помилки й
+                  переконайся, що програма виводить
+                  <span class="accent-string">12.56</span> двічі. Поясни своїми
+                  словами, у чому була кожна помилка.
+                </p>
+                <div
+                  class="custom-editor-wrapper python-editor-wrapper"
+                  id="l24-fix-1"
+                >
+                  <div class="editor-header">
+                    <span class="editor-title">Python: Circle</span>
+                    <div class="editor-actions">
+                      <button type="button" class="run-btn" title="Запустити">
+                        ▶️
+                      </button>
+                      <button
+                        type="button"
+                        class="reset-btn"
+                        title="Скинути код"
+                      >
+                        🔄
+                      </button>
+                    </div>
+                  </div>
+                  <textarea class="custom-editor-input">
+class Circle:
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        return 3.14 * radius ** 2
+
+    def circumference():
+        return 2 * 3.14 * self.radius
+
+c = Circle(2)
+print(c.area())
+print(c.circumference())</textarea
+                  >
+                  <pre class="custom-editor-output">Очікування запуску...</pre>
+                </div>
+              </div>
+            </details>
 
             <!-- task 6 -->
             <details class="task" name="l24-p3">
