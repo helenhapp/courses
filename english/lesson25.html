@@ -1,0 +1,2000 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Навчальні матеріали" />
+
+    <link rel="icon" type="image/svg+xml" href="../media/icons/carambola.svg" />
+
+    <title>English Lesson 25</title>
+
+    <script>
+      const savedTheme = localStorage.getItem("lms_theme") || "light";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+
+      const hljsThemeLink =
+        savedTheme === "dark"
+          ? "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
+          : "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css";
+
+      document.head.insertAdjacentHTML(
+        "beforeend",
+        `<link id="hljs-theme" rel="stylesheet" href="${hljsThemeLink}" />`,
+      );
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Tektur:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"
+    ></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css"
+    />
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"
+    ></script>
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/xml/xml.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/htmlmixed/htmlmixed.min.js"
+    ></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css"
+    />
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"
+    ></script>
+
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"
+    ></script>
+
+    <link rel="stylesheet" href="../style.css?v=15.0" />
+    <script src="../script.js?v=15.0" defer></script>
+
+    <style>
+      #l25-wb .inline-drop-zone {
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 2px 6px;
+        min-width: 200px;
+        justify-content: flex-start;
+        margin: 4px;
+      }
+      #l25-wb .inline-drop-zone .draggable-word {
+        width: auto;
+        padding: 0 6px;
+      }
+      #l25-wb .draggable-word {
+        padding: 2px 12px;
+      }
+      details:not(.task) > summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .wb-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .wb-actions p {
+        margin: 0;
+      }
+      #l25-wb .inline-drop-zone.wb-correct {
+        border: 2px solid var(--brand7);
+      }
+      #l25-wb .inline-drop-zone.wb-wrong {
+        border: 2px solid tomato;
+      }
+      .cell-textarea {
+        margin-top: 0;
+        min-width: 110px;
+        min-height: 40px;
+        padding: 6px 10px;
+        font-size: 15px;
+        line-height: 1.4;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- transition curtain -->
+    <div class="transition-curtain"></div>
+
+    <!-- top-bar -->
+    <div id="nav-container">
+      <nav class="top-bar">
+        <div class="logo-container">
+          <img
+            src="../media/icons/carambola.svg"
+            alt="Logo"
+            class="site-logo"
+          />
+        </div>
+
+        <div class="top-bar__controls">
+          <button
+            id="translator-toggle-btn"
+            class="top-bar-btn"
+            type="button"
+            title="Translator"
+            aria-expanded="false"
+          >
+            🌍 <span class="btn-label">Translator</span>
+          </button>
+
+          <button
+            id="notes-toggle-btn"
+            class="top-bar-btn"
+            type="button"
+            title="Lesson Notes"
+            aria-expanded="false"
+          >
+            📝 <span class="btn-label">Notes</span>
+          </button>
+
+          <label class="toggle-switch" aria-label="Перемикач теми">
+            <input type="checkbox" id="theme-checkbox" />
+            <span class="slider">
+              <span class="icon sun"
+                ><img src="../media/icons/stars.svg"
+              /></span>
+              <span class="icon moon"
+                ><img src="../media/icons/moon.svg"
+              /></span>
+            </span>
+          </label>
+          <button
+            id="dyslexia-mode-btn"
+            class="wide-toggle"
+            title="Шрифт для дислектиків"
+          >
+            Aa
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- 🌍 TRANSLATOR POP-UP -->
+    <div id="translator-popup" class="top-popup" hidden>
+      <div class="top-popup__header">
+        <h4>🌍 Translator</h4>
+        <button type="button" class="top-popup__close" aria-label="Close">
+          ✕
+        </button>
+      </div>
+
+      <div
+        class="translator-module"
+        data-source-lang="en"
+        data-target-lang="uk"
+      >
+        <div class="translator-lang-labels">
+          <span class="lang-source">Англійська</span>
+          <button type="button" class="swap-lang-btn" title="Swap languages">
+            ⇄
+          </button>
+          <span class="lang-target">Українська</span>
+        </div>
+
+        <div class="translator-inputs">
+          <input
+            type="text"
+            class="translator-input"
+            placeholder="Type a word..."
+          />
+          <button type="button" class="translate-btn">Translate</button>
+        </div>
+
+        <div class="translator-output" style="display: none"></div>
+      </div>
+    </div>
+
+    <!-- 📝 NOTES POP-UP -->
+    <div id="notes-popup" class="top-popup" hidden>
+      <div class="top-popup__header">
+        <h4>📝 Lesson Notes</h4>
+        <div class="top-popup__actions">
+          <span id="notes-status" class="notes-status">Saved</span>
+          <button type="button" class="top-popup__close" aria-label="Close">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <textarea
+        id="lesson-notes-textarea"
+        class="notes-textarea"
+        placeholder="Write your notes here... They are saved automatically."
+      ></textarea>
+    </div>
+
+    <!-- lesson header -->
+    <header>
+      <div class="title-container">
+        <h1 id="lesson-title">English: 25</h1>
+      </div>
+      <p class="topic">Time + Present Simple questions (review)</p>
+      <hr class="pretty-divider" />
+    </header>
+
+    <main>
+      <!-- tab navigation -->
+      <div class="tabs-nav">
+        <button class="tab-btn active" data-target="part-1">
+          Reading &amp; Vocabulary
+        </button>
+        <button class="tab-btn" data-target="part-2">Grammar</button>
+        <button class="tab-btn" data-target="part-3">Speaking</button>
+      </div>
+
+      <!-- 🍓 SECTION 1 -->
+      <section id="part-1" class="lesson-wrapper tab-content active show">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/strawberry.svg"
+                class="star"
+                alt="strawberry"
+              /><span>Reading &amp; Vocabulary</span>
+            </h2>
+          </div>
+
+          <div class="lesson-content">
+            <h3 id="p1-intro">Intro</h3>
+
+            <div class="callout2" id="p1-characters" style="margin: 16px 0">
+              <p style="margin: 0">
+                <span class="bold">Northgate Station</span> — зимова станція.
+                Тут зупиняються потяги Winter Express, які возять людей на
+                різдвяні ярмарки в різні містечка.
+              </p>
+              <ul style="list-style-type: square">
+                <li>
+                  <span class="bold">Mr. Hall</span> — кондуктор (conductor).
+                  Знає всі потяги й любить розв'язувати загадки.
+                </li>
+                <li>
+                  <span class="bold">Ruby, Jack, Nora, Oscar</span> — пасажири.
+                </li>
+                <li>
+                  Містечка: Pine Hill, Blue Lake, Holly Park, Snow Town, Green
+                  Bay, Red Bridge, Fox Lake.
+                </li>
+              </ul>
+            </div>
+
+            <hr />
+
+            <h3 id="p1-reading">1. Reading</h3>
+
+            <p class="task-description">
+              Спочатку подивись на
+              <strong>табло відправлень</strong> (departure board): так пасажири
+              дізнаються, куди, о котрій і з якої платформи їде потяг. Час читай
+              словами (08:15 — <em>a quarter past eight</em>). Потім прочитай
+              історію й дай відповіді на питання. Табло знадобиться знову в
+              кінці уроку.
+            </p>
+
+            <div class="callout2" id="r-story">
+              <h4 style="margin: 0">A Problem at Northgate Station</h4>
+
+              <p id="r-intro">
+                It is a cold winter morning at Northgate Station. Here is the
+                departure board for the early Winter Express trains:
+              </p>
+
+              <div class="tablecontainer" id="r-board">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Train</th>
+                      <th>Destination</th>
+                      <th>Departure</th>
+                      <th>Platform</th>
+                      <th>Journey</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>Pine Hill</td>
+                      <td>08:15</td>
+                      <td>1</td>
+                      <td>1 h 30 min</td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>Blue Lake</td>
+                      <td>08:45</td>
+                      <td>3</td>
+                      <td>2 h 15 min</td>
+                    </tr>
+                    <tr>
+                      <td>3</td>
+                      <td>Holly Park</td>
+                      <td>09:30</td>
+                      <td>2</td>
+                      <td>45 min</td>
+                    </tr>
+                    <tr>
+                      <td>4</td>
+                      <td>Snow Town</td>
+                      <td>10:10</td>
+                      <td>4</td>
+                      <td>2 h 50 min</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p id="r-terms">
+                <span class="bold">Departure</span> = час відправлення,
+                <span class="bold">journey</span> = скільки триває дорога.
+                <span class="bold">Arrival</span> (час прибуття) на табло немає,
+                його можна порахувати.
+              </p>
+
+              <p id="r-tripjourney">
+                💡 <span class="bold">trip чи journey?</span><br /><span
+                  class="bold"
+                  >trip</span
+                >
+                — поїздка кудись (і назад):
+                <em>a school trip, a trip to the fair</em>.<br /><span
+                  class="bold"
+                  >journey</span
+                >
+                — сама дорога з одного місця в інше:
+                <em>The journey takes two hours.</em>
+              </p>
+
+              <div id="r-announce">
+                <p>
+                  The station is busy, and the
+                  <span class="gloss" data-tr="гучномовець">loudspeaker</span>
+                  makes
+                  <span class="gloss" data-tr="оголошення">announcements</span>
+                  all the time:
+                </p>
+                <p class="italic">
+                  "Good morning, passengers! The train to Pine Hill leaves from
+                  <span class="bold">Platform</span> 1 at a quarter past eight.
+                  Please take all your <span class="bold">luggage</span> with
+                  you."
+                </p>
+                <p class="italic">
+                  "Attention, please. The train to Fox Lake is
+                  <span class="bold">delayed</span>. It leaves at twenty to
+                  twelve, not at twenty past eleven."
+                </p>
+                <p class="italic">
+                  "Passengers for Blue Lake: your train is
+                  <span class="bold">on time</span>. Please go to Platform 3 and
+                  find your <span class="bold">carriage</span>."
+                </p>
+              </div>
+
+              <p id="r-problem">
+                But today there is a problem: the
+                <span class="gloss" data-tr="автомат з квитками"
+                  >ticket machine</span
+                >
+                does not work well. Four tickets have no destination! Four
+                passengers wait on the platform with their luggage: Ruby, Jack,
+                Nora and Oscar. Each of them has a ticket for a different Winter
+                Express train.
+                <span class="gloss" data-tr="на щастя">Luckily</span>, each
+                passenger remembers something about their train. "It is a long
+                <span class="bold">trip</span>, and I don't want to
+                <span class="bold">miss</span> my train!" says Ruby.
+              </p>
+
+              <p id="r-conductor" style="margin-bottom: 0">
+                The <span class="bold">conductor</span>, Mr. Hall, wants to
+                help. He is friendly, and he knows all the trains. He asks each
+                passenger what they remember and writes the clues on a Clue
+                Card. "Don't worry," he says. "The four trains on the board are
+                on time today. We can
+                <span class="gloss" data-tr="розв'язати">solve</span> this
+                <span class="gloss" data-tr="головоломка">puzzle</span>
+                together."
+              </p>
+            </div>
+
+            <div id="p1-questions">
+              <h4>Questions</h4>
+
+              <p class="task-description">Відповідай усно повним реченням.</p>
+
+              <ol start="1" style="line-height: 2">
+                <li>Which platform does the train to Holly Park leave from?</li>
+                <li>How long does the journey to Snow Town take?</li>
+                <li>Which train is delayed? What time does it leave now?</li>
+                <li>What is the problem at the station today?</li>
+                <li>Who are the four passengers?</li>
+                <li>What does Mr. Hall do to help them?</li>
+                <li>Which town would you like to visit? Why?</li>
+                <li>What do you do when your train is late?</li>
+              </ol>
+
+              <textarea
+                id="l25r-q-notes"
+                class="test-textarea"
+                placeholder="Teacher notes / corrections..."
+              ></textarea>
+            </div>
+
+            <hr />
+
+            <h3 id="p1-vocab">2. Vocabulary</h3>
+
+            <div class="soft-callout" id="l25-wb">
+              <div class="sorting-header">
+                <h4>Word Bank</h4>
+                <button
+                  type="button"
+                  class="sorting-reset-btn inline-reset-btn"
+                >
+                  🔄 Reset
+                </button>
+              </div>
+              <p class="task-description">
+                Перетягни до кожного українського речення англійські слова з
+                word bank, які до нього пасують. У реченні може підійти від 1 до
+                3 слів, а дослівний переклад не потрібен. Кожне слово з банку
+                використай хоча б один раз.
+              </p>
+              <div class="callout2 word-bank inline-bank wb-bank" id="wb-bank">
+                <span class="draggable-word" draggable="true">platform</span
+                ><span class="draggable-word" draggable="true">departure</span
+                ><span class="draggable-word" draggable="true">arrival</span
+                ><span class="draggable-word" draggable="true">delayed</span
+                ><span class="draggable-word" draggable="true">luggage</span
+                ><span class="draggable-word" draggable="true">carriage</span
+                ><span class="draggable-word" draggable="true">conductor</span
+                ><span class="draggable-word" draggable="true">on time</span
+                ><span class="draggable-word" draggable="true">to miss</span
+                ><span class="draggable-word" draggable="true">trip</span
+                ><span class="draggable-word" draggable="true">journey</span>
+              </div>
+
+              <ol style="line-height: 2.5" id="wb-sentences">
+                <li>
+                  Потяг запізнюється на 30 хвилин.
+                  <span
+                    class="inline-drop-zone wb-zone"
+                    data-answer="delayed"
+                  ></span>
+                </li>
+                <li>
+                  Пасажири чекають на потяг на пероні.
+                  <span
+                    class="inline-drop-zone wb-zone"
+                    data-answer="platform"
+                  ></span>
+                </li>
+                <li>
+                  Вона не хоче пропустити потяг.
+                  <span
+                    class="inline-drop-zone wb-zone"
+                    data-answer="to miss"
+                  ></span>
+                </li>
+                <li>
+                  Кондуктор іде вагоном і перевіряє квитки.
+                  <span
+                    class="inline-drop-zone wb-zone"
+                    data-answer="conductor|carriage"
+                  ></span>
+                </li>
+                <li>
+                  Відправлення о 8:00, а прибуття о 9:30.
+                  <span
+                    class="inline-drop-zone wb-zone"
+                    data-answer="departure|arrival"
+                  ></span>
+                </li>
+                <li>
+                  У цю поїздку в мене дві великі валізи.
+                  <span
+                    class="inline-drop-zone wb-zone"
+                    data-answer="luggage|trip"
+                  ></span>
+                </li>
+                <li>
+                  Дорога до Blue Lake триває дві години, і потяг приїжджає точно
+                  за розкладом.
+                  <span
+                    class="inline-drop-zone wb-zone"
+                    data-answer="journey|on time"
+                  ></span>
+                </li>
+              </ol>
+
+              <div class="wb-actions" id="wb-actions">
+                <button
+                  type="button"
+                  id="wb-check-btn"
+                  class="sorting-reset-btn wb-check-btn"
+                >
+                  ✅ Check
+                </button>
+                <p
+                  id="wb-feedback"
+                  class="task-description"
+                  aria-live="polite"
+                ></p>
+              </div>
+            </div>
+
+            <!-- 📚 Word list -->
+            <details class="task" name="l25" id="p1-wordlist">
+              <summary>
+                <h4>Word list</h4>
+              </summary>
+              <div>
+                <ul
+                  id="p1-wordlist-items"
+                  style="list-style-type: square; line-height: 1.8"
+                >
+                  <li id="wl-platform">
+                    <span class="bold">platform</span>
+                    <span class="accent-string">/ˈplætfɔːm/</span> — платформа,
+                    перон. Ex.:
+                    <span class="italic"
+                      >The train leaves from Platform 2.</span
+                    >
+                  </li>
+                  <li id="wl-departure">
+                    <span class="bold">departure</span>
+                    <span class="accent-string">/dɪˈpɑːtʃə/</span> —
+                    відправлення. Ex.:
+                    <span class="italic"
+                      >The departure is at ten past ten.</span
+                    >
+                  </li>
+                  <li id="wl-arrival">
+                    <span class="bold">arrival</span>
+                    <span class="accent-string">/əˈraɪvl/</span> — прибуття.
+                    Ex.:
+                    <span class="italic"
+                      >The arrival is at a quarter to twelve.</span
+                    >
+                  </li>
+                  <li id="wl-delayed">
+                    <span class="bold">delayed</span>
+                    <span class="accent-string">/dɪˈleɪd/</span> — затриманий,
+                    той, що запізнюється. Ex.:
+                    <span class="italic"
+                      >Our train is delayed by twenty minutes.</span
+                    >
+                  </li>
+                  <li id="wl-luggage">
+                    <span class="bold">luggage</span>
+                    <span class="accent-string">/ˈlʌɡɪdʒ/</span> — багаж,
+                    валізи. Ex.:
+                    <span class="italic"
+                      >Please take all your luggage with you.</span
+                    >
+                  </li>
+                  <li id="wl-carriage">
+                    <span class="bold">carriage</span>
+                    <span class="accent-string">/ˈkærɪdʒ/</span> — вагон. Ex.:
+                    <span class="italic">Our seats are in carriage five.</span>
+                  </li>
+                  <li id="wl-conductor">
+                    <span class="bold">conductor</span>
+                    <span class="accent-string">/kənˈdʌktə/</span> — кондуктор.
+                    Ex.:
+                    <span class="italic"
+                      >The conductor checks our tickets.</span
+                    >
+                  </li>
+                  <li id="wl-on-time">
+                    <span class="bold">on time</span>
+                    <span class="accent-string">/ɒn ˈtaɪm/</span> — вчасно,
+                    точно за розкладом. Ex.:
+                    <span class="italic"
+                      >The train to Blue Lake is on time.</span
+                    >
+                  </li>
+                  <li id="wl-to-miss">
+                    <span class="bold">to miss</span>
+                    <span class="accent-string">/tə ˈmɪs/</span> — пропустити,
+                    запізнитися (на потяг). Ex.:
+                    <span class="italic"
+                      >Hurry up, or we will miss the train!</span
+                    >
+                  </li>
+                  <li id="wl-trip">
+                    <span class="bold">trip</span>
+                    <span class="accent-string">/trɪp/</span> — поїздка. Ex.:
+                    <span class="italic"
+                      >We have a school trip to the Christmas fair.</span
+                    >
+                  </li>
+                  <li id="wl-journey">
+                    <span class="bold">journey</span>
+                    <span class="accent-string">/ˈdʒɜːni/</span> — подорож,
+                    дорога. Ex.:
+                    <span class="italic">The journey takes two hours.</span>
+                  </li>
+                </ul>
+              </div>
+            </details>
+
+            <textarea
+              id="l25r-v-notes"
+              class="test-textarea"
+              placeholder="Vocabulary notes..."
+            ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 🍉 SECTION 2 -->
+      <section id="part-2" class="lesson-wrapper tab-content">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/watermelon.svg"
+                class="star"
+                alt="watermelon"
+              /><span>Grammar</span>
+            </h2>
+          </div>
+
+          <div class="lesson-content">
+            <h3 id="g-block-1">1: Present Simple Questions</h3>
+
+            <p><span class="bold">Wh-питання:</span></p>
+
+            <div class="callout3" id="g1-wh">
+              Wh-слово + <span class="bold">do / does</span> + підмет + V1 (без
+              -s) …?
+            </div>
+
+            <p><span class="bold">Yes/No питання:</span></p>
+
+            <div class="callout3" id="g1-yesno">
+              <span class="bold">Do / Does</span> + підмет + V1 …?
+            </div>
+
+            <ul style="list-style-type: square">
+              <li>
+                What time <span class="bold">does</span> the train
+                <span class="bold">leave</span>? (not <s>leaves</s>) ·
+                <span class="bold">Does</span> the train
+                <span class="bold">stop</span> here?
+              </li>
+              <li>
+                <span class="bold">does</span> — one: the train, he, she, it.
+                <span class="bold">do</span> — many: the trains, I, you, we,
+                they:
+                <em>Where <span class="bold">do</span> the passengers wait?</em>
+              </li>
+              <li>
+                Wh-слова:
+                <em
+                  >What time? Which platform? Where? How long? How much?
+                  When?</em
+                >
+              </li>
+              <li>
+                Прийменник іде в кінець:
+                <em
+                  >Which platform does the train leave
+                  <span class="bold">from</span>?</em
+                >
+              </li>
+              <li>
+                Дієслово <span class="bold">to be</span> без do/does:
+                <em>Is the train on time? Where is Platform 3?</em>
+              </li>
+              <li>
+                <span class="bold">Who</span> як підмет (хто виконує дію) — без
+                does: <em>Who checks the tickets?</em> Якщо who — додаток,
+                do/does потрібне: <em>Who does Mr. Hall help?</em>
+              </li>
+              <li>
+                Коротка відповідь:
+                <em
+                  >Does it leave at nine? — Yes, it
+                  <span class="bold">does</span>. / No, it
+                  <span class="bold">doesn't</span>.</em
+                >
+              </li>
+            </ul>
+
+            <!-- 📚 Exercise 1 -->
+            <details class="task" name="l25" id="l25-ex1">
+              <summary>
+                <h4>Exercise 1</h4>
+              </summary>
+              <div>
+                <ol start="1" style="line-height: 2">
+                  <li>О котрій відправляється потяг до Pine Hill?</li>
+                  <li>З якої платформи відправляється цей потяг?</li>
+                  <li>Скільки триває подорож?</li>
+                  <li>Чи потяг вчасно?</li>
+                  <li>Хто перевіряє квитки?</li>
+                  <li>О котрій відправляються потяги?</li>
+                </ol>
+                <textarea
+                  id="l25r-ex1"
+                  class="test-textarea"
+                  placeholder="Teacher notes / corrections..."
+                ></textarea>
+              </div>
+            </details>
+
+            <hr />
+
+            <h3 id="g-block-2">2: Time and timetables</h3>
+
+            <div class="tablecontainer" id="g2-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Хвилини</th>
+                    <th>Як кажемо</th>
+                    <th>Приклад</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>:00</td>
+                    <td>… <span class="bold">o'clock</span></td>
+                    <td>09:00 — nine o'clock</td>
+                  </tr>
+                  <tr>
+                    <td>:15</td>
+                    <td><span class="bold">a quarter past</span> …</td>
+                    <td>09:15 — a quarter past nine</td>
+                  </tr>
+                  <tr>
+                    <td>:30</td>
+                    <td><span class="bold">half past</span> …</td>
+                    <td>09:30 — half past nine</td>
+                  </tr>
+                  <tr>
+                    <td>:45</td>
+                    <td><span class="bold">a quarter to</span> …</td>
+                    <td>09:45 — a quarter to ten</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <ul style="list-style-type: square; margin-bottom: 16px">
+              <li>
+                <span class="bold">1–30 хвилин = PAST</span>: 09:10 — ten past
+                nine; 09:25 — twenty-five past nine.
+              </li>
+              <li>
+                <span class="bold">31–59 хвилин = TO</span> (скільки лишилось до
+                наступної години): 09:50 — ten to ten; 09:35 — twenty-five to
+                ten.
+              </li>
+              <li>
+                Не кратні п'яти хвилини додаємо слово <em>minutes</em>: 08:13 —
+                thirteen minutes past eight; 08:47 — thirteen minutes to nine.
+              </li>
+              <li>
+                Починаючи з <span class="bold">13:00</span> на табло віднімай 12
+                (12:10 лишається twelve):
+              </li>
+              <li>
+                ⚠️ Українське "пів на дев'яту" — це 8:30, тому англійською
+                <span class="bold">half past eight</span>.
+              </li>
+            </ul>
+
+            <div class="tablecontainer" id="g2-24h">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Табло</th>
+                    <th>Як сказати</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>12:10</td>
+                    <td>ten past twelve</td>
+                  </tr>
+                  <tr>
+                    <td>13:10</td>
+                    <td>ten past one</td>
+                  </tr>
+                  <tr>
+                    <td>14:20</td>
+                    <td>twenty past two</td>
+                  </tr>
+                  <tr>
+                    <td>17:45</td>
+                    <td>a quarter to six</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 📚 Exercise 2 -->
+            <details class="task" name="l25" id="l25-ex2">
+              <summary>
+                <h4>Exercise 2</h4>
+              </summary>
+              <div>
+                <ol start="1" style="line-height: 2">
+                  <li>Потяг відправляється о 8:30.</li>
+                  <li>Потяг прибуває о 10:50.</li>
+                  <li>Потяг до Blue Lake відправляється о 9:20.</li>
+                  <li>Подорож закінчується о 11:35.</li>
+                  <li>Потяг прибуває о 4:47.</li>
+                </ol>
+                <textarea
+                  id="l25r-ex2"
+                  class="test-textarea"
+                  placeholder="Teacher notes / corrections..."
+                ></textarea>
+              </div>
+            </details>
+
+            <hr />
+
+            <h3 id="g-block-3">3: Travel phrases</h3>
+
+            <p>Корисні фрази, щоб розпитати про потяг і розклад.</p>
+
+            <div id="g3-ask">
+              <h4>Asking about trains</h4>
+              <p class="task-description">
+                Ці фрази знадобляться на станції та на касі: коли питаєш про
+                потяг, час, тривалість чи ціну квитка.
+              </p>
+
+              <div class="tablecontainer" id="g3-ask-table">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Question</th>
+                      <th>Answer</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>What time does the next train to Pine Hill leave?</td>
+                      <td>It leaves at a quarter past eight.</td>
+                    </tr>
+                    <tr>
+                      <td>Which platform does it leave from?</td>
+                      <td>It leaves from Platform 1.</td>
+                    </tr>
+                    <tr>
+                      <td>How long does the journey take?</td>
+                      <td>It takes one hour and thirty minutes.</td>
+                    </tr>
+                    <tr>
+                      <td>Does this train stop at Holly Park?</td>
+                      <td>Yes, it does. / No, it doesn't.</td>
+                    </tr>
+                    <tr>
+                      <td>Is the train on time?</td>
+                      <td>Yes, it is. / No, it is delayed.</td>
+                    </tr>
+                    <tr>
+                      <td>How much does a return ticket cost?</td>
+                      <td>It costs eight pounds.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="g3-polite">
+              <h4>Polite phrases at the station</h4>
+              <ul style="list-style-type: square">
+                <li>
+                  <em
+                    >Excuse me, which platform does the train to Blue Lake leave
+                    from?</em
+                  >
+                </li>
+                <li>
+                  <em
+                    >Can I have a
+                    <span class="gloss" data-tr="квиток туди й назад"
+                      >return ticket</span
+                    >
+                    to Snow Town, please?</em
+                  >
+                </li>
+                <li>
+                  Щось незрозуміло? Скажи:
+                  <em>Can you repeat that, please?</em>
+                </li>
+                <li>
+                  <em>Thank you very much!</em> — <em>You're welcome.</em>
+                </li>
+              </ul>
+            </div>
+
+            <div id="g3-duration">
+              <h4>Time and journey</h4>
+              <ul style="list-style-type: square">
+                <li>
+                  <em
+                    >The train <span class="bold">leaves at</span> half past
+                    seven and <span class="bold">arrives at</span> a quarter to
+                    nine.</em
+                  >
+                </li>
+                <li>
+                  <em>1 hour</em>, але <em>2 hours</em>; якщо годин немає,
+                  кажемо тільки хвилини: <em>It takes forty-five minutes.</em>
+                </li>
+              </ul>
+              <div class="callout3" id="g3-arrival">
+                <span class="bold">Arrival = departure + journey</span><br />
+                Leaves at half past seven + journey one hour and fifteen minutes
+                → arrives at a quarter to nine.
+              </div>
+            </div>
+
+            <!-- 📚 Exercise 3 -->
+            <details class="task" name="l25" id="l25-ex3">
+              <summary>
+                <h4>Exercise 3</h4>
+              </summary>
+              <div>
+                <p>
+                  Подивись на Departure Board у вкладці Reading. Ти працюєш на
+                  станції: дай відповідь пасажиру повним реченням.
+                </p>
+                <ol start="1" style="line-height: 2">
+                  <li>
+                    Excuse me, which platform does the train to Blue Lake leave
+                    from?
+                  </li>
+                  <li>What time does the train to Pine Hill leave?</li>
+                  <li>How long does the journey to Snow Town take?</li>
+                  <li>
+                    Does the train to Holly Park leave before nine o'clock?
+                  </li>
+                </ol>
+                <textarea
+                  id="l25r-ex3"
+                  class="test-textarea"
+                  placeholder="Teacher notes / corrections..."
+                ></textarea>
+              </div>
+            </details>
+
+            <hr />
+
+            <h3 id="g-mixed">Mixed practice</h3>
+
+            <!-- 📚 Exercise 4 -->
+            <details class="task" name="l25" id="l25-ex4">
+              <summary>
+                <h4>Exercise 4</h4>
+              </summary>
+              <div>
+                <p>
+                  Склади до речення питання зі словами в дужках і скажи його
+                  вголос.
+                </p>
+                <ol start="1" style="line-height: 2">
+                  <li>
+                    The train to Pine Hill leaves at a quarter past eight.
+                    <em>(What time)</em>
+                  </li>
+                  <li>The passengers wait on the platform. <em>(Where)</em></li>
+                  <li>
+                    The journey to Snow Town takes three hours.
+                    <em>(How long)</em>
+                  </li>
+                  <li>Nora buys a return ticket. <em>(yes/no question)</em></li>
+                  <li>
+                    The train is on time today. <em>(yes/no question)</em>
+                  </li>
+                  <li>The conductor works on the train. <em>(Where)</em></li>
+                  <li>The tickets cost eight pounds. <em>(How much)</em></li>
+                  <li>The delayed train arrives at noon. <em>(When)</em></li>
+                </ol>
+                <textarea
+                  id="l25r-ex4"
+                  class="test-textarea"
+                  placeholder="Teacher notes / corrections..."
+                ></textarea>
+              </div>
+            </details>
+
+            <!-- 📚 Exercise 5 -->
+            <details class="task" name="l25" id="l25-ex5">
+              <summary>
+                <h4>Exercise 5</h4>
+              </summary>
+              <div>
+                <p>Прочитай час вголос.</p>
+                <p class="callout3" id="ex5-times">
+                  07:15 · 07:45 · 08:05 · 08:20 · 08:40 · 08:13 · 09:50 · 10:25
+                  · 11:35 · 11:47 · 12:10 · 12:55
+                </p>
+                <textarea
+                  id="l25r-ex5"
+                  class="test-textarea"
+                  placeholder="Teacher notes / corrections..."
+                ></textarea>
+              </div>
+            </details>
+
+            <!-- 📚 Exercise 6 -->
+            <details class="task" name="l25" id="l25-ex6">
+              <summary>
+                <h4>Exercise 6</h4>
+              </summary>
+              <div>
+                <p>Скажи цифрами (формат 08:15):</p>
+                <ol start="1" style="line-height: 2">
+                  <li>half past six</li>
+                  <li>a quarter to nine</li>
+                  <li>twenty past ten</li>
+                  <li>five to eleven</li>
+                  <li>twenty-five to one</li>
+                  <li>seventeen minutes past nine</li>
+                </ol>
+                <textarea
+                  id="l25r-ex6"
+                  class="test-textarea"
+                  placeholder="Teacher notes / corrections..."
+                ></textarea>
+              </div>
+            </details>
+
+            <!-- 📚 Exercise 7 -->
+            <details class="task" name="l25" id="l25-ex7">
+              <summary><h4>Exercise 7</h4></summary>
+              <div>
+                <p>
+                  Для кожного потяга скажи повними реченнями за зразком і назви
+                  час прибуття:
+                </p>
+                <p class="callout3 italic" id="ex7-pattern">
+                  The train leaves at … . The journey takes … . So it arrives at
+                  … .
+                </p>
+                <p>
+                  Приклад: leaves 07:30, journey 1 h 15 min →
+                  <em
+                    >The train leaves at half past seven. The journey takes one
+                    hour and fifteen minutes. So it arrives at a quarter to
+                    nine.</em
+                  >
+                </p>
+                <div class="tablecontainer" id="ex7-table">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th></th>
+                        <th>Leaves</th>
+                        <th>Journey</th>
+                        <th>Arrives</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>1</td>
+                        <td>09:15</td>
+                        <td>1 h 30 min</td>
+                        <td>
+                          <textarea
+                            id="l25r-ex7-table-r1c4"
+                            class="test-textarea cell-textarea"
+                            rows="1"
+                            aria-label="Row 1, column 4"
+                          ></textarea>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>2</td>
+                        <td>10:40</td>
+                        <td>50 min</td>
+                        <td>
+                          <textarea
+                            id="l25r-ex7-table-r2c4"
+                            class="test-textarea cell-textarea"
+                            rows="1"
+                            aria-label="Row 2, column 4"
+                          ></textarea>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>3</td>
+                        <td>11:20</td>
+                        <td>2 h 40 min</td>
+                        <td>
+                          <textarea
+                            id="l25r-ex7-table-r3c4"
+                            class="test-textarea cell-textarea"
+                            rows="1"
+                            aria-label="Row 3, column 4"
+                          ></textarea>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>4</td>
+                        <td>13:50</td>
+                        <td>1 h 25 min</td>
+                        <td>
+                          <textarea
+                            id="l25r-ex7-table-r4c4"
+                            class="test-textarea cell-textarea"
+                            rows="1"
+                            aria-label="Row 4, column 4"
+                          ></textarea>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>5</td>
+                        <td>14:35</td>
+                        <td>3 h 10 min</td>
+                        <td>
+                          <textarea
+                            id="l25r-ex7-table-r5c4"
+                            class="test-textarea cell-textarea"
+                            rows="1"
+                            aria-label="Row 5, column 4"
+                          ></textarea>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <textarea
+                  id="l25r-ex7"
+                  class="test-textarea"
+                  placeholder="Teacher notes / corrections..."
+                ></textarea>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 🍇 SECTION 3 -->
+      <section id="part-3" class="lesson-wrapper tab-content">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/grapes.svg"
+                class="star"
+                alt="grapes"
+              /><span>Speaking</span>
+            </h2>
+          </div>
+
+          <div class="lesson-content">
+            <h3 id="s1-info">Stage 1. Complete the Timetable</h3>
+
+            <p>
+              Робота в парі: у кожного з двох учасників є частина інформації про
+              розклад Winter Express на другу половину дня. Щоб заповнити
+              таблицю, треба ставити питання.
+            </p>
+
+            <ol start="1" style="line-height: 2">
+              <li>
+                Подивись на свою таблицю (Partner A). Порожні клітинки заповнює
+                інформація в Partner B.
+              </li>
+              <li>
+                Ставте питання по черзі. Питай повним питанням, а відповідай
+                повним реченням.
+              </li>
+              <li>
+                Час кажи <span class="bold">словами</span>, а в таблицю записуй
+                <span class="bold">цифрами</span>.
+              </li>
+              <li>
+                Не почула? Скажи: <em>Sorry, can you repeat that, please?</em>
+              </li>
+            </ol>
+
+            <div class="callout2" id="s1-example" style="margin: 16px 0">
+              <p style="margin: 0">
+                <span class="bold">Приклад:</span><br />B:
+                <em>What time does the train to Green Bay leave?</em><br />A:
+                <em>It leaves at a quarter past twelve.</em>
+              </p>
+              <p style="margin: 8px 0 0">
+                <span class="bold">Корисні фрази:</span>
+                <em
+                  >What time does the train to … leave? · Which platform does
+                  the train to … leave from? · It leaves at … / It leaves from
+                  Platform … .</em
+                >
+              </p>
+            </div>
+
+            <div id="s1-table">
+              <h4>Partner A</h4>
+              <div class="tablecontainer" id="s1-partner-a">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Train</th>
+                      <th>Destination</th>
+                      <th>Departs</th>
+                      <th>Platform</th>
+                      <th>Journey</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>A</td>
+                      <td>Green Bay</td>
+                      <td>12:15</td>
+                      <td>
+                        <textarea
+                          id="l25r-s1-partner-a-r1c4"
+                          class="test-textarea cell-textarea"
+                          rows="1"
+                          aria-label="Row 1, column 4"
+                        ></textarea>
+                      </td>
+                      <td>1 h 45 min</td>
+                    </tr>
+                    <tr>
+                      <td>B</td>
+                      <td>Red Bridge</td>
+                      <td>
+                        <textarea
+                          id="l25r-s1-partner-a-r2c3"
+                          class="test-textarea cell-textarea"
+                          rows="1"
+                          aria-label="Row 2, column 3"
+                        ></textarea>
+                      </td>
+                      <td>4</td>
+                      <td>45 min</td>
+                    </tr>
+                    <tr>
+                      <td>C</td>
+                      <td>Holly Park</td>
+                      <td>
+                        <textarea
+                          id="l25r-s1-partner-a-r3c3"
+                          class="test-textarea cell-textarea"
+                          rows="1"
+                          aria-label="Row 3, column 3"
+                        ></textarea>
+                      </td>
+                      <td>1</td>
+                      <td>45 min</td>
+                    </tr>
+                    <tr>
+                      <td>D</td>
+                      <td>Blue Lake</td>
+                      <td>13:10</td>
+                      <td>
+                        <textarea
+                          id="l25r-s1-partner-a-r4c4"
+                          class="test-textarea cell-textarea"
+                          rows="1"
+                          aria-label="Row 4, column 4"
+                        ></textarea>
+                      </td>
+                      <td>2 h 15 min</td>
+                    </tr>
+                    <tr>
+                      <td>E</td>
+                      <td>Pine Hill</td>
+                      <td>13:45</td>
+                      <td>
+                        <textarea
+                          id="l25r-s1-partner-a-r5c4"
+                          class="test-textarea cell-textarea"
+                          rows="1"
+                          aria-label="Row 5, column 4"
+                        ></textarea>
+                      </td>
+                      <td>1 h 30 min</td>
+                    </tr>
+                    <tr>
+                      <td>F</td>
+                      <td>Snow Town</td>
+                      <td>
+                        <textarea
+                          id="l25r-s1-partner-a-r6c3"
+                          class="test-textarea cell-textarea"
+                          rows="1"
+                          aria-label="Row 6, column 3"
+                        ></textarea>
+                      </td>
+                      <td>4</td>
+                      <td>2 h 50 min</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <details id="s1-check">
+                <summary>Show the full timetable (перевірка)</summary>
+                <div class="tablecontainer" id="s1-full">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Train</th>
+                        <th>Destination</th>
+                        <th>Departs</th>
+                        <th>Platform</th>
+                        <th>Journey</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>A</td>
+                        <td>Green Bay</td>
+                        <td>12:15</td>
+                        <td>2</td>
+                        <td>1 h 45 min</td>
+                      </tr>
+                      <tr>
+                        <td>B</td>
+                        <td>Red Bridge</td>
+                        <td>12:30</td>
+                        <td>4</td>
+                        <td>45 min</td>
+                      </tr>
+                      <tr>
+                        <td>C</td>
+                        <td>Holly Park</td>
+                        <td>12:50</td>
+                        <td>1</td>
+                        <td>45 min</td>
+                      </tr>
+                      <tr>
+                        <td>D</td>
+                        <td>Blue Lake</td>
+                        <td>13:10</td>
+                        <td>3</td>
+                        <td>2 h 15 min</td>
+                      </tr>
+                      <tr>
+                        <td>E</td>
+                        <td>Pine Hill</td>
+                        <td>13:45</td>
+                        <td>2</td>
+                        <td>1 h 30 min</td>
+                      </tr>
+                      <tr>
+                        <td>F</td>
+                        <td>Snow Town</td>
+                        <td>14:20</td>
+                        <td>4</td>
+                        <td>2 h 50 min</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+              <textarea
+                id="l25r-s1"
+                class="test-textarea"
+                placeholder="Teacher notes / corrections..."
+              ></textarea>
+            </div>
+
+            <hr />
+
+            <h3 id="s2">Stage 2. Guess the Train</h3>
+
+            <p>
+              Тепер таблиця повна. Один учасник загадує потяг (A–F) і не каже
+              який. Другий ставить
+              <span class="bold">питання "так / ні"</span> і викреслює рядки,
+              які не підходять. Можна поставити
+              <span class="bold">не більше 5 питань</span> (у другому раунді —
+              <span class="bold">не більше 4</span>), потім треба назвати потяг.
+              Потім міняєтеся ролями. Став питання, які відкидають якомога
+              більше потягів одразу.
+            </p>
+
+            <ul style="list-style-type: square">
+              <li>
+                <span class="bold">час:</span>
+                <em
+                  >Does the train leave before one o'clock? Does it leave after
+                  half past twelve?</em
+                >
+              </li>
+              <li>
+                <span class="bold">платформа:</span>
+                <em>Does it leave from Platform 2?</em>
+              </li>
+              <li>
+                <span class="bold">тривалість:</span>
+                <em
+                  >Does the journey take more than two hours? Does it take less
+                  than one hour?</em
+                >
+              </li>
+            </ul>
+
+            <div class="callout2" id="s2-phrases" style="margin: 16px 0">
+              <p style="margin: 0">
+                <span class="bold">Відповіді:</span>
+                <em>Yes, it does. / No, it doesn't.</em><br /><span class="bold"
+                  >Коли знаєш відповідь:</span
+                >
+                <em>I think it is the train to … .</em> —
+                <em>Yes, it is. / No, it isn't.</em>
+              </p>
+            </div>
+
+            <textarea
+              id="l25r-s2"
+              class="test-textarea"
+              placeholder="Teacher notes / corrections..."
+            ></textarea>
+
+            <hr />
+
+            <h3 id="s3-intro">Stage 3. The Clue Card</h3>
+
+            <p>
+              Пам'ятаєш проблему на станції? У чотирьох квитків немає пунктів
+              призначення, але кожен пасажир щось пам'ятає про свій потяг. Mr.
+              Hall записав усе на <span class="bold">Clue Card</span>. Допоможи
+              йому дізнатися, хто куди їде.
+            </p>
+
+            <h4>Departure Board</h4>
+
+            <div class="tablecontainer" id="s3-board">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Train</th>
+                    <th>Destination</th>
+                    <th>Departure</th>
+                    <th>Platform</th>
+                    <th>Journey</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Pine Hill</td>
+                    <td>08:15</td>
+                    <td>1</td>
+                    <td>1 h 30 min</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Blue Lake</td>
+                    <td>08:45</td>
+                    <td>3</td>
+                    <td>2 h 15 min</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>Holly Park</td>
+                    <td>09:30</td>
+                    <td>2</td>
+                    <td>45 min</td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td>Snow Town</td>
+                    <td>10:10</td>
+                    <td>4</td>
+                    <td>2 h 50 min</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div id="s3-clues">
+              <h4>Clues</h4>
+              <ol start="1" style="line-height: 2">
+                <li>Jack's train leaves before half past eight.</li>
+                <li>Oscar's train does not go to Holly Park or Snow Town.</li>
+                <li>Nora's train leaves later than Ruby's train.</li>
+              </ol>
+              <p>
+                <span class="bold">Extra clues</span> (перевір ними свою
+                відповідь):
+              </p>
+              <ol start="4" style="line-height: 2">
+                <li>Ruby's train arrives at a quarter past ten.</li>
+                <li>Nora's train leaves from Platform 4.</li>
+              </ol>
+            </div>
+
+            <div id="s3-howto">
+              <p>
+                <span class="bold">Як розв'язувати:</span> читай підказки вголос
+                по одній і <span class="bold">пояснюй свою думку вголос</span>.
+              </p>
+              <div class="callout2" id="s3-phrases" style="margin: 16px 0">
+                <p style="margin: 0">
+                  <span class="bold">Корисні фрази:</span>
+                  <em
+                    >So … / That means … / Now we know that … / It can't be …
+                    because …</em
+                  ><br /><span class="bold">Приклад початку:</span>
+                  <em
+                    >Jack's train leaves before half past eight. Only one train
+                    leaves before half past eight: the train to … . So Jack
+                    takes the train to … .</em
+                  >
+                </p>
+              </div>
+            </div>
+
+            <div id="s3-grid">
+              <h4>Solution grid</h4>
+              <div class="tablecontainer" id="s3-solution-grid">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Passenger</th>
+                      <th>Town</th>
+                      <th>Leaves at (words)</th>
+                      <th>Platform</th>
+                      <th>Arrives at (words)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Ruby</td>
+                      <td>
+                        <textarea
+                          id="l25r-s3-solution-grid-r1c2"
+                          class="test-textarea cell-textarea"
+                          rows="1"
+                          aria-label="Row 1, column 2"
+                        ></textarea>
+                      </td>
+                      <td>
+                        <textarea
+                          id="l25r-s3-solution-grid-r1c3"
+                          class="test-textarea cell-textarea"
+                          rows="1"
+                          aria-label="Row 1, column 3"
+                        ></textarea>
+                      </td>
+                      <td>
+                        <textarea
+                          id="l25r-s3-solution-grid-r1c4"
+                          class="test-textarea cell-textarea"
+                          rows="1"
+                          aria-label="Row 1, column 4"
+                        ></textarea>
+                      </td>
+                      <td>
+                        <textarea
+                          id="l25r-s3-solution-grid-r1c5"
+                          class="test-textarea cell-textarea"
+                          rows="1"
+                          aria-label="Row 1, column 5"
+                        ></textarea>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Jack</td>
+                      <td>
+                        <textarea
+                          id="l25r-s3-solution-grid-r2c2"
+                          class="test-textarea cell-textarea"
+                          rows="1"
+                          aria-label="Row 2, column 2"
+                        ></textarea>
+                      </td>
+                      <td>
+                        <textarea
+                          id="l25r-s3-solution-grid-r2c3"
+                          class="test-textarea cell-textarea"
+                          rows="1"
+                          aria-label="Row 2, column 3"
+                        ></textarea>
+                      </td>
+                      <td>
+                        <textarea
+                          id="l25r-s3-solution-grid-r2c4"
+                          class="test-textarea cell-textarea"
+                          rows="1"
+                          aria-label="Row 2, column 4"
+                        ></textarea>
+                      </td>
+                      <td>
+                        <textarea
+                          id="l25r-s3-solution-grid-r2c5"
+                          class="test-textarea cell-textarea"
+                          rows="1"
+                          aria-label="Row 2, column 5"
+                        ></textarea>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Nora</td>
+                      <td>
+                        <textarea
+                          id="l25r-s3-solution-grid-r3c2"
+                          class="test-textarea cell-textarea"
+                          rows="1"
+                          aria-label="Row 3, column 2"
+                        ></textarea>
+                      </td>
+                      <td>
+                        <textarea
+                          id="l25r-s3-solution-grid-r3c3"
+                          class="test-textarea cell-textarea"
+                          rows="1"
+                          aria-label="Row 3, column 3"
+                        ></textarea>
+                      </td>
+                      <td>
+                        <textarea
+                          id="l25r-s3-solution-grid-r3c4"
+                          class="test-textarea cell-textarea"
+                          rows="1"
+                          aria-label="Row 3, column 4"
+                        ></textarea>
+                      </td>
+                      <td>
+                        <textarea
+                          id="l25r-s3-solution-grid-r3c5"
+                          class="test-textarea cell-textarea"
+                          rows="1"
+                          aria-label="Row 3, column 5"
+                        ></textarea>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Oscar</td>
+                      <td>
+                        <textarea
+                          id="l25r-s3-solution-grid-r4c2"
+                          class="test-textarea cell-textarea"
+                          rows="1"
+                          aria-label="Row 4, column 2"
+                        ></textarea>
+                      </td>
+                      <td>
+                        <textarea
+                          id="l25r-s3-solution-grid-r4c3"
+                          class="test-textarea cell-textarea"
+                          rows="1"
+                          aria-label="Row 4, column 3"
+                        ></textarea>
+                      </td>
+                      <td>
+                        <textarea
+                          id="l25r-s3-solution-grid-r4c4"
+                          class="test-textarea cell-textarea"
+                          rows="1"
+                          aria-label="Row 4, column 4"
+                        ></textarea>
+                      </td>
+                      <td>
+                        <textarea
+                          id="l25r-s3-solution-grid-r4c5"
+                          class="test-textarea cell-textarea"
+                          rows="1"
+                          aria-label="Row 4, column 5"
+                        ></textarea>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="s3-present">
+              <h4>Present the solution</h4>
+              <p class="callout3 italic" id="s3-pattern">
+                [Name] takes the train to [town]. It leaves at [time] from
+                Platform [number] and arrives at [time].
+              </p>
+              <details id="s3-answers">
+                <summary>Show the answers</summary>
+                <ol start="1" style="line-height: 2">
+                  <li>
+                    Clue 1: only train 1 (08:15) leaves before half past eight →
+                    <strong>Jack: Pine Hill</strong>.
+                  </li>
+                  <li>
+                    Clue 2: Oscar does not go to Holly Park or Snow Town, and
+                    Pine Hill is taken → <strong>Oscar: Blue Lake</strong>.
+                  </li>
+                  <li>
+                    Holly Park (09:30) and Snow Town (10:10) are left. Clue 3:
+                    Nora leaves later than Ruby →
+                    <strong>Ruby: Holly Park</strong>,
+                    <strong>Nora: Snow Town</strong>.
+                  </li>
+                  <li>
+                    Extra clues: Ruby 09:30 + 45 min = 10:15 ✓. Nora's platform
+                    is 4 ✓.
+                  </li>
+                </ol>
+                <div class="tablecontainer" id="s3-answers-table">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Passenger</th>
+                        <th>Town</th>
+                        <th>Leaves at</th>
+                        <th>Platform</th>
+                        <th>Arrives at</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Ruby</td>
+                        <td>Holly Park</td>
+                        <td>half past nine</td>
+                        <td>2</td>
+                        <td>a quarter past ten</td>
+                      </tr>
+                      <tr>
+                        <td>Jack</td>
+                        <td>Pine Hill</td>
+                        <td>a quarter past eight</td>
+                        <td>1</td>
+                        <td>a quarter to ten</td>
+                      </tr>
+                      <tr>
+                        <td>Nora</td>
+                        <td>Snow Town</td>
+                        <td>ten past ten</td>
+                        <td>4</td>
+                        <td>one o'clock</td>
+                      </tr>
+                      <tr>
+                        <td>Oscar</td>
+                        <td>Blue Lake</td>
+                        <td>a quarter to nine</td>
+                        <td>3</td>
+                        <td>eleven o'clock</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+              <textarea
+                id="l25r-s3"
+                class="test-textarea"
+                placeholder="Teacher notes / corrections..."
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>🌷 🍓 🌿 Made by Olena Hapchyna 🌿 🍓 🌷</p>
+
+      <div class="footer-credits">
+        <span
+          >Fruit icons by
+          <a
+            href="https://www.svgrepo.com/collection/fruits-vectors/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >An Nguyen</a
+          ></span
+        >
+        |
+        <a href="../credits.html" target="_blank">Credits &amp; Licenses</a>
+      </div>
+    </footer>
+
+    <button
+      id="scrollToTopBtn"
+      class="scroll-to-top"
+      aria-label="Scroll to top"
+    >
+      <img src="../media/icons/apple.svg" />
+    </button>
+
+    <dialog id="clear-confirm-dialog" class="custom-dialog">
+      <div class="dialog-content">
+        <h3>⚠️ Attention!</h3>
+        <p>Do you really want to delete ALL your answers and start over?</p>
+        <div class="dialog-actions">
+          <button type="button" id="dialog-cancel-btn">No</button>
+          <button type="button" id="dialog-confirm-btn">Yes, delete</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      document.querySelectorAll(".gloss").forEach(function (el) {
+        var pill = document.createElement("span");
+        pill.className = "tr-pill";
+        pill.textContent = el.getAttribute("data-tr");
+        el.insertAdjacentElement("afterend", pill);
+        function toggle() {
+          pill.classList.toggle("show");
+        }
+        el.addEventListener("click", toggle);
+        el.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+      });
+
+      document.addEventListener("click", (event) => {
+        const word = event.target.closest(".reveal");
+        if (word) {
+          word.classList.toggle("revealed");
+        }
+      });
+    </script>
+
+    <script>
+      (function () {
+        var m = document.getElementById("l25-wb");
+        if (!m) return;
+        var key = "lms_wb_" + location.pathname.replace(/[^a-zA-Z0-9]/g, "_"),
+          bank = m.querySelector(".wb-bank"),
+          zones = [].slice.call(m.querySelectorAll(".wb-zone")),
+          chips = [].slice.call(m.querySelectorAll(".draggable-word")),
+          cur = null;
+        var fb = document.getElementById("wb-feedback");
+        function clearMarks() {
+          zones.forEach(function (z) {
+            z.classList.remove("wb-correct", "wb-wrong");
+          });
+          if (fb) fb.textContent = "";
+        }
+        function save() {
+          clearMarks();
+          var s = {};
+          chips.forEach(function (c) {
+            var i = zones.indexOf(c.parentNode);
+            if (i > -1) s[c.textContent.trim()] = i;
+          });
+          try {
+            localStorage.setItem(key, JSON.stringify(s));
+          } catch (e) {}
+        }
+        try {
+          var s = JSON.parse(localStorage.getItem(key) || "{}");
+          chips.forEach(function (c) {
+            var t = c.textContent.trim();
+            if (s[t] != null && zones[s[t]]) zones[s[t]].appendChild(c);
+          });
+        } catch (e) {}
+        chips.forEach(function (c) {
+          c.addEventListener("dragstart", function (e) {
+            cur = c;
+            e.dataTransfer.setData("text/plain", c.textContent);
+            setTimeout(function () {
+              c.classList.add("dragging");
+            }, 0);
+          });
+          c.addEventListener("dragend", function () {
+            c.classList.remove("dragging");
+            cur = null;
+            save();
+          });
+        });
+        [bank].concat(zones).forEach(function (z) {
+          z.addEventListener("dragover", function (e) {
+            e.preventDefault();
+            z.classList.add("drag-over");
+          });
+          z.addEventListener("dragleave", function () {
+            z.classList.remove("drag-over");
+          });
+          z.addEventListener("drop", function (e) {
+            e.preventDefault();
+            z.classList.remove("drag-over");
+            if (cur) {
+              z.appendChild(cur);
+              save();
+            }
+          });
+        });
+        document
+          .getElementById("wb-check-btn")
+          .addEventListener("click", function () {
+            clearMarks();
+            var left = bank.querySelectorAll(".draggable-word").length;
+            if (left) {
+              fb.textContent =
+                "Спочатку розстав усі слова з банку (залишилось: " +
+                left +
+                ").";
+              return;
+            }
+            var ok = 0;
+            zones.forEach(function (z) {
+              var got = [].slice
+                .call(z.querySelectorAll(".draggable-word"))
+                .map(function (c) {
+                  return c.textContent.trim();
+                })
+                .sort()
+                .join("|");
+              var want = z
+                .getAttribute("data-answer")
+                .split("|")
+                .sort()
+                .join("|");
+              var good = got === want;
+              if (good) ok++;
+              z.classList.add(good ? "wb-correct" : "wb-wrong");
+            });
+            fb.textContent =
+              ok === zones.length
+                ? "🎉 Усе правильно!"
+                : "Правильно: " +
+                  ok +
+                  " з " +
+                  zones.length +
+                  ". Спробуй ще раз у червоних реченнях.";
+          });
+        m.querySelector(".inline-reset-btn").addEventListener(
+          "click",
+          function () {
+            chips.forEach(function (c) {
+              bank.appendChild(c);
+            });
+            save();
+          },
+        );
+      })();
+    </script>
+  </body>
+</html>

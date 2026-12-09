@@ -403,6 +403,7 @@ p code {
   text-align: center;
   margin: 20px 0;
   line-height: 2;
+  border: 1px solid var(--brand3);
 }
 
 [data-theme="dark"] .callout3 {
@@ -2151,7 +2152,7 @@ pre::-webkit-scrollbar-thumb,
 .inline-drop-zone .draggable-word {
   border: none;
   background-color: transparent;
-  color: var(--brand2);
+  color: var(--brand3);
   font-size: 15px;
   padding: 0;
   width: 100%;
