@@ -280,7 +280,94 @@
           </div>
 
           <div class="lesson-content">
-            <h3 id="p1-reading">1. Reading</h3>
+            <h3 id="p1-wordlist">1. Word list</h3>
+
+            <ul
+              id="p1-wordlist-items"
+              style="list-style-type: square; line-height: 1.8"
+            >
+              <li id="wl-platform">
+                <span class="bold">platform</span>
+                <span class="accent-string">/ˈplætfɔːm/</span> — платформа,
+                перон. Ex.:
+                <span class="italic">The train leaves from Platform 2.</span>
+              </li>
+              <li id="wl-departure">
+                <span class="bold">departure</span>
+                <span class="accent-string">/dɪˈpɑːtʃə/</span> — відправлення.
+                Ex.:
+                <span class="italic">The departure is at ten past ten.</span>
+              </li>
+              <li id="wl-arrival">
+                <span class="bold">arrival</span>
+                <span class="accent-string">/əˈraɪvl/</span> — прибуття. Ex.:
+                <span class="italic"
+                  >The arrival is at a quarter to twelve.</span
+                >
+              </li>
+              <li id="wl-delayed">
+                <span class="bold">delayed</span>
+                <span class="accent-string">/dɪˈleɪd/</span> — затриманий, той,
+                що запізнюється. Ex.:
+                <span class="italic"
+                  >Our train is delayed by twenty minutes.</span
+                >
+              </li>
+              <li id="wl-luggage">
+                <span class="bold">luggage</span>
+                <span class="accent-string">/ˈlʌɡɪdʒ/</span> — багаж, валізи.
+                Ex.:
+                <span class="italic"
+                  >Please take all your luggage with you.</span
+                >
+              </li>
+              <li id="wl-carriage">
+                <span class="bold">carriage</span>
+                <span class="accent-string">/ˈkærɪdʒ/</span> — вагон. Ex.:
+                <span class="italic">Our seats are in carriage five.</span>
+              </li>
+              <li id="wl-conductor">
+                <span class="bold">conductor</span>
+                <span class="accent-string">/kənˈdʌktə/</span> — кондуктор. Ex.:
+                <span class="italic">The conductor checks our tickets.</span>
+                <br />
+                <span class="small"
+                  >💡 У британській англійській у потягах частіше кажуть
+                  <em>guard</em> або <em>ticket inspector</em>. Слово
+                  <em>conductor</em> звичніше для США (і для автобусів у
+                  Британії).</span
+                >
+              </li>
+              <li id="wl-on-time">
+                <span class="bold">on time</span>
+                <span class="accent-string">/ɒn ˈtaɪm/</span> — вчасно, точно за
+                розкладом. Ex.:
+                <span class="italic">The train to Bristol is on time.</span>
+              </li>
+              <li id="wl-to-miss">
+                <span class="bold">to miss</span>
+                <span class="accent-string">/tə ˈmɪs/</span> — пропустити,
+                запізнитися (на потяг). Ex.:
+                <span class="italic">Hurry up, or we will miss the train!</span>
+              </li>
+              <li id="wl-trip">
+                <span class="bold">trip</span>
+                <span class="accent-string">/trɪp/</span> — поїздка. Ex.:
+                <span class="italic"
+                  >We have a business trip to Bristol next week.</span
+                >
+              </li>
+              <li id="wl-journey">
+                <span class="bold">journey</span>
+                <span class="accent-string">/ˈdʒɜːni/</span> — подорож, дорога.
+                Ex.:
+                <span class="italic">The journey takes two hours.</span>
+              </li>
+            </ul>
+
+            <hr />
+
+            <h3 id="p1-reading">2. Reading</h3>
 
             <p class="task-description">
               Спочатку подивись на
@@ -295,10 +382,15 @@
               <h4 style="margin: 0">Reading a Train Timetable</h4>
 
               <p id="r-intro">
-                Most railway stations have a departure board. It shows the main
-                information about each train: the destination, the departure
-                time, the platform and sometimes the length of the journey. Here
-                is an example:
+                Most
+                <span class="gloss" data-tr="залізничні">railway</span> stations
+                have a departure board. It shows the main information about each
+                train: the
+                <span class="gloss" data-tr="пункт призначення"
+                  >destination</span
+                >, the departure time, the platform and sometimes the
+                <span class="gloss" data-tr="тривалість">length</span> of the
+                journey. Here is an example:
               </p>
 
               <div class="tablecontainer" id="r-board">
@@ -337,7 +429,7 @@
                     <tr>
                       <td>4</td>
                       <td>York</td>
-                      <td>10:10</td>
+                      <td>15:10</td>
                       <td>4</td>
                       <td>2 h 50 min</td>
                     </tr>
@@ -345,37 +437,45 @@
                 </table>
               </div>
 
-              <p id="r-terms" style="margin-bottom: 0">
+              <p id="r-terms">
                 <span class="bold">Departure</span> = час відправлення,
                 <span class="bold">journey</span> = скільки триває дорога.
-                <span class="bold">Arrival</span> (час прибуття) на табло немає,
-                його можна порахувати.
-              </p>
-            </div>
-
-            <div class="callout2" id="r-time-box" style="margin-bottom: 16px">
-              <h4 style="margin: 0">Time and arrival</h4>
-
-              <p id="r-clock">
-                Timetables usually use the 24-hour clock, so 14:20 means twenty
-                past two in the afternoon. The arrival time is often not shown,
-                but it is easy to
+                <span class="bold">Arrival</span> (час прибуття) на табло
+                зазвичай немає, але його легко
                 <span class="gloss" data-tr="обчислити">calculate</span>:
                 departure time + journey time.
               </p>
 
-              <p id="r-tripjourney" style="margin-bottom: 0">
+              <p id="r-clock">
+                Timetables usually use the 24-hour clock, so 14:20 means twenty
+                past two in the afternoon.
+              </p>
+
+              <p id="r-tripjourney">
                 💡 <span class="bold">trip чи journey?</span><br /><span
                   class="bold"
                   >trip</span
                 >
                 — поїздка кудись (і назад):
-                <em>a business trip, a trip to the coast</em>.<br /><span
-                  class="bold"
-                  >journey</span
-                >
+                <em
+                  >a <span class="gloss" data-tr="ділова">business</span> trip,
+                  a trip to the
+                  <span class="gloss" data-tr="узбережжя">coast</span></em
+                >.<br /><span class="bold">journey</span>
                 — сама дорога з одного місця в інше:
                 <em>The journey takes two hours.</em>
+              </p>
+
+              <p id="r-board-task" class="task-description">
+                Прочитай вголос кожен рядок таблиці повним реченням. Час кажи
+                словами. Для останнього потяга ще й порахуй час прибуття
+                (arrival time) і скажи його.
+              </p>
+
+              <p id="r-board-example" class="italic" style="margin-bottom: 0">
+                Приклад: Train number 1 to Oxford leaves from Platform 1 at a
+                quarter past eight. The journey takes one hour and thirty
+                minutes.
               </p>
             </div>
 
@@ -402,9 +502,9 @@
                   you."
                 </p>
                 <p class="italic">
-                  "Attention, please. The train to Norwich is
-                  <span class="bold">delayed</span>. It leaves at twenty to
-                  twelve, not at twenty past eleven."
+                  "<span class="gloss" data-tr="Увага">Attention</span>, please.
+                  The train to Norwich is <span class="bold">delayed</span>. It
+                  leaves at twenty to twelve, not at twenty past eleven."
                 </p>
                 <p class="italic" style="margin-bottom: 0">
                   "The train to Bristol is <span class="bold">on time</span>.
@@ -419,8 +519,10 @@
 
               <p id="r-staff" style="margin-bottom: 0">
                 The <span class="bold">conductor</span> checks the tickets on
-                the train, and the carriages are numbered, so it is easy to find
-                your seat. To
+                the train, and the carriages are
+                <span class="gloss" data-tr="пронумеровані">numbered</span>, so
+                it is easy to find your
+                <span class="gloss" data-tr="місце">seat</span>. To
                 <span class="gloss" data-tr="уникнути">avoid</span>
                 <span class="bold">missing</span> a train, it is a good idea to
                 arrive at the station about fifteen minutes before departure.
@@ -455,7 +557,7 @@
 
             <hr />
 
-            <h3 id="p1-vocab">2. Vocabulary</h3>
+            <h3 id="p1-vocab">3. Vocabulary</h3>
 
             <div class="soft-callout" id="l25-wb">
               <div class="sorting-header">
@@ -531,8 +633,8 @@
                   ></span>
                 </li>
                 <li>
-                  Дорога до Bristol триває дві години, і потяг приїжджає точно
-                  за розкладом.
+                  Дорога триває дві години, і потяг приїжджає точно за
+                  розкладом.
                   <span
                     class="inline-drop-zone wb-zone"
                     data-answer="journey|on time"
@@ -555,100 +657,6 @@
                 ></p>
               </div>
             </div>
-
-            <!-- 📚 Word list -->
-            <details class="task" name="l25" id="p1-wordlist">
-              <summary>
-                <h4>Word list</h4>
-              </summary>
-              <div>
-                <ul
-                  id="p1-wordlist-items"
-                  style="list-style-type: square; line-height: 1.8"
-                >
-                  <li id="wl-platform">
-                    <span class="bold">platform</span>
-                    <span class="accent-string">/ˈplætfɔːm/</span> — платформа,
-                    перон. Ex.:
-                    <span class="italic"
-                      >The train leaves from Platform 2.</span
-                    >
-                  </li>
-                  <li id="wl-departure">
-                    <span class="bold">departure</span>
-                    <span class="accent-string">/dɪˈpɑːtʃə/</span> —
-                    відправлення. Ex.:
-                    <span class="italic"
-                      >The departure is at ten past ten.</span
-                    >
-                  </li>
-                  <li id="wl-arrival">
-                    <span class="bold">arrival</span>
-                    <span class="accent-string">/əˈraɪvl/</span> — прибуття.
-                    Ex.:
-                    <span class="italic"
-                      >The arrival is at a quarter to twelve.</span
-                    >
-                  </li>
-                  <li id="wl-delayed">
-                    <span class="bold">delayed</span>
-                    <span class="accent-string">/dɪˈleɪd/</span> — затриманий,
-                    той, що запізнюється. Ex.:
-                    <span class="italic"
-                      >Our train is delayed by twenty minutes.</span
-                    >
-                  </li>
-                  <li id="wl-luggage">
-                    <span class="bold">luggage</span>
-                    <span class="accent-string">/ˈlʌɡɪdʒ/</span> — багаж,
-                    валізи. Ex.:
-                    <span class="italic"
-                      >Please take all your luggage with you.</span
-                    >
-                  </li>
-                  <li id="wl-carriage">
-                    <span class="bold">carriage</span>
-                    <span class="accent-string">/ˈkærɪdʒ/</span> — вагон. Ex.:
-                    <span class="italic">Our seats are in carriage five.</span>
-                  </li>
-                  <li id="wl-conductor">
-                    <span class="bold">conductor</span>
-                    <span class="accent-string">/kənˈdʌktə/</span> — кондуктор.
-                    Ex.:
-                    <span class="italic"
-                      >The conductor checks our tickets.</span
-                    >
-                  </li>
-                  <li id="wl-on-time">
-                    <span class="bold">on time</span>
-                    <span class="accent-string">/ɒn ˈtaɪm/</span> — вчасно,
-                    точно за розкладом. Ex.:
-                    <span class="italic">The train to Bristol is on time.</span>
-                  </li>
-                  <li id="wl-to-miss">
-                    <span class="bold">to miss</span>
-                    <span class="accent-string">/tə ˈmɪs/</span> — пропустити,
-                    запізнитися (на потяг). Ex.:
-                    <span class="italic"
-                      >Hurry up, or we will miss the train!</span
-                    >
-                  </li>
-                  <li id="wl-trip">
-                    <span class="bold">trip</span>
-                    <span class="accent-string">/trɪp/</span> — поїздка. Ex.:
-                    <span class="italic"
-                      >We have a business trip to Bristol next week.</span
-                    >
-                  </li>
-                  <li id="wl-journey">
-                    <span class="bold">journey</span>
-                    <span class="accent-string">/ˈdʒɜːni/</span> — подорож,
-                    дорога. Ex.:
-                    <span class="italic">The journey takes two hours.</span>
-                  </li>
-                </ul>
-              </div>
-            </details>
 
             <textarea
               id="l25r-v-notes"
@@ -693,7 +701,10 @@
                 What time <span class="bold">does</span> the train
                 <span class="bold">leave</span>? (not <s>leaves</s>) ·
                 <span class="bold">Does</span> the train
-                <span class="bold">stop</span> here?
+                <span class="bold"
+                  ><span class="gloss" data-tr="зупинятися">stop</span></span
+                >
+                here?
               </li>
               <li>
                 <span class="bold">does</span> — one: the train, he, she, it.
@@ -740,6 +751,7 @@
                 <h4>Exercise 1</h4>
               </summary>
               <div>
+                <p>Переклади питання англійською.</p>
                 <ol start="1" style="line-height: 2">
                   <li>О котрій відправляється потяг до Oxford?</li>
                   <li>З якої платформи відправляється цей потяг?</li>
@@ -809,12 +821,12 @@
                 thirteen minutes past eight; 08:47 — thirteen minutes to nine.
               </li>
               <li>
-                Починаючи з <span class="bold">13:00</span> на табло віднімай 12
-                (12:10 лишається twelve):
-              </li>
-              <li>
                 ⚠️ Українське "пів на дев'яту" — це 8:30, тому англійською
                 <span class="bold">half past eight</span>.
+              </li>
+              <li>
+                Починаючи з <span class="bold">13:00</span> на табло віднімай 12
+                (12:10 лишається twelve):
               </li>
             </ul>
 
@@ -853,6 +865,7 @@
                 <h4>Exercise 2</h4>
               </summary>
               <div>
+                <p>Переклади англійською. Час пиши словами.</p>
                 <ol start="1" style="line-height: 2">
                   <li>Потяг відправляється о 8:30.</li>
                   <li>Потяг прибуває о 10:50.</li>
@@ -911,8 +924,14 @@
                       <td>Yes, it is. / No, it is delayed.</td>
                     </tr>
                     <tr>
-                      <td>How much does a return ticket cost?</td>
-                      <td>It costs eight pounds.</td>
+                      <td>
+                        How much does a return ticket
+                        <span class="gloss" data-tr="коштувати">cost</span>?
+                      </td>
+                      <td>
+                        It costs eight
+                        <span class="gloss" data-tr="фунти">pounds</span>.
+                      </td>
                     </tr>
                   </tbody>
                 </table>
@@ -924,8 +943,8 @@
               <ul style="list-style-type: square">
                 <li>
                   <em
-                    >Excuse me, which platform does the train to Bristol leave
-                    from?</em
+                    ><span class="gloss" data-tr="Вибачте">Excuse me</span>,
+                    which platform does the train to Bristol leave from?</em
                   >
                 </li>
                 <li>
@@ -939,10 +958,21 @@
                 </li>
                 <li>
                   Щось незрозуміло? Скажи:
-                  <em>Can you repeat that, please?</em>
+                  <em
+                    >Can you
+                    <span class="gloss" data-tr="повторити">repeat</span> that,
+                    please?</em
+                  >
                 </li>
                 <li>
-                  <em>Thank you very much!</em> — <em>You're welcome.</em>
+                  <em>Thank you very much!</em> —
+                  <em
+                    ><span
+                      class="gloss"
+                      data-tr="Будь ласка (у відповідь на подяку)"
+                      >You're welcome</span
+                    >.</em
+                  >
                 </li>
               </ul>
             </div>
@@ -976,8 +1006,9 @@
               </summary>
               <div>
                 <p>
-                  Подивись на Departure Board у вкладці Reading. Ти працюєш на
-                  станції: дай відповідь пасажиру повним реченням.
+                  Подивись на Departure Board у вкладці Reading &amp;
+                  Vocabulary. Ти працюєш на станції: дай відповідь пасажиру
+                  повним реченням.
                 </p>
                 <ol start="1" style="line-height: 2">
                   <li>
@@ -1019,7 +1050,7 @@
                   </li>
                   <li>The passengers wait on the platform. <em>(Where)</em></li>
                   <li>
-                    The journey to York takes three hours.
+                    The journey to York takes two hours and fifty minutes.
                     <em>(How long)</em>
                   </li>
                   <li>
@@ -1217,8 +1248,8 @@
 
             <ol start="1" style="line-height: 2">
               <li>
-                Подивись на свою таблицю (Partner A). Порожні клітинки заповнює
-                інформація в Partner B.
+                Подивись на свою таблицю (Partner A). Інформацію для порожніх
+                клітинок має Partner B (викладачка).
               </li>
               <li>
                 Ставте питання по черзі. Питай повним питанням, а відповідай
@@ -1229,7 +1260,12 @@
                 <span class="bold">цифрами</span>.
               </li>
               <li>
-                Не почула? Скажи: <em>Sorry, can you repeat that, please?</em>
+                Не почула? Скажи:
+                <em
+                  >Sorry, can you
+                  <span class="gloss" data-tr="повторити">repeat</span> that,
+                  please?</em
+                >
               </li>
             </ol>
 
@@ -1350,6 +1386,16 @@
                   </tbody>
                 </table>
               </div>
+              <!--
+              TEACHER: Partner B table (student is Partner A)
+              Train | Destination | Departs | Platform | Journey
+              A | Norwich    | (blank) | 2       | 1 h 45 min
+              B | Canterbury | 12:30   | (blank) | 45 min
+              C | Cambridge  | 12:50   | (blank) | 45 min
+              D | Bristol    | (blank) | 3       | 2 h 15 min
+              E | Oxford     | (blank) | 2       | 1 h 30 min
+              F | York       | 14:20   | (blank) | 2 h 50 min
+              -->
               <details id="s1-check">
                 <summary>Show the full timetable (перевірка)</summary>
                 <div class="tablecontainer" id="s1-full">
@@ -1518,7 +1564,7 @@
                   <tr>
                     <td>4</td>
                     <td>York</td>
-                    <td>10:10</td>
+                    <td>15:10</td>
                     <td>4</td>
                     <td>2 h 50 min</td>
                   </tr>
@@ -1534,7 +1580,11 @@
                 <li>
                   You want to arrive between half past ten and half past eleven.
                 </li>
-                <li>You are not in a hurry. You choose the longest journey.</li>
+                <li>
+                  You are not
+                  <span class="gloss" data-tr="поспішає">in a hurry</span>. You
+                  choose the longest journey.
+                </li>
               </ol>
             </div>
 
@@ -1729,7 +1779,7 @@
                   </li>
                   <li>
                     Arrivals: Oxford 09:45, Cambridge 10:15, Bristol 08:45 + 2 h
-                    15 min = 11:00, York 13:00 → <strong>Bristol</strong>.
+                    15 min = 11:00, York 18:00 → <strong>Bristol</strong>.
                   </li>
                   <li>
                     The longest journey is 2 h 50 min → <strong>York</strong>.
@@ -1771,9 +1821,9 @@
                       <tr>
                         <td>4</td>
                         <td>York</td>
-                        <td>ten past ten</td>
+                        <td>ten past three</td>
                         <td>4</td>
-                        <td>one o'clock</td>
+                        <td>six o'clock</td>
                       </tr>
                     </tbody>
                   </table>
@@ -1788,6 +1838,87 @@
           </div>
         </div>
       </section>
+      <!--
+      TEACHER ANSWER KEY (HIDDEN FROM STUDENT VIEW)
+
+      READING (questions):
+      1. The destination, the departure time, the platform, and sometimes the length of the journey.
+      2. Departure time + journey time.
+      3. On time = the train leaves at the scheduled time. If it is delayed, the board shows a new departure time.
+      4. Platform 2.
+      5. Two hours and fifty minutes.
+      6. So it is easy to find your seat.
+      7. About fifteen minutes before departure.
+      8. Open. Sample: I check the board, wait on the platform and listen to the announcements. / I ask the staff.
+
+      Board task: train 4 to York arrives at six o'clock (15:10 + 2 h 50 min = 18:00).
+
+      WORD BANK:
+      1 delayed. 2 platform. 3 to miss. 4 conductor + carriage. 5 departure + arrival. 6 luggage + trip. 7 journey + on time.
+
+      GRAMMAR
+      Ex 1:
+      1. What time does the train to Oxford leave?
+      2. Which platform does the train leave from?
+      3. How long does the journey take?
+      4. Is the train on time?
+      5. Who checks the tickets?
+      6. What time do the trains leave?
+
+      Ex 2:
+      1. The train leaves at half past eight.
+      2. The train arrives at ten to eleven.
+      3. The train to Bristol leaves at twenty past nine.
+      4. The journey ends at twenty-five to twelve.
+      5. The train arrives at thirteen minutes to five.
+
+      Ex 3 (board):
+      1. The train to Bristol leaves from Platform 3.
+      2. It leaves at a quarter past eight.
+      3. The journey takes two hours and fifty minutes.
+      4. No, it doesn't. It leaves at half past nine.
+
+      Ex 4:
+      1. What time does the train to Oxford leave?
+      2. Where do the passengers wait?
+      3. How long does the journey to York take?
+      4. Does the passenger buy a return ticket?
+      5. Is the train on time today?
+      6. Where does the conductor work?
+      7. How much do the tickets cost?
+      8. When does the delayed train arrive?
+
+      Ex 5:
+      07:15 a quarter past seven · 07:45 a quarter to eight · 08:05 five past eight · 08:20 twenty past eight
+      08:40 twenty to nine · 08:13 thirteen minutes past eight · 09:50 ten to ten · 10:25 twenty-five past ten
+      11:35 twenty-five to twelve · 11:47 thirteen minutes to twelve · 12:10 ten past twelve · 12:55 five to one
+
+      Ex 6: 1) 06:30 2) 08:45 3) 10:20 4) 10:55 5) 12:35 6) 09:17
+
+      Ex 7:
+      1. 09:15 + 1 h 30 min = 10:45, a quarter to eleven.
+      2. 10:40 + 50 min = 11:30, half past eleven.
+      3. 11:20 + 2 h 40 min = 14:00, two o'clock.
+      4. 13:50 + 1 h 25 min = 15:15, a quarter past three.
+      5. 14:35 + 3 h 10 min = 17:45, a quarter to six.
+      Full sentence (no. 3): The train leaves at twenty past eleven. The journey takes two hours and forty minutes. So it arrives at two o'clock.
+
+      SPEAKING
+      Stage 1 (full timetable is in the check table). Sample dialogue:
+      A: Which platform does the train to Norwich leave from? B: It leaves from Platform 2.
+      A: What time does the train to Canterbury leave? B: It leaves at half past twelve.
+      A: What time does the train to Cambridge leave? B: It leaves at ten to one.
+      A: Which platform does the train to Bristol leave from? B: It leaves from Platform 3.
+      A: Which platform does the train to Oxford leave from? B: It leaves from Platform 2.
+      A: What time does the train to York leave? B: It leaves at twenty past two.
+
+      Stage 2 (sample, secret train E = Oxford, 13:45, Platform 2, 1 h 30 min):
+      Q1: Does the train leave before one o'clock? No (left: D, E, F).
+      Q2: Does the journey take more than two hours? No (D and F are longer) → E, Oxford.
+      Other good questions: Does it leave from Platform 4? (B, F) / Does the journey take less than one hour? (B, C).
+
+      Stage 3: answers are in the "Show the answers" block.
+      -->
     </main>
 
     <footer>
