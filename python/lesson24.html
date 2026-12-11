@@ -271,7 +271,9 @@ print(type(b1))              # &lt;class '__main__.Book'&gt;</code></pre>
                     <span class="accent-string">(1, 2)</span>, друга
                     <span class="accent-string">(4, 6)</span>.
                   </li>
-                  <li>Виведи координати обох точок у форматі як нижче.</li>
+                  <li>
+                    Виведи координати обох точок у такому форматі, як нижче.
+                  </li>
                   <li>
                     Зміни координату <span class="accent-string">x</span> першої
                     точки й переконайся, що друга точка не змінилася.
@@ -538,12 +540,15 @@ print(Book("Emma", 474))      # 'Emma' (474 p.)</code></pre>
             </h2>
           </div>
           <div class="lesson-content">
-            <h3 id="r-example">1. Клас, об'єкти та __str__</h3>
+            <h3 id="r-example">Клас, об'єкти, __init__ та __str__</h3>
             <p>
               <span class="accent">Клас</span> — "креслення", за яким створюють
               <span class="accent">об'єкти</span>. Дані, що належать об'єкту,
-              називаються <span class="accent">атрибутами</span>. Ось клас для
-              фруктів і кілька фруктів, створених за ним:
+              називаються <span class="accent">атрибутами</span>.
+            </p>
+            <p>
+              Ось приклад класу <span class="accent-string">Fruit</span> і
+              кілька фруктів, створених за ним:
             </p>
             <pre><code class="language-python">class Fruit:                              # (1)
     def __init__(self, name, color):      # (2)
@@ -554,16 +559,24 @@ print(Book("Emma", 474))      # 'Emma' (474 p.)</code></pre>
         return f"{self.name} is {self.color}"
 
 
+# створюємо фрукти (об'єкти):
 f1 = Fruit("apple", "red")                # (5)
 f2 = Fruit("banana", "yellow")
 f3 = Fruit("lemon", "yellow")
 
 print(f1)          # apple is red         (6)
 print(f2)          # banana is yellow
-print(f3.name)     # lemon
+print(f3.name)     # lemon                (7)
 print(f2.color)    # yellow</code></pre>
+
             <p>Як це працює (номери збігаються з коментарями в коді):</p>
-            <ol>
+
+            <style>
+              .list1 li {
+                margin: 9px 0;
+              }
+            </style>
+            <ol class="list1" style="line-height: 1.6">
               <li>
                 <span class="accent-string">class Fruit</span> створює клас.
                 Назву класу пишуть з великої літери.
@@ -571,8 +584,9 @@ print(f2.color)    # yellow</code></pre>
               <li>
                 <span class="accent-string">__init__</span> —
                 <span class="bold">конструктор</span>. Він запускається
-                автоматично, коли створюється об'єкт. У дужках перелічені дані,
-                які треба передати: <span class="accent-string">name</span> та
+                автоматично, коли створюється об'єкт. У дужках перелічені
+                параметри — дані, які треба передати:
+                <span class="accent-string">name</span> та
                 <span class="accent-string">color</span>.
               </li>
               <li>
@@ -587,20 +601,22 @@ print(f2.color)    # yellow</code></pre>
                 <span class="accent-string">__str__</span> каже Python, що
                 виводити для об'єкта. Він має
                 <span class="bold">повернути рядок</span> через
-                <span class="accent-string">return</span> (а не
-                <span class="accent-string">print</span>).
+                <span class="accent-string">return</span>.
               </li>
               <li>
                 <span class="accent-string">Fruit("apple", "red")</span> створює
-                об'єкт: аргументи потрапляють у
+                новий об'єкт: аргументи
+                <span class="accent-string">"apple"</span> та
+                <span class="accent-string">"red"</span> потрапляють у
                 <span class="accent-string">name</span> та
-                <span class="accent-string">color</span>. Кожен об'єкт має
-                власні дані.
+                <span class="accent-string">color</span> відповідно.
               </li>
               <li>
                 <span class="accent-string">print(f1)</span> виводить те, що
-                повертає <span class="accent-string">__str__</span>. Окремий
-                атрибут читаємо через крапку:
+                повертає <span class="accent-string">__str__</span>.
+              </li>
+              <li>
+                Окремий атрибут читаємо через крапку:
                 <span class="accent-string">f3.name</span>.
               </li>
             </ol>
@@ -611,29 +627,37 @@ print(f2.color)    # yellow</code></pre>
             <!-- 📚 Exercise 1 -->
             <p>
               За зразком <span class="accent-string">Fruit</span> допиши клас
-              для слова зі словника (англійське слово й переклад). Місця для
-              коду в редакторі позначені
-              <span class="accent-string">pass</span>.
+              для слова зі словника (англійське слово й переклад). У редакторі
+              заміни <span class="accent-string">pass</span> своїм кодом, а
+              пункти 3–4 виконай під класом.
             </p>
             <ol>
               <li>
-                У <span class="accent-string">__init__</span> збережи
-                <span class="accent-string">english</span> та
-                <span class="accent-string">ukrainian</span> в атрибутах.
+                У <span class="accent-string">__init__</span> збережи параметри
+                в атрибутах <span class="accent-string">self.english</span> та
+                <span class="accent-string">self.ukrainian</span>.
               </li>
               <li>
-                У <span class="accent-string">__str__</span> поверни рядок виду
-                <span class="accent-string">dog — пес</span>.
+                У <span class="accent-string">__str__</span> поверни рядок:
+                англійське слово, тире, переклад (наприклад,
+                <span class="accent-string">sun — сонце</span>). Довге тире (—)
+                скопіюй із цього прикладу.
               </li>
               <li>
-                Створи три слова: <span class="italic">dog — пес</span>,
-                <span class="italic">cat — кіт</span>,
-                <span class="italic">book — книга</span>, і виведи кожне через
+                Створи три об'єкти (наприклад,
+                <span class="accent-string">w1</span>,
+                <span class="accent-string">w2</span>,
+                <span class="accent-string">w3</span>):
+                <span class="italic">sun — сонце</span>,
+                <span class="italic">tree — дерево</span>,
+                <span class="italic">star — зірка</span>. Виведи кожен через
                 <span class="accent-string">print</span>.
               </li>
               <li>
-                Окремим рядком виведи лише переклад другого слова (через
-                крапку).
+                Окремим рядком виведи лише переклад слова
+                <span class="italic">tree</span>. Звернись до атрибута через
+                крапку, як <span class="accent-string">f3.name</span> у
+                прикладі.
               </li>
             </ol>
 
@@ -658,7 +682,7 @@ class Word:
         pass  # збережи обидва значення в атрибутах
 
     def __str__(self):
-        pass  # поверни рядок виду: dog — пес
+        pass  # поверни рядок виду: sun — сонце
 
 
 # створи три слова й виведи їх
@@ -668,6 +692,17 @@ class Word:
               <pre class="custom-editor-output">Очікування запуску...</pre>
             </div>
 
+            <details class="answer" open>
+              <summary>🐍 Очікуваний результат</summary>
+              <p>Останній рядок — результат пункту 4.</p>
+              <pre
+                style="margin-bottom: 0"
+              ><code class="markdown nocopy">sun — сонце
+tree — дерево
+star — зірка
+дерево</code></pre>
+            </details>
+
             <details class="answer">
               <summary>💡 Підказка</summary>
               <p>
@@ -676,14 +711,6 @@ class Word:
                 переклад допиши сам). Не забудь
                 <span class="accent-string">return</span>.
               </p>
-            </details>
-
-            <details class="answer">
-              <summary>🐍 Очікуваний результат</summary>
-              <pre style="margin-bottom: 0"><code class="markdown">dog — пес
-cat — кіт
-book — книга
-кіт</code></pre>
             </details>
           </div>
         </div>
