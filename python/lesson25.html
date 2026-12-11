@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Навчальні матеріали з Python" />
+
+    <link rel="icon" type="image/svg+xml" href="../media/icons/carambola.svg" />
+
+    <title>Python Lesson 25</title>
+
+    <script>
+      const savedTheme = localStorage.getItem("lms_theme") || "light";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+
+      const hljsThemeLink =
+        savedTheme === "dark"
+          ? "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
+          : "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css";
+
+      document.head.insertAdjacentHTML(
+        "beforeend",
+        `<link id="hljs-theme" rel="stylesheet" href="${hljsThemeLink}" />`,
+      );
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Tektur:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"
+    ></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css"
+    />
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"
+    ></script>
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/xml/xml.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/htmlmixed/htmlmixed.min.js"
+    ></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css"
+    />
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"
+    ></script>
+
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"
+    ></script>
+
+    <link rel="stylesheet" href="../style.css?v=10.0" />
+    <script src="../script.js?v=10.0" defer></script>
+
+    <style>
+      .lesson-content table {
+        border-collapse: collapse;
+        margin: 1rem 0;
+        width: 100%;
+      }
+      .lesson-content th,
+      .lesson-content td {
+        border: 1px solid rgba(128, 128, 128, 0.4);
+        padding: 0.5rem 0.75rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      .lesson-content th {
+        background: rgba(128, 128, 128, 0.12);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- transition curtain -->
+    <div class="transition-curtain"></div>
+
+    <!-- top-bar -->
+    <div id="nav-container">
+      <nav class="top-bar">
+        <div class="logo-container">
+          <img
+            src="../media/icons/carambola.svg"
+            alt="Logo"
+            class="site-logo"
+          />
+        </div>
+
+        <div class="top-bar__controls">
+          <label class="toggle-switch" aria-label="Перемикач теми">
+            <input type="checkbox" id="theme-checkbox" />
+            <span class="slider">
+              <span class="icon sun"
+                ><img src="../media/icons/stars.svg"
+              /></span>
+              <span class="icon moon"
+                ><img src="../media/icons/moon.svg"
+              /></span>
+            </span>
+          </label>
+          <button
+            id="dyslexia-mode-btn"
+            class="wide-toggle"
+            title="Шрифт для дислектиків"
+          >
+            Aa
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- lesson header -->
+
+    <header>
+      <div class="title-container"><h1 id="lesson-title">Python: 25</h1></div>
+      <p class="topic">ООП: повторення, методи</p>
+      <hr class="pretty-divider" />
+    </header>
+
+    <main>
+      <div class="tabs-nav">
+        <button class="tab-btn active" data-target="part-1">Повторення</button>
+        <button class="tab-btn" data-target="part-2">Методи</button>
+        <button class="tab-btn" data-target="part-3">Зміна об'єкта</button>
+        <button class="tab-btn" data-target="part-4">Додатково</button>
+      </div>
+
+      <!-- ===================== PART 1 ===================== -->
+      <section id="part-1" class="lesson-wrapper tab-content active show">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/strawberry.svg"
+                class="star"
+                alt="strawberry"
+              /><span>Клас, об'єкт, конструктор</span>
+            </h2>
+          </div>
+          <div class="lesson-content">
+            <h3 id="p1-intro">Мета уроку</h3>
+            <p>
+              У цьому уроці закріплюються класи, об'єкти та конструктор, а потім
+              додаються <span class="bold">методи</span> — дії, які об'єкт вміє
+              виконувати.
+            </p>
+            <p>
+              Приклади в теорії побудовані на класі
+              <span class="accent-string">Book</span> (книга), а в завданнях
+              створюються класи геометричних фігур:
+              <span class="accent-string">Rectangle</span> (прямокутник),
+              <span class="accent-string">Circle</span> (коло) і
+              <span class="accent-string">Triangle</span> (трикутник). Усі вони
+              пишуться в одному файлі
+              <span class="accent-string">shapes.py</span> (від англ. shapes,
+              "фігури"): клас, написаний у першому завданні, поступово
+              розширюється.
+            </p>
+            <p>Після уроку мають бути зрозумілими такі речі:</p>
+            <ul>
+              <li>що таке метод і чим він відрізняється від функції;</li>
+              <li>
+                що таке <span class="accent-string">self</span> і чому його не
+                передають при виклику;
+              </li>
+              <li>
+                чим відрізняється метод, що повертає значення, від методу, що
+                змінює об'єкт.
+              </li>
+            </ul>
+            <hr />
+            <h3 id="p1-recap">1. Нагадування: клас, об'єкт, конструктор</h3>
+            <p>
+              <span class="accent">Клас</span> — "креслення",
+              <span class="accent">об'єкт</span> — річ, створена за ним,
+              <span class="accent">атрибут</span> — змінна, що належить об'єкту,
+              а <span class="accent-string">__init__</span> — конструктор:
+              особливий метод, який запускається, коли створюється об'єкт.
+              Подвійні підкреслення з двох боків означають, що це службове ім'я,
+              яке Python розпізнає сам, тому писати його треба саме так.
+            </p>
+            <pre><code class="language-python">class Book:
+    def __init__(self, title, pages):
+        self.title = title
+        self.pages = pages
+
+b1 = Book("Emma", 474)
+b2 = Book("Persuasion", 249)</code></pre>
+            <p>
+              Що відбувається в рядку
+              <span class="accent-string">b1 = Book("Emma", 474)</span>:
+            </p>
+            <ol>
+              <li>Python створює новий порожній об'єкт.</li>
+              <li>
+                Запускає <span class="accent-string">__init__</span> і передає
+                йому цей об'єкт як <span class="accent-string">self</span>, а
+                далі <span class="accent-string">"Emma"</span> і
+                <span class="accent-string">474</span>.
+              </li>
+              <li>
+                Рядок
+                <span class="accent-string">self.title = title</span> кладе
+                значення параметра в атрибут об'єкта.
+              </li>
+              <li>
+                Готовий об'єкт потрапляє у змінну
+                <span class="accent-string">b1</span>.
+              </li>
+            </ol>
+            <p>
+              У <span class="accent-string">self.title = title</span> ліворуч
+              <span class="bold">атрибут</span> (живе разом з об'єктом),
+              праворуч <span class="bold">параметр</span> (існує лише всередині
+              <span class="accent-string">__init__</span>).
+            </p>
+            <p>
+              <span class="bold">Експеримент: що таке self.</span>
+            </p>
+            <ol>
+              <li>
+                Додати в <span class="accent-string">__init__</span> рядок
+                <span class="accent-string">print(self)</span>.
+              </li>
+              <li>
+                Після створення об'єкта вивести
+                <span class="accent-string">print(b1)</span>.
+              </li>
+              <li>Порівняти адреси в обох рядках виводу.</li>
+            </ol>
+            <pre><code class="language-plaintext nocopy">&lt;__main__.Book object at 0x000001A2B3C4D5E0&gt;
+&lt;__main__.Book object at 0x000001A2B3C4D5E0&gt;</code></pre>
+            <p>
+              Перший рядок — результат
+              <span class="accent-string">print(self)</span>, другий —
+              <span class="accent-string">print(b1)</span>. Адреса однакова (на
+              іншому комп'ютері цифри будуть іншими):
+              <span class="accent-string">self</span> — це і є той об'єкт, який
+              зараз створюється.
+            </p>
+
+            <hr />
+
+            <h3 id="p1-default">2. Значення за замовчуванням</h3>
+            <p>
+              Параметру конструктора можна задати значення за замовчуванням.
+              Якщо при створенні об'єкта значення не передати, використається
+              саме воно:
+            </p>
+            <pre><code class="language-python">class Book:
+    def __init__(self, title, pages, rating=0):
+        self.title = title
+        self.pages = pages
+        self.rating = rating
+
+b1 = Book("Emma", 474)            # rating дорівнює 0
+b2 = Book("Persuasion", 249, 5)   # rating дорівнює 5</code></pre>
+            <p>
+              Параметри зі значеннями за замовчуванням завжди йдуть
+              <span class="bold">після обов'язкових</span>.
+            </p>
+            <hr />
+            <h3 id="p1-task">Завдання</h3>
+            <details class="task" name="l25-p1">
+              <summary><h4>Завдання 1: Прямокутник</h4></summary>
+              <div>
+                <ol>
+                  <li>
+                    Створити файл <span class="accent-string">shapes.py</span> і
+                    клас <span class="accent-string">Rectangle</span> із
+                    конструктором, який приймає
+                    <span class="accent-string">width</span> та
+                    <span class="accent-string">height</span>.
+                  </li>
+                  <li>
+                    Створити два прямокутники:
+                    <span class="accent-string">Rectangle(3, 5)</span> і
+                    <span class="accent-string">Rectangle(10, 2)</span>.
+                  </li>
+                  <li>
+                    Що виведе код? Спершу передбачити результат, потім вивести
+                    сторони кожного прямокутника через
+                    <span class="accent-string">print(r.width, r.height)</span>
+                    і перевірити передбачення.
+                  </li>
+                </ol>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <pre
+                    style="margin-bottom: 0"
+                  ><code class="language-plaintext nocopy">3 5
+10 2</code></pre>
+                </details>
+              </div>
+            </details>
+            <details class="task" name="l25-p1">
+              <summary>
+                <h4>Завдання 2: Коло із значенням за замовчуванням</h4>
+              </summary>
+              <div>
+                <ol>
+                  <li>
+                    Додати у файл клас
+                    <span class="accent-string">Circle</span> із конструктором
+                    <span class="accent-string">radius=1</span>.
+                  </li>
+                  <li>
+                    Створити <span class="accent-string">Circle()</span>,
+                    <span class="accent-string">Circle(3)</span> і
+                    <span class="accent-string">Circle(radius=5)</span> та
+                    покласти їх у список.
+                  </li>
+                  <li>Вивести радіус кожного кола в циклі.</li>
+                </ol>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <pre
+                    style="margin-bottom: 0"
+                  ><code class="language-plaintext nocopy">1
+3
+5</code></pre>
+                </details>
+              </div>
+            </details>
+            <details class="task" name="l25-p1">
+              <summary><h4>Завдання 3: Трикутник</h4></summary>
+              <div>
+                <ol>
+                  <li>
+                    Додати клас <span class="accent-string">Triangle</span> із
+                    конструктором, який приймає три сторони
+                    <span class="accent-string">a</span>,
+                    <span class="accent-string">b</span>,
+                    <span class="accent-string">c</span>.
+                  </li>
+                  <li>
+                    Створити
+                    <span class="accent-string">Triangle(3, 4, 5)</span> і
+                    вивести три сторони в одному рядку.
+                  </li>
+                </ol>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <pre
+                    style="margin-bottom: 0"
+                  ><code class="language-plaintext nocopy">3 4 5</code></pre>
+                </details>
+              </div>
+            </details>
+            <details class="task" name="l25-p1">
+              <summary><h4>Завдання 4: Пошук помилки</h4></summary>
+              <div>
+                <p>
+                  У кожному з трьох фрагментів є помилка. Фрагменти запускаються
+                  <span class="bold">окремо</span>, бо перший із них одразу
+                  завершиться помилкою.
+                </p>
+                <p><span class="bold">Фрагмент 1</span></p>
+                <pre><code class="language-python">class Rectangle:
+    def __init__(width, height):
+        self.width = width
+        self.height = height
+
+r = Rectangle(3, 5)</code></pre>
+                <p><span class="bold">Фрагмент 2</span></p>
+                <pre><code class="language-python">class Circle:
+    def __init__(self, radius):
+        radius = radius
+
+c = Circle(3)
+print(c.radius)</code></pre>
+                <p><span class="bold">Фрагмент 3</span></p>
+                <pre><code class="language-python">class Triangle:
+    def __init__(self, a, b, c):
+        self.a = a
+        self.b = b
+        self.c = c
+
+t = Triangle(3, 4)</code></pre>
+                <p>Для кожного фрагмента:</p>
+                <ol>
+                  <li>Передбачити, яку помилку покаже Python.</li>
+                  <li>Запустити код і прочитати повідомлення про помилку.</li>
+                  <li>Виправити код так, щоб він працював.</li>
+                </ol>
+                <details class="answer">
+                  <summary>🐍 Відповідь</summary>
+                  <ul>
+                    <li>
+                      <span class="bold">Фрагмент 1:</span> TypeError, забагато
+                      аргументів. У <span class="accent-string">def</span> немає
+                      <span class="accent-string">self</span>, тому Python
+                      передає сам об'єкт у параметр
+                      <span class="accent-string">width</span>, і для чисел 3 та
+                      5 місця вже не вистачає.
+                    </li>
+                    <li>
+                      <span class="bold">Фрагмент 2:</span> AttributeError,
+                      об'єкт не має атрибута
+                      <span class="accent-string">radius</span>. Рядок
+                      <span class="accent-string">radius = radius</span>
+                      створює лише локальну змінну, яка зникає після завершення
+                      методу. Атрибут створює тільки
+                      <span class="accent-string">self.radius = radius</span>.
+                    </li>
+                    <li>
+                      <span class="bold">Фрагмент 3:</span> TypeError, не
+                      вистачає аргумента <span class="accent-string">c</span>.
+                      Конструктор чекає три сторони, а передано дві.
+                    </li>
+                  </ul>
+                </details>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== PART 2 ===================== -->
+      <section id="part-2" class="lesson-wrapper tab-content">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/watermelon.svg"
+                class="star"
+                alt="watermelon"
+              /><span>Методи, що повертають значення</span>
+            </h2>
+          </div>
+          <div class="lesson-content">
+            <h3 id="p2-what">1. Метод — це функція в класі</h3>
+            <p>
+              На уроці 24 була окрема функція
+              <span class="accent-string">info(book)</span>, яка працювала з
+              даними книги. Метод — це така сама функція, тільки
+              <span class="bold">написана всередині класу</span>. Усе, що відомо
+              про функції, працює й тут. Порівняння:
+            </p>
+            <pre><code class="language-python"># функція (як на уроці 24)
+def info(book):
+    return f"{book['title']} by {book['author']}"
+
+# метод
+class Book:
+    def __init__(self, title, author):
+        self.title = title
+        self.author = author
+
+    def info(self):
+        return f"{self.title} by {self.author}"
+
+b1 = Book("Emma", "Jane Austen")
+print(b1.info())      # Emma by Jane Austen</code></pre>
+            <p>
+              Метод викликається через крапку:
+              <span class="accent-string">b1.info()</span>. У
+              <span class="accent-string">def info(self)</span> є параметр
+              <span class="accent-string">self</span>, а в дужках при виклику
+              нічого немає: Python сам підставляє об'єкт, який стоїть
+              <span class="bold">перед крапкою</span>. Усередині методу до
+              атрибутів звертаються через
+              <span class="accent-string">self.</span>
+            </p>
+            <p>
+              Насправді запис <span class="accent-string">b1.info()</span> — це
+              скорочення. Повний запис показує, що саме потрапляє в
+              <span class="accent-string">self</span>:
+            </p>
+            <pre><code class="language-python">print(b1.info())          # Emma by Jane Austen
+print(Book.info(b1))      # те саме: b1 передається в параметр self</code></pre>
+            <hr />
+            <h3 id="p2-return">2. return і print</h3>
+            <p>
+              Метод, який <span class="bold">повертає</span> результат (через
+              <span class="accent-string">return</span>), можна вивести,
+              зберегти у змінну або використати в обчисленнях. Метод із
+              <span class="accent-string">print</span> лише показує текст, а
+              значення назад не віддає. Тому у методах, які щось обчислюють,
+              пишемо <span class="accent-string">return</span>.
+            </p>
+            <pre><code class="language-python">class Book:
+    def __init__(self, title, author):
+        self.title = title
+        self.author = author
+
+    def title_upper(self):
+        return self.title.upper()      # повертає результат
+
+    def show_upper(self):
+        print(self.title.upper())      # тільки виводить текст
+
+b1 = Book("Emma", "Jane Austen")
+
+t = b1.title_upper()
+print(t + "!")          # EMMA!  (значення можна використати далі)
+
+t2 = b1.show_upper()    # виводиться EMMA
+print(t2)               # None  (метод нічого не повернув)</code></pre>
+            <hr />
+            <h3 id="p2-task">Завдання</h3>
+            <p>
+              Усі завдання виконуються в тому самому файлі
+              <span class="accent-string">shapes.py</span> з трьома класами з
+              першої вкладки. Перед кожним запуском спершу передбачити
+              результат.
+            </p>
+            <details class="answer">
+              <summary>
+                Стартовий код, якщо перша вкладка ще не виконана
+              </summary>
+              <pre
+                style="margin-bottom: 0"
+              ><code class="language-python">import math
+
+
+class Rectangle:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+
+class Circle:
+    def __init__(self, radius=1):
+        self.radius = radius
+
+
+class Triangle:
+    def __init__(self, a, b, c):
+        self.a = a
+        self.b = b
+        self.c = c</code></pre>
+            </details>
+            <p>
+              Завдання 5 розбирає тему докладно. Завдання 6 і 7 повторюють ту
+              саму ідею для інших фігур, а завдання 8 показує, що з цього
+              випливає.
+            </p>
+            <details class="task" name="l25-p2">
+              <summary>
+                <h4>Завдання 5: Площа й периметр прямокутника</h4>
+              </summary>
+              <div>
+                <ol>
+                  <li>
+                    Додати в <span class="accent-string">Rectangle</span> методи
+                    <span class="accent-string">area()</span> та
+                    <span class="accent-string">perimeter()</span>, які
+                    <span class="bold">повертають</span> площу й периметр.
+                  </li>
+                  <li>
+                    Створити
+                    <span class="accent-string">Rectangle(3, 5)</span> і
+                    <span class="accent-string">Rectangle(10, 2)</span> та
+                    вивести площу й периметр кожного.
+                  </li>
+                  <li>
+                    Замінити в <span class="accent-string">area()</span> слово
+                    <span class="accent-string">return</span> на
+                    <span class="accent-string">print</span> і вивести
+                    <span class="accent-string">print(r.area())</span>. Що
+                    виводиться і чому?
+                  </li>
+                </ol>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <pre
+                    style="margin-bottom: 0"
+                  ><code class="language-plaintext nocopy">15
+16
+20
+24</code></pre>
+                  <p>
+                    Після зміни на print з'являється ще й рядок None: метод
+                    нічого не повернув, тому
+                    <span class="accent-string">print(r.area())</span> виводить
+                    None.
+                  </p>
+                </details>
+              </div>
+            </details>
+            <details class="task" name="l25-p2">
+              <summary><h4>Завдання 6: Площа й довжина кола</h4></summary>
+              <div>
+                <ol>
+                  <li>
+                    Додати в <span class="accent-string">Circle</span> методи
+                    <span class="accent-string">area()</span> та
+                    <span class="accent-string">perimeter()</span> (довжина
+                    кола). Формули: площа кола дорівнює
+                    <span class="accent-string">π · r²</span>, довжина кола —
+                    <span class="accent-string">2 · π · r</span>.
+                  </li>
+                  <li>
+                    Число π береться з
+                    <span class="accent-string">math.pi</span>, для цього на
+                    початку файлу потрібен рядок
+                    <span class="accent-string">import math</span>. Результат
+                    заокруглити:
+                    <span class="accent-string">round(..., 2)</span>.
+                  </li>
+                  <li>
+                    Для <span class="accent-string">Circle(3)</span> вивести
+                    площу й довжину кола.
+                  </li>
+                </ol>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <pre
+                    style="margin-bottom: 0"
+                  ><code class="language-plaintext nocopy">28.27
+18.85</code></pre>
+                </details>
+              </div>
+            </details>
+            <details class="task" name="l25-p2">
+              <summary><h4>Завдання 7: Периметр трикутника</h4></summary>
+              <div>
+                <ol>
+                  <li>
+                    Додати в <span class="accent-string">Triangle</span> метод
+                    <span class="accent-string">perimeter()</span>.
+                  </li>
+                  <li>
+                    Для
+                    <span class="accent-string">Triangle(3, 4, 5)</span> вивести
+                    периметр.
+                  </li>
+                </ol>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <pre
+                    style="margin-bottom: 0"
+                  ><code class="language-plaintext nocopy">12</code></pre>
+                </details>
+              </div>
+            </details>
+            <details class="task" name="l25-p2">
+              <summary><h4>Завдання 8: Різні фігури, один метод</h4></summary>
+              <div>
+                <ol>
+                  <li>
+                    Створити список <span class="accent-string">shapes</span> із
+                    трьох фігур:
+                    <span class="accent-string">Rectangle(3, 5)</span>,
+                    <span class="accent-string">Circle(3)</span>,
+                    <span class="accent-string">Triangle(3, 4, 5)</span>.
+                  </li>
+                  <li>У циклі вивести периметр кожної фігури.</li>
+                  <li>
+                    Чому один і той самий рядок коду працює для різних фігур?
+                  </li>
+                </ol>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <pre
+                    style="margin-bottom: 0"
+                  ><code class="language-plaintext nocopy">16
+18.85
+12</code></pre>
+                  <p>
+                    У кожного класу є власний метод
+                    <span class="accent-string">perimeter()</span>, і кожна
+                    фігура сама знає, як обчислити свій периметр. Цикл лише
+                    викликає метод із такою назвою, а Python бере той варіант,
+                    який належить конкретній фігурі.
+                  </p>
+                </details>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== PART 3 ===================== -->
+      <section id="part-3" class="lesson-wrapper tab-content">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/orange.svg"
+                class="star"
+                alt="orange"
+              /><span>Методи, що змінюють об'єкт</span>
+            </h2>
+          </div>
+          <div class="lesson-content">
+            <h3 id="p3-change">1. Метод може змінювати об'єкт</h3>
+            <p>
+              Методи можуть приймати параметри (вони йдуть
+              <span class="bold"
+                >після <span class="accent-string">self</span></span
+              >) і змінювати атрибути об'єкта. Такий метод зазвичай нічого не
+              повертає: він змінює сам об'єкт.
+            </p>
+            <pre><code class="language-python">class Book:
+    def __init__(self, title, pages):
+        self.title = title
+        self.pages = pages
+        self.current_page = 0          # початкове значення, у конструктор не передається
+
+    def read(self, count):
+        self.current_page += count
+
+b1 = Book("Emma", 474)
+b2 = Book("Persuasion", 249)
+b1.read(30)
+b1.read(20)
+b2.read(5)
+print(b1.current_page, b2.current_page)    # 50 5</code></pre>
+            <p>
+              Кожен об'єкт змінюється <span class="bold">окремо</span>:
+              <span class="accent-string">b1.read(30)</span> не чіпає
+              <span class="accent-string">b2</span>. А ще метод може спочатку
+              перевірити значення:
+            </p>
+            <pre><code class="language-python">    def read(self, count):
+        if count &gt; 0:
+            self.current_page += count
+        else:
+            print("Кількість сторінок має бути додатною")</code></pre>
+            <hr />
+            <h3 id="p3-compare">2. Два види методів</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>Повертає значення</th>
+                  <th>Змінює об'єкт</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Приклади</td>
+                  <td>
+                    <span class="accent-string">area()</span>,
+                    <span class="accent-string">perimeter()</span>
+                  </td>
+                  <td>
+                    <span class="accent-string">read(count)</span> з прикладу
+                    вище
+                  </td>
+                </tr>
+                <tr>
+                  <td>Що всередині</td>
+                  <td><span class="accent-string">return</span></td>
+                  <td>
+                    зміна атрибутів:
+                    <span class="accent-string">self.атрибут = ...</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Результат виклику</td>
+                  <td>значення, яке можна вивести або зберегти</td>
+                  <td>
+                    сам об'єкт стає іншим, а метод повертає
+                    <span class="accent-string">None</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <hr />
+            <h3 id="p3-errors">3. Типові помилки</h3>
+            <pre><code class="language-python"># 1. Немає self. перед атрибутом: Python вважає current_page окремою змінною
+def read(self, count):
+    current_page += count        # UnboundLocalError
+
+# 2. Спроба вивести результат методу, який змінює об'єкт
+print(b1.read(30))               # виводить None
+
+# 3. Немає дужок: метод не виконується
+b1.read                          # нічого не відбувається, а потрібно b1.read(30)</code></pre>
+            <hr />
+            <h3 id="p3-task">Завдання</h3>
+            <p>
+              Завдання 9 — основне. Завдання 10 і 11 повторюють ту саму ідею для
+              кола й трикутника та підводять до загального висновку. Завдання 12
+              і 13 показують перевірку значення всередині методу.
+            </p>
+            <details class="task" name="l25-p3">
+              <summary><h4>Завдання 9: Збільшення прямокутника</h4></summary>
+              <div>
+                <ol>
+                  <li>
+                    Додати в <span class="accent-string">Rectangle</span> метод
+                    <span class="accent-string">scale(k)</span>, який збільшує
+                    <span class="bold">обидві</span> сторони в
+                    <span class="accent-string">k</span> разів.
+                  </li>
+                  <li>
+                    Створити <span class="accent-string">Rectangle(3, 5)</span>,
+                    вивести площу й периметр, виконати
+                    <span class="accent-string">scale(2)</span> і вивести їх ще
+                    раз.
+                  </li>
+                  <li>У скільки разів змінилася площа? А периметр?</li>
+                </ol>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <pre
+                    style="margin-bottom: 0"
+                  ><code class="language-plaintext nocopy">15
+16
+60
+32</code></pre>
+                  <p>Площа зросла в 4 рази, периметр у 2 рази.</p>
+                </details>
+              </div>
+            </details>
+            <details class="task" name="l25-p3">
+              <summary><h4>Завдання 10: Збільшення кола</h4></summary>
+              <div>
+                <ol>
+                  <li>
+                    Додати в <span class="accent-string">Circle</span> метод
+                    <span class="accent-string">scale(k)</span>, який збільшує
+                    радіус у <span class="accent-string">k</span> разів.
+                  </li>
+                  <li>
+                    Створити <span class="accent-string">Circle(3)</span>,
+                    вивести площу й довжину кола, виконати
+                    <span class="accent-string">scale(2)</span> і вивести їх ще
+                    раз.
+                  </li>
+                  <li>У скільки разів змінилася площа? А довжина кола?</li>
+                </ol>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <pre
+                    style="margin-bottom: 0"
+                  ><code class="language-plaintext nocopy">28.27
+18.85
+113.1
+37.7</code></pre>
+                  <p>Площа зросла в 4 рази, довжина кола у 2 рази.</p>
+                </details>
+              </div>
+            </details>
+            <details class="task" name="l25-p3">
+              <summary><h4>Завдання 11: Збільшення трикутника</h4></summary>
+              <div>
+                <ol>
+                  <li>
+                    Додати в <span class="accent-string">Triangle</span> метод
+                    <span class="accent-string">scale(k)</span>, який збільшує
+                    всі три сторони в
+                    <span class="accent-string">k</span> разів.
+                  </li>
+                  <li>
+                    Створити
+                    <span class="accent-string">Triangle(3, 4, 5)</span>,
+                    вивести периметр, виконати
+                    <span class="accent-string">scale(2)</span>, вивести
+                    периметр і сторони.
+                  </li>
+                  <li>
+                    Який загальний висновок можна зробити: у скільки разів
+                    змінюється периметр, коли всі розміри збільшують у
+                    <span class="accent-string">k</span> разів? А площа?
+                  </li>
+                </ol>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <pre
+                    style="margin-bottom: 0"
+                  ><code class="language-plaintext nocopy">12
+24
+6 8 10</code></pre>
+                  <p>
+                    Периметр змінюється в k разів, а площа в k² разів (k²
+                    означає k · k). Наприклад, при k = 2 площа зростає в 2 · 2 =
+                    4 рази, а при k = 3 — у 3 · 3 = 9 разів.
+                  </p>
+                </details>
+              </div>
+            </details>
+            <details class="task" name="l25-p3">
+              <summary><h4>Завдання 12: Радіус із перевіркою</h4></summary>
+              <div>
+                <ol>
+                  <li>
+                    Додати в <span class="accent-string">Circle</span> метод
+                    <span class="accent-string">set_radius(r)</span>: він змінює
+                    радіус, <span class="bold">тільки якщо</span>
+                    <span class="accent-string">r &gt; 0</span>, інакше виводить
+                    "Радіус має бути додатним".
+                  </li>
+                  <li>
+                    Створити <span class="accent-string">Circle(3)</span>,
+                    виконати <span class="accent-string">set_radius(5)</span> і
+                    вивести радіус, потім
+                    <span class="accent-string">set_radius(-2)</span> і знову
+                    вивести радіус.
+                  </li>
+                </ol>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <pre
+                    style="margin-bottom: 0"
+                  ><code class="language-plaintext nocopy">5
+Радіус має бути додатним
+5</code></pre>
+                </details>
+              </div>
+            </details>
+            <details class="task" name="l25-p3">
+              <summary><h4>Завдання 13: Ширина із перевіркою</h4></summary>
+              <div>
+                <ol>
+                  <li>
+                    Додати в <span class="accent-string">Rectangle</span> метод
+                    <span class="accent-string">set_width(w)</span> за тим самим
+                    принципом: ширина змінюється, лише якщо
+                    <span class="accent-string">w &gt; 0</span>, інакше
+                    виводиться "Ширина має бути додатною".
+                  </li>
+                  <li>
+                    Створити <span class="accent-string">Rectangle(3, 5)</span>,
+                    виконати <span class="accent-string">set_width(10)</span> і
+                    вивести ширину, потім
+                    <span class="accent-string">set_width(0)</span> і знову
+                    вивести ширину.
+                  </li>
+                </ol>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <pre
+                    style="margin-bottom: 0"
+                  ><code class="language-plaintext nocopy">10
+Ширина має бути додатною
+10</code></pre>
+                </details>
+              </div>
+            </details>
+            <hr />
+            <h3 id="p3-summary">Підсумок</h3>
+            <ul>
+              <li>
+                Метод — це функція всередині класу, яка викликається через
+                крапку: <span class="accent-string">об'єкт.метод()</span>.
+              </li>
+              <li>
+                <span class="accent-string">self</span> — об'єкт, для якого
+                викликано метод. Python підставляє його сам, тому при виклику
+                його не передають.
+              </li>
+              <li>
+                <span class="accent-string">return</span> повертає результат,
+                який можна зберегти й використати, а
+                <span class="accent-string">print</span> лише виводить текст.
+              </li>
+              <li>
+                Метод, що змінює об'єкт, змінює його атрибути через
+                <span class="accent-string">self.</span>; кожен об'єкт при цьому
+                змінюється окремо.
+              </li>
+              <li>Усередині методу можна перевірити значення перед зміною.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== PART 4 ===================== -->
+      <section id="part-4" class="lesson-wrapper tab-content">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/lemon.svg"
+                class="star"
+                alt="lemon"
+              /><span>Додатково</span>
+            </h2>
+          </div>
+          <div class="lesson-content">
+            <h3 id="p4-intro">Додаткові завдання</h3>
+            <p>
+              Метод може викликати інший метод того самого об'єкта через
+              <span class="accent-string">self.method()</span>, а ще в метод
+              можна передати інший об'єкт (наприклад,
+              <span class="accent-string">other</span>) і порівняти їх. Ці
+              завдання необов'язкові. Приклад нижче побудований на класі
+              <span class="accent-string">Book</span>, а в завданнях та сама
+              ідея застосовується до фігур.
+            </p>
+            <pre><code class="language-python">class Book:
+    def __init__(self, title, author):
+        self.title = title
+        self.author = author
+
+    def title_upper(self):
+        return self.title.upper()
+
+    def banner(self):
+        # один метод викликає інший через self
+        return "*** " + self.title_upper() + " ***"
+
+    def same_author(self, other):
+        # other — інша книга, яку передали в метод
+        return self.author == other.author</code></pre>
+            <details class="task" name="l25-p4">
+              <summary><h4>Завдання 14: Квадрат?</h4></summary>
+              <div>
+                <ol>
+                  <li>
+                    Додати в <span class="accent-string">Rectangle</span> метод
+                    <span class="accent-string">is_square()</span>, який
+                    повертає <span class="accent-string">True</span>, якщо
+                    сторони рівні, інакше
+                    <span class="accent-string">False</span>.
+                  </li>
+                  <li>
+                    Перевірити на
+                    <span class="accent-string">Rectangle(4, 4)</span> і
+                    <span class="accent-string">Rectangle(3, 5)</span>.
+                  </li>
+                </ol>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <pre
+                    style="margin-bottom: 0"
+                  ><code class="language-plaintext nocopy">True
+False</code></pre>
+                </details>
+              </div>
+            </details>
+            <details class="task" name="l25-p4">
+              <summary><h4>Завдання 15: Діагональ</h4></summary>
+              <div>
+                <ol>
+                  <li>
+                    Додати в <span class="accent-string">Rectangle</span> метод
+                    <span class="accent-string">diagonal()</span>. Довжина
+                    діагоналі дорівнює
+                    <span class="accent-string">√(width² + height²)</span>;
+                    корінь обчислюється через
+                    <span class="accent-string">math.sqrt</span>, як у відстані
+                    на уроці 24.
+                  </li>
+                  <li>
+                    Вивести діагональ для
+                    <span class="accent-string">Rectangle(3, 4)</span>.
+                  </li>
+                </ol>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <pre
+                    style="margin-bottom: 0"
+                  ><code class="language-plaintext nocopy">5.0</code></pre>
+                </details>
+              </div>
+            </details>
+            <details class="task" name="l25-p4">
+              <summary><h4>Завдання 16: Площа трикутника</h4></summary>
+              <div>
+                <ol>
+                  <li>
+                    Додати в <span class="accent-string">Triangle</span> метод
+                    <span class="accent-string">area()</span> за формулою
+                    Герона:
+                    <span class="accent-string">s = (a + b + c) / 2</span>,
+                    площа дорівнює
+                    <span class="accent-string">√(s(s − a)(s − b)(s − c))</span
+                    >. Корінь обчислюється через
+                    <span class="accent-string">math.sqrt</span>.
+                  </li>
+                  <li>
+                    Вивести площу для
+                    <span class="accent-string">Triangle(3, 4, 5)</span>.
+                  </li>
+                </ol>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <pre
+                    style="margin-bottom: 0"
+                  ><code class="language-plaintext nocopy">6.0</code></pre>
+                </details>
+              </div>
+            </details>
+            <details class="task" name="l25-p4">
+              <summary>
+                <h4>Завдання 17: Опис, що викликає інший метод</h4>
+              </summary>
+              <div>
+                <ol>
+                  <li>
+                    Зробити в <span class="accent-string">Rectangle</span> метод
+                    <span class="accent-string">describe()</span>, який повертає
+                    рядок такого вигляду:
+                    <span class="accent-string">Rectangle 3 x 5, area 15</span>.
+                    Площу взяти,
+                    <span class="bold"
+                      >викликавши
+                      <span class="accent-string">self.area()</span></span
+                    >
+                    всередині методу.
+                  </li>
+                  <li>
+                    Вивести опис для
+                    <span class="accent-string">Rectangle(3, 5)</span>.
+                  </li>
+                </ol>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <pre
+                    style="margin-bottom: 0"
+                  ><code class="language-plaintext nocopy">Rectangle 3 x 5, area 15</code></pre>
+                </details>
+              </div>
+            </details>
+            <details class="task" name="l25-p4">
+              <summary><h4>Завдання 18: Яка фігура більша?</h4></summary>
+              <div>
+                <ol>
+                  <li>
+                    Додати в <span class="accent-string">Rectangle</span> метод
+                    <span class="accent-string">is_bigger_than(other)</span>,
+                    який повертає <span class="accent-string">True</span>, якщо
+                    площа цього прямокутника більша за площу
+                    <span class="accent-string">other</span>.
+                  </li>
+                  <li>
+                    Для <span class="accent-string">a = Rectangle(3, 5)</span> і
+                    <span class="accent-string">b = Rectangle(4, 4)</span>
+                    вивести
+                    <span class="accent-string">a.is_bigger_than(b)</span> та
+                    <span class="accent-string">b.is_bigger_than(a)</span>.
+                  </li>
+                </ol>
+                <details class="answer">
+                  <summary>🐍 Очікуваний результат</summary>
+                  <pre
+                    style="margin-bottom: 0"
+                  ><code class="language-plaintext nocopy">False
+True</code></pre>
+                </details>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>🌷 🍓 🌿 Made by Olena Hapchyna 🌿 🍓 🌷</p>
+      <div class="footer-credits">
+        <span
+          >Fruit icons by
+          <a
+            href="https://www.svgrepo.com/collection/fruits-vectors/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >An Nguyen</a
+          ></span
+        >
+        |
+        <a href="../credits.html" target="_blank">Credits &amp; Licenses</a>
+      </div>
+    </footer>
+
+    <button
+      id="scrollToTopBtn"
+      class="scroll-to-top"
+      aria-label="Scroll to top"
+    >
+      <img src="../media/icons/apple.svg" />
+    </button>
+  </body>
+</html>
