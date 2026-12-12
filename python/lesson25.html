@@ -167,6 +167,7 @@
         <button class="tab-btn active" data-target="part-1">Повторення</button>
         <button class="tab-btn" data-target="part-2">Методи</button>
         <button class="tab-btn" data-target="part-3">Зміна об'єкта</button>
+        <button class="tab-btn" data-target="part-4">Домашнє завдання</button>
       </div>
 
       <!-- ===================== PART 1 ===================== -->
@@ -1023,6 +1024,127 @@ b1.read                       # нічого не відбувається; ма
                 змінюється окремо.
               </li>
             </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== PART 4 ===================== -->
+      <section id="part-4" class="lesson-wrapper tab-content">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/lemon.svg"
+                class="star"
+                alt="lemon"
+              /><span>Домашнє завдання</span>
+            </h2>
+          </div>
+
+          <div class="lesson-content">
+            <h3>Завдання: Клас Pizza</h3>
+
+            <!-- 📚 Homework -->
+
+            <ol>
+              <li>
+                В <span class="accent-string">__init__</span> збережи
+                <span class="accent-string">name</span> і
+                <span class="accent-string">base_price</span> в атрибутах.
+              </li>
+              <li>
+                Також в <span class="accent-string">__init__</span>
+                створи атрибут
+                <span class="accent-string">toppings</span> (додатки до піци) і
+                збережи в ньому порожній список
+                <span class="accent-string">[]</span>.
+              </li>
+              <li>
+                Допиши метод
+                <span class="accent-string">add_topping</span>, який має
+                додавати новий додаток у список
+                <span class="accent-string">toppings</span>.
+              </li>
+              <li>
+                Допиши метод <span class="accent-string">total_price</span>,
+                який має <span class="bold">повертати</span> повну ціну піци:
+                базова ціна + 15 за кожен додаток.
+              </li>
+              <li>
+                Створи піцу
+                <span class="accent-string">"Margherita"</span> із базовою ціною
+                <span class="accent-string">120</span> та виведи її повну ціну.
+              </li>
+              <li>
+                Додай додатки <span class="accent-string">"mushrooms"</span> та
+                <span class="accent-string">"olives"</span>, і виведи повну ціну
+                ще раз. Також виведи список додатків.
+              </li>
+            </ol>
+
+            <div
+              class="custom-editor-wrapper python-editor-wrapper"
+              id="l25-hw-pizza"
+            >
+              <div class="editor-header">
+                <span class="editor-title">Python: Pizza</span>
+                <div class="editor-actions">
+                  <button type="button" class="run-btn" title="Запустити">
+                    ▶️
+                  </button>
+                  <button type="button" class="reset-btn" title="Скинути код">
+                    🔄
+                  </button>
+                </div>
+              </div>
+              <textarea class="custom-editor-input">
+class Pizza:
+    def __init__(self, name, base_price):
+        pass
+
+    def add_topping(self, topping):
+        pass
+
+    def total_price(self):
+        pass
+</textarea
+              >
+              <pre class="custom-editor-output">Очікування запуску...</pre>
+            </div>
+
+            <details class="answer">
+              <summary>🐍 Очікуваний результат</summary>
+              <pre
+                style="margin-bottom: 0"
+              ><code class="language-plaintext nocopy">120
+150
+['mushrooms', 'olives']</code></pre>
+            </details>
+
+            <!-- Розв'язання (лише для вчителя):
+class Pizza:
+    def __init__(self, name, base_price):
+        self.name = name
+        self.base_price = base_price
+        self.toppings = []
+
+    def add_topping(self, topping):
+        self.toppings.append(topping)
+
+    def total_price(self):
+        return self.base_price + 15 * len(self.toppings)
+-->
+
+            <details class="answer">
+              <summary>💡 Підказка</summary>
+              <p>
+                Елемент у кінець списку додає метод
+                <span class="accent-string">.append()</span>, а кількість
+                елементів повертає <span class="accent-string">len()</span>.
+                Всередині класу список доступний як
+                <span class="accent-string">self.toppings</span>.
+              </p>
+            </details>
           </div>
         </div>
       </section>
