@@ -1,0 +1,1765 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Навчальні матеріали" />
+
+    <link rel="icon" type="image/svg+xml" href="../media/icons/carambola.svg" />
+
+    <title>English Lesson 26</title>
+
+    <script>
+      const savedTheme = localStorage.getItem("lms_theme") || "light";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+
+      const hljsThemeLink =
+        savedTheme === "dark"
+          ? "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
+          : "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css";
+
+      document.head.insertAdjacentHTML(
+        "beforeend",
+        `<link id="hljs-theme" rel="stylesheet" href="${hljsThemeLink}" />`,
+      );
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Tektur:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"
+    ></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css"
+    />
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"
+    ></script>
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/xml/xml.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/htmlmixed/htmlmixed.min.js"
+    ></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css"
+    />
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"
+    ></script>
+
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"
+    ></script>
+
+    <link rel="stylesheet" href="../style.css?v=15.0" />
+    <script src="../script.js?v=15.0" defer></script>
+
+    <style>
+      #l26-wb .inline-drop-zone {
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 2px 6px;
+        min-width: 200px;
+        justify-content: flex-start;
+        margin: 4px;
+      }
+      #l26-wb .inline-drop-zone .draggable-word {
+        width: auto;
+        padding: 0 6px;
+      }
+      #l26-wb .draggable-word {
+        padding: 2px 12px;
+      }
+      .wb-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .wb-actions p {
+        margin: 0;
+      }
+      #l26-wb .inline-drop-zone.wb-correct {
+        border: 2px solid var(--brand7);
+      }
+      #l26-wb .inline-drop-zone.wb-wrong {
+        border: 2px solid tomato;
+      }
+      .gift-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 0 0 20px;
+      }
+      .gift-pill {
+        display: inline-block;
+        padding: 6px 16px;
+        border: 2px solid var(--brand7);
+        border-radius: 999px;
+        line-height: 1.4;
+      }
+      details:not(.task) > summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .cell-textarea {
+        margin-top: 0;
+        min-width: 110px;
+        min-height: 40px;
+        padding: 6px 10px;
+        font-size: 15px;
+        line-height: 1.4;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- transition curtain -->
+    <div class="transition-curtain"></div>
+
+    <!-- top-bar -->
+    <div id="nav-container">
+      <nav class="top-bar">
+        <div class="logo-container">
+          <img
+            src="../media/icons/carambola.svg"
+            alt="Logo"
+            class="site-logo"
+          />
+        </div>
+
+        <div class="top-bar__controls">
+          <button
+            id="translator-toggle-btn"
+            class="top-bar-btn"
+            type="button"
+            title="Translator"
+            aria-expanded="false"
+          >
+            🌍 <span class="btn-label">Translator</span>
+          </button>
+
+          <button
+            id="notes-toggle-btn"
+            class="top-bar-btn"
+            type="button"
+            title="Lesson Notes"
+            aria-expanded="false"
+          >
+            📝 <span class="btn-label">Notes</span>
+          </button>
+
+          <label class="toggle-switch" aria-label="Перемикач теми">
+            <input type="checkbox" id="theme-checkbox" />
+            <span class="slider">
+              <span class="icon sun"
+                ><img src="../media/icons/stars.svg"
+              /></span>
+              <span class="icon moon"
+                ><img src="../media/icons/moon.svg"
+              /></span>
+            </span>
+          </label>
+          <button
+            id="dyslexia-mode-btn"
+            class="wide-toggle"
+            title="Шрифт для дислектиків"
+          >
+            Aa
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- 🌍 TRANSLATOR POP-UP -->
+    <div id="translator-popup" class="top-popup" hidden>
+      <div class="top-popup__header">
+        <h4>🌍 Translator</h4>
+        <button type="button" class="top-popup__close" aria-label="Close">
+          ✕
+        </button>
+      </div>
+
+      <div
+        class="translator-module"
+        data-source-lang="en"
+        data-target-lang="uk"
+      >
+        <div class="translator-lang-labels">
+          <span class="lang-source">Англійська</span>
+          <button type="button" class="swap-lang-btn" title="Swap languages">
+            ⇄
+          </button>
+          <span class="lang-target">Українська</span>
+        </div>
+
+        <div class="translator-inputs">
+          <input
+            type="text"
+            class="translator-input"
+            placeholder="Type a word..."
+          />
+          <button type="button" class="translate-btn">Translate</button>
+        </div>
+
+        <div class="translator-output" style="display: none"></div>
+      </div>
+    </div>
+
+    <!-- 📝 NOTES POP-UP -->
+    <div id="notes-popup" class="top-popup" hidden>
+      <div class="top-popup__header">
+        <h4>📝 Lesson Notes</h4>
+        <div class="top-popup__actions">
+          <span id="notes-status" class="notes-status">Saved</span>
+          <button type="button" class="top-popup__close" aria-label="Close">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <textarea
+        id="lesson-notes-textarea"
+        class="notes-textarea"
+        placeholder="Write your notes here... They are saved automatically."
+      ></textarea>
+    </div>
+
+    <!-- lesson header -->
+    <header>
+      <div class="title-container">
+        <h1 id="lesson-title">English: 26</h1>
+      </div>
+      <p class="topic">Relative clauses</p>
+      <hr class="pretty-divider" />
+    </header>
+
+    <main>
+      <!-- tab navigation -->
+      <div class="tabs-nav">
+        <button class="tab-btn active" data-target="part-1">Vocabulary</button>
+        <button class="tab-btn" data-target="part-2">Grammar</button>
+        <button class="tab-btn" data-target="part-3">Reading</button>
+        <button class="tab-btn" data-target="part-4">Speaking</button>
+      </div>
+
+      <!-- 🍓 SECTION 1: VOCABULARY -->
+      <section id="part-1" class="lesson-wrapper tab-content active show">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/strawberry.svg"
+                class="star"
+                alt="strawberry"
+              /><span>Vocabulary</span>
+            </h2>
+          </div>
+
+          <div class="lesson-content">
+            <h3 id="p1-wordlist">1. Word list</h3>
+
+            <div class="tablecontainer" id="v-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Word</th>
+                    <th>Transcription</th>
+                    <th>Translation</th>
+                    <th>Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="bold">custom</span></td>
+                    <td><span class="accent-string">/ˈkʌstəm/</span></td>
+                    <td>звичай, традиція</td>
+                    <td>
+                      <span class="italic"
+                        >Decorating a Christmas tree is a popular custom.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">feast</span></td>
+                    <td><span class="accent-string">/fiːst/</span></td>
+                    <td>бенкет, великий святковий стіл</td>
+                    <td>
+                      <span class="italic"
+                        >We had a big feast on Christmas Eve.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">carol</span></td>
+                    <td><span class="accent-string">/ˈkærəl/</span></td>
+                    <td>колядка, різдвяна пісня</td>
+                    <td>
+                      <span class="italic"
+                        >Children sang carols outside our door.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">gather</span></td>
+                    <td><span class="accent-string">/ˈɡæðə/</span></td>
+                    <td>збиратися, збирати</td>
+                    <td>
+                      <span class="italic"
+                        >The whole family gathers at my grandmother's
+                        house.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">exchange</span></td>
+                    <td><span class="accent-string">/ɪksˈtʃeɪndʒ/</span></td>
+                    <td>обмінюватися (подарунками)</td>
+                    <td>
+                      <span class="italic"
+                        >We exchange gifts on 25 December.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">festive</span></td>
+                    <td><span class="accent-string">/ˈfestɪv/</span></td>
+                    <td>святковий</td>
+                    <td>
+                      <span class="italic"
+                        >The streets look festive in December.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">ornament</span></td>
+                    <td><span class="accent-string">/ˈɔːnəmənt/</span></td>
+                    <td>прикраса (ялинкова)</td>
+                    <td>
+                      <span class="italic"
+                        >This ornament is made of glass.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">gingerbread</span></td>
+                    <td><span class="accent-string">/ˈdʒɪndʒəbred/</span></td>
+                    <td>імбирний пряник</td>
+                    <td>
+                      <span class="italic"
+                        >We bought gingerbread at the Christmas market.</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p style="margin: 0">
+              <span class="bold">Примітка:</span>
+              <span class="italic">supper</span> — вечеря,
+              <span class="italic">dinner</span> — головний прийом їжі за день
+              (у Британії на Різдво святковий обід –
+              <span class="italic">Christmas dinner</span>),
+              <span class="italic">feast</span> — будь-який великий святковий
+              стіл.
+            </p>
+
+            <hr />
+
+            <h3 id="p1-vocab">2. Practice</h3>
+
+            <!-- 📚 Word Bank -->
+            <div class="soft-callout" id="l26-wb">
+              <div class="sorting-header">
+                <h4>Word Bank</h4>
+                <button
+                  type="button"
+                  class="sorting-reset-btn inline-reset-btn"
+                >
+                  🔄 Reset
+                </button>
+              </div>
+              <p class="task-description">
+                Перетягни до кожного українського речення 1–2 англійські слова з
+                word bank, які до нього пасують.
+              </p>
+              <div class="callout2 word-bank inline-bank wb-bank" id="wb-bank">
+                <span class="draggable-word" draggable="true">ornament</span>
+                <span class="draggable-word" draggable="true">custom</span>
+                <span class="draggable-word" draggable="true">feast</span>
+                <span class="draggable-word" draggable="true">carol</span>
+                <span class="draggable-word" draggable="true">gather</span>
+                <span class="draggable-word" draggable="true">exchange</span>
+                <span class="draggable-word" draggable="true">festive</span>
+                <span class="draggable-word" draggable="true">gingerbread</span>
+              </div>
+
+              <ol style="line-height: 2.5" id="wb-sentences">
+                <li>
+                  Колядки — це пісні, які співають на Різдво.
+                  <span
+                    class="inline-drop-zone wb-zone"
+                    data-answer="carol"
+                  ></span>
+                </li>
+                <li>
+                  На Святвечір уся родина збирається за одним столом.
+                  <span
+                    class="inline-drop-zone wb-zone"
+                    data-answer="gather"
+                  ></span>
+                </li>
+                <li>
+                  Перед святами центр міста виглядає дуже святково.
+                  <span
+                    class="inline-drop-zone wb-zone"
+                    data-answer="festive"
+                  ></span>
+                </li>
+                <li>
+                  У нашій родині є звичай: після вечері ми обмінюємося
+                  подарунками.
+                  <span
+                    class="inline-drop-zone wb-zone"
+                    data-answer="custom|exchange"
+                  ></span>
+                </li>
+                <li>
+                  Свята вечеря — це справжній бенкет: на столі дванадцять страв.
+                  <span
+                    class="inline-drop-zone wb-zone"
+                    data-answer="feast"
+                  ></span>
+                </li>
+                <li>
+                  На різдвяному ярмарку можна купити імбирні пряники та ялинкові
+                  прикраси.
+                  <span
+                    class="inline-drop-zone wb-zone"
+                    data-answer="gingerbread|ornament"
+                  ></span>
+                </li>
+              </ol>
+
+              <div class="wb-actions" id="wb-actions">
+                <button
+                  type="button"
+                  id="wb-check-btn"
+                  class="sorting-reset-btn wb-check-btn"
+                >
+                  ✅ Check
+                </button>
+                <p
+                  id="wb-feedback"
+                  class="task-description"
+                  aria-live="polite"
+                ></p>
+              </div>
+            </div>
+
+            <textarea
+              id="l26-v-notes"
+              class="test-textarea"
+              placeholder="Vocabulary notes..."
+            ></textarea>
+
+            <hr />
+
+            <h3 id="p1-dates">How to read dates</h3>
+
+            <p>
+              У британській англійській дату пишуть у порядку
+              <span class="bold">день + місяць</span>, а читають з
+              <span class="bold">порядковим числівником</span> (the first, the
+              second…) та словами <em>the</em> і <em>of</em>:
+            </p>
+
+            <div class="callout3" id="p1-dates-pattern">
+              <span class="italic">24 December</span> → the
+              <span class="bold">twenty-fourth</span> of December
+            </div>
+
+            <div class="tablecontainer" id="p1-dates-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Пишемо</th>
+                    <th>Читаємо</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>6 December</td>
+                    <td><span class="reveal">the sixth of December</span></td>
+                  </tr>
+                  <tr>
+                    <td>25 December</td>
+                    <td>
+                      <span class="reveal">the twenty-fifth of December</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>31 December</td>
+                    <td>
+                      <span class="reveal">the thirty-first of December</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>1 January</td>
+                    <td><span class="reveal">the first of January</span></td>
+                  </tr>
+                  <tr>
+                    <td>2 March</td>
+                    <td><span class="reveal">the second of March</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              В американській англійській місяць іде першим:
+              <span class="italic">December 24</span>. Це читається як
+              <span class="italic">December twenty-fourth</span>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 🍉 SECTION 2: GRAMMAR -->
+      <section id="part-2" class="lesson-wrapper tab-content">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/watermelon.svg"
+                class="star"
+                alt="watermelon"
+              /><span>Grammar</span>
+            </h2>
+          </div>
+
+          <div class="lesson-content">
+            <h3 id="g-intro">Relative clauses — що це?</h3>
+
+            <p>
+              <span class="bold">Relative clause</span> — це частина речення,
+              яка <span class="bold">пояснює іменник</span>: якими саме є
+              людина, річ, місце або час. Вона відповідає на питання
+              <span class="accent">"який? яка? які? де? коли?"</span>.
+            </p>
+
+            <p>
+              Окремо така частина не існує, вона залежить від головної, тому її
+              називають <span class="bold">підрядною</span> (<em
+                >означальною, відносною</em
+              >). Починається вона зі слів
+              <span class="accent">who, which, that, where, when</span>.
+            </p>
+
+            <p><span class="bold">Два речення → одне</span>:</p>
+
+            <ul style="line-height: 1.8; list-style-type: square">
+              <li>
+                I know a girl. She sings carols. →
+                <span class="bold">I know a girl who sings carols.</span>
+              </li>
+              <li>
+                This is the song. We sing it at Christmas. →
+                <span class="bold"
+                  >This is the song which we sing at Christmas.</span
+                >
+              </li>
+              <li>
+                A market is a place. People buy gifts there. →
+                <span class="bold"
+                  >A market is a place where people buy gifts.</span
+                >
+              </li>
+              <li>
+                Christmas Eve is the day. Families gather then. →
+                <span class="bold"
+                  >Christmas Eve is the day when families gather.</span
+                >
+              </li>
+            </ul>
+
+            <p>
+              Relative clause
+              <span class="bold">завжди стоїть одразу після іменника</span>,
+              який вона пояснює.
+            </p>
+
+            <hr />
+
+            <h3 id="g-block-1">1: Defining relative clauses</h3>
+
+            <p>
+              <span class="bold">Defining clause</span> —
+              <span class="bold"
+                >означальне речення з обов'язковою інформацією</span
+              >. Без нього незрозуміло,
+              <span class="bold">про яку саме</span> людину чи річ ми говоримо.
+            </p>
+
+            <ul style="line-height: 1.8; list-style-type: square">
+              <li>
+                <span class="italic">The present is for my sister.</span> — який
+                саме подарунок?
+              </li>
+              <li>
+                <span class="italic"
+                  >The present <span class="bold">that is on the table</span> is
+                  for my sister.</span
+                >
+              </li>
+            </ul>
+
+            <h4>Яке слово обрати?</h4>
+
+            <div class="tablecontainer" id="g1-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Word</th>
+                    <th>Для чого</th>
+                    <th>Українською</th>
+                    <th>Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="bold">who</span></td>
+                    <td>people (люди)</td>
+                    <td>хто, який, яка</td>
+                    <td>
+                      <span class="italic"
+                        >A person <span class="bold">who</span> sings
+                        carols…</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">which</span></td>
+                    <td>things, animals (речі, тварини)</td>
+                    <td>який, що, яка</td>
+                    <td>
+                      <span class="italic"
+                        >A song <span class="bold">which</span> people sing at
+                        Christmas…</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">that</span></td>
+                    <td>замість who або which</td>
+                    <td>який, що</td>
+                    <td>
+                      <span class="italic">
+                        A person <span class="bold">that</span> sings… / A song
+                        <span class="bold">that</span> people sing…
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">where</span></td>
+                    <td>places (місця)</td>
+                    <td>де, в якому</td>
+                    <td>
+                      <span class="italic"
+                        >A market is a place
+                        <span class="bold">where</span> people buy gifts.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">when</span></td>
+                    <td>time (час)</td>
+                    <td>коли, в який</td>
+                    <td>
+                      <span class="italic"
+                        >Christmas Eve is the day
+                        <span class="bold">when</span> families gather.</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <ul style="line-height: 1.8; list-style-type: square">
+              <li>
+                Коми не потрібні: defining clause — частина речення, яку не
+                відокремлюють.
+              </li>
+              <li>
+                Про людей краще говорити
+                <span class="italic">who</span>, а не
+                <span class="italic">that</span> (хоча це не є помилкою).
+              </li>
+            </ul>
+
+            <h4>Питання з relative clause</h4>
+
+            <p>Такий тип питань зазвичай буває у вікторинах (quiz).</p>
+
+            <ul
+              style="
+                line-height: 1.8;
+                list-style-type: square;
+                margin-bottom: 25px;
+              "
+            >
+              <li>
+                Who is the person <span class="bold">who</span> writes books?
+              </li>
+              <li>
+                What is the planet <span class="bold">which</span> is closest to
+                the Sun?
+              </li>
+              <li>
+                What is the place <span class="bold">where</span> you can borrow
+                books?
+              </li>
+              <li>
+                What is the season <span class="bold">when</span> leaves fall
+                from the trees?
+              </li>
+            </ul>
+
+            <!-- 📚 Exercise 1 -->
+            <details class="task" name="l26" id="l26-b1-ex1">
+              <summary><h4>Exercise 1</h4></summary>
+              <div>
+                <p>
+                  Встав <em>who, which, where</em> або <em>when</em>. Якщо
+                  підходять два слова, напиши обидва (<em>who / that</em>,
+                  <em>which / that</em>).
+                </p>
+                <ol style="line-height: 2.2">
+                  <li>
+                    Children
+                    <input
+                      type="text"
+                      id="l26-b1-ex1-1"
+                      class="test-input"
+                      style="width: 110px"
+                    />
+                    believe in Santa write letters to him.
+                  </li>
+                  <li>
+                    A feast is a big meal
+                    <input
+                      type="text"
+                      id="l26-b1-ex1-2"
+                      class="test-input"
+                      style="width: 110px"
+                    />
+                    people eat on special days.
+                  </li>
+                  <li>
+                    The gingerbread
+                    <input
+                      type="text"
+                      id="l26-b1-ex1-5"
+                      class="test-input"
+                      style="width: 110px"
+                    />
+                    we bought at the market was delicious.
+                  </li>
+                  <li>
+                    The café
+                    <input
+                      type="text"
+                      id="l26-b1-ex1-3"
+                      class="test-input"
+                      style="width: 110px"
+                    />
+                    you often drink hot chocolate is next to the market.
+                  </li>
+                  <li>
+                    December is the month
+                    <input
+                      type="text"
+                      id="l26-b1-ex1-6"
+                      class="test-input"
+                      style="width: 110px"
+                    />
+                    we decorate the Christmas tree.
+                  </li>
+                </ol>
+                <textarea
+                  id="l26-b1-ex1-notes"
+                  class="test-textarea"
+                  placeholder="Notes..."
+                ></textarea>
+              </div>
+            </details>
+
+            <!-- 📚 Exercise 2 -->
+            <details class="task" name="l26" id="l26-b1-ex2">
+              <summary><h4>Exercise 2</h4></summary>
+              <div>
+                <p>
+                  Об'єднай два речення в одне, використавши
+                  <span class="italic">who, which, where</span> або
+                  <em>when</em>.
+                </p>
+                <p class="callout3 italic" id="l26-b1-ex2-example">
+                  I have a friend. She is good at maths. → I have a friend who
+                  is good at maths.
+                </p>
+                <ol style="line-height: 2">
+                  <li>
+                    I know a boy. He plays the piano at Christmas concerts.
+                  </li>
+                  <li>
+                    Gingerbread is a sweet cake. People bake it in December.
+                  </li>
+                  <li>
+                    A Christmas market is a place. You can drink hot chocolate
+                    there.
+                  </li>
+                  <li>
+                    The star is at the top of the tree. We bought it last year.
+                  </li>
+                  <li>The woman is my aunt. She made this scarf.</li>
+                </ol>
+                <textarea
+                  id="l26-b1-ex2-notes"
+                  class="test-textarea"
+                  placeholder="The sentences..."
+                ></textarea>
+
+                <details id="l26-b1-ex2-hints">
+                  <summary>Hints</summary>
+                  <p class="task-description">
+                    Ось що має означати кожне речення після об'єднання:
+                  </p>
+                  <ol style="line-height: 1.8">
+                    <li>
+                      Я знаю хлопчика, який грає на піаніно на різдвяних
+                      концертах.
+                    </li>
+                    <li>
+                      Імбирний пряник — це солодка випічка, яку печуть у грудні.
+                    </li>
+                    <li>
+                      Різдвяний ярмарок — це місце, де можна випити гарячий
+                      шоколад.
+                    </li>
+                    <li>
+                      Зірка, яку ми купили минулого року, — на верхівці ялинки.
+                    </li>
+                    <li>Жінка, яка зробила цей шарф, — моя тітка.</li>
+                  </ol>
+                </details>
+              </div>
+            </details>
+
+            <!-- 📚 Exercise 3 -->
+            <details class="task" name="l26" id="l26-b1-ex3">
+              <summary><h4>Exercise 3</h4></summary>
+              <div>
+                <p>Переклади питання англійською.</p>
+                <ol style="line-height: 2">
+                  <li>Хто та людина, яка приносить дітям подарунки?</li>
+                  <li>Яке це місце, де люди купують ялинкові прикраси?</li>
+                  <li>
+                    Який це день, коли родини збираються
+                    <span class="gloss" data-tr="for Holy Supper"
+                      >на Святу вечерю</span
+                    >?
+                  </li>
+                  <li>
+                    Хто та дівчина, яка співає колядки біля нашого будинку?
+                  </li>
+                  <li>
+                    Яка це страва, яку українці готують
+                    <span class="gloss" data-tr="on Christmas Eve"
+                      >на Святвечір</span
+                    >?
+                  </li>
+                </ol>
+                <textarea
+                  id="l26-b1-ex3-notes"
+                  class="test-textarea"
+                  placeholder="Your translation..."
+                ></textarea>
+              </div>
+            </details>
+
+            <!--
+TEACHER KEY (Block 1)
+Ex 1: 1 who/that · 2 which/that · 3 where · 4 when · 5 which/that · 6 who/that · 7 when · 8 which/that
+
+Ex 2:
+1. I know a boy who plays the piano at Christmas concerts.
+2. Gingerbread is a sweet cake which (that) people bake in December.
+3. A Christmas market is a place where you can drink hot chocolate.
+4. The star which (that) we bought last year is on the top of the tree. / The star on the top of the tree is the one which we bought... (accept any correct version; "it" must not be repeated)
+5. The woman who made this scarf is my aunt. / The woman who is my aunt made this scarf. (accept correct versions)
+
+Ex 3:
+1. Who is the person who brings presents to children?
+2. What is the place where people buy Christmas ornaments?
+3. What is the day when families gather for Holy Supper?
+4. Who is the girl who sings carols near our house?
+5. What is the holiday which people celebrate in December?
+-->
+
+            <hr />
+
+            <h3 id="g-block-2">2: Leaving out the pronoun</h3>
+
+            <p>
+              У defining clause слова <em>who / which / that</em> іноді можна
+              <span class="bold">пропустити</span>. Щоб зрозуміти, коли саме,
+              подивись, <span class="bold">що стоїть одразу після</span> цього
+              слова:
+            </p>
+
+            <div class="tablecontainer" id="g2-test">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Що йде після who / which / that</th>
+                    <th>Роль слова who / which / that</th>
+                    <th>Можна пропустити?</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <span class="bold">Підмет</span>:
+                      <em>she, we, people, my mum…</em>
+                    </td>
+                    <td><span class="bold">додаток</span> (кого? що?)</td>
+                    <td><span class="bold">так</span> ✓</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="bold">Дієслово</span>:
+                      <em>sings, lives, is…</em>
+                    </td>
+                    <td><span class="bold">підмет</span> (хто? що?)</td>
+                    <td><span class="bold">ні</span> ✗</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              <span class="bold">Можна пропустити</span> — після слова йде
+              підмет:
+            </p>
+
+            <ul style="line-height: 1.8; list-style-type: square">
+              <li>
+                <span class="italic"
+                  >The woman <span class="bold">who</span> we met at the market
+                  sells gingerbread.</span
+                >
+                →
+                <span class="italic"
+                  >The woman we met at the market sells gingerbread.</span
+                >
+              </li>
+              <li>
+                <span class="italic"
+                  >A carol is a song <span class="bold">which</span> we sing at
+                  Christmas.</span
+                >
+                →
+                <span class="italic"
+                  >A carol is a song we sing at Christmas.</span
+                >
+              </li>
+              <li>
+                <span class="italic"
+                  >The gift <span class="bold">that</span> she gave me was a
+                  book.</span
+                >
+                →
+                <span class="italic">The gift she gave me was a book.</span>
+              </li>
+            </ul>
+
+            <p>
+              <span class="bold">Не можна пропускати</span> — після слова йде
+              дієслово:
+            </p>
+
+            <ul style="line-height: 1.8; list-style-type: square">
+              <li>
+                <span class="italic"
+                  >The girl <span class="bold">who</span> lives next door sings
+                  carols.</span
+                >
+                → ✗
+                <span class="italic"
+                  >The girl lives next door sings carols.</span
+                >
+              </li>
+              <li>
+                <span class="italic"
+                  >The market <span class="bold">which</span> opens in December
+                  is near my house.</span
+                >
+                → ✗
+                <span class="italic"
+                  >The market opens in December is near my house.</span
+                >
+              </li>
+              <li>
+                <span class="italic"
+                  >The book <span class="bold">that</span> tells this story is
+                  very old.</span
+                >
+                → ✗
+                <span class="italic"
+                  >The book tells this story is very old.</span
+                >
+              </li>
+            </ul>
+
+            <!-- 📚 Exercise 4 -->
+            <details class="task" name="l26" id="l26-b2-ex4">
+              <summary><h4>Exercise 4</h4></summary>
+              <div>
+                <p>
+                  Якщо слово <em>who / which / that</em> можна пропустити,
+                  перепиши речення без нього. Якщо не можна, напиши ✗.
+                </p>
+                <p class="callout3 italic" id="l26-b2-ex4-example">
+                  The film that we watched was long. → The film we watched was
+                  long.
+                </p>
+                <ol style="line-height: 2">
+                  <li>The book that I got for Christmas is great.</li>
+                  <li>The boy who plays the piano is my cousin.</li>
+                  <li>The ornament which my aunt gave me is made of glass.</li>
+                  <li>The song that we sang yesterday was very old.</li>
+                  <li>Children who sing carols walk from house to house.</li>
+                  <li>The tree that we decorated on Sunday looks beautiful.</li>
+                  <li>The gingerbread which is on the table is for you.</li>
+                </ol>
+                <textarea
+                  id="l26-b2-ex4-notes"
+                  class="test-textarea"
+                  placeholder="Your sentences..."
+                ></textarea>
+              </div>
+            </details>
+
+            <!--
+TEACHER KEY (Block 2)
+Ex 4:
+1. The book I got for Christmas is great.
+2. ✗ (who + plays)
+3. The ornament my aunt gave me is made of glass.
+4. The song we sang yesterday was very old.
+5. ✗ (who + sing)
+6. The tree we decorated on Sunday looks beautiful.
+7. ✗ (which + is)
+-->
+
+            <hr />
+
+            <h3 id="g-block-3">3: Non-defining relative clauses</h3>
+
+            <p>
+              <span class="bold">Non-defining clause</span> —
+              <span class="bold">додаткова інформація</span>. Ми вже знаємо, про
+              кого чи що мова, а clause лише додає деталь. Як і в українській,
+              її виділяють <span class="bold">комами</span>:
+            </p>
+
+            <ul style="line-height: 1.8; list-style-type: square">
+              <li>
+                <span class="italic"
+                  >My friend<span class="bold">,</span> who is a teacher<span
+                    class="bold"
+                    >,</span
+                  >
+                  loves Christmas.</span
+                >
+              </li>
+              <li>
+                <span class="italic"
+                  >Holy Supper<span class="bold">,</span> which begins when the
+                  first star appears<span class="bold">,</span> is on 24
+                  December.</span
+                >
+              </li>
+              <li>
+                <span class="italic"
+                  >In January<span class="bold">,</span> when the festive season
+                  is over<span class="bold">,</span> the streets look
+                  empty.</span
+                >
+              </li>
+              <li>
+                <span class="italic"
+                  >The shop sells gingerbread<span class="bold">,</span> which
+                  people buy before Christmas.</span
+                >
+              </li>
+            </ul>
+
+            <p>
+              Прибери clause. Якщо речення все ще зрозуміле і ми знаємо, про
+              кого чи що мова, — це
+              <span class="bold">non-defining</span> clause, і потрібні коми.
+              Якщо стало незрозуміло, про кого чи що мова, — це
+              <span class="bold">defining</span> clause, без ком.
+            </p>
+
+            <p>
+              <span class="bold">Правила non-defining:</span> коми з обох боків
+              (або одна, якщо clause в кінці); не можна пропускати
+              <em>who / which</em>; не можна використовувати
+              <span class="italic">that</span> (тільки
+              <span class="italic">who, which, where, when</span>).
+            </p>
+
+            <!-- 📚 Exercise 5 -->
+            <details class="task" name="l26" id="l26-b3-ex5">
+              <summary><h4>Exercise 5</h4></summary>
+              <div>
+                <p>
+                  Прочитай кожне речення вголос і скажи: це
+                  <span class="italic">defining</span> чи
+                  <span class="italic">non-defining</span> clause? Якщо потрібні
+                  коми, скажи, де їх поставити.
+                </p>
+
+                <ol style="line-height: 2">
+                  <li>
+                    Kyiv which is the capital of Ukraine has a big Christmas
+                    tree.
+                  </li>
+                  <li>
+                    The market which is near my house sells Christmas ornaments.
+                  </li>
+                  <li>Children who believe in Santa write letters to him.</li>
+                  <li>
+                    My mother who works at the bakery makes delicious
+                    gingerbread.
+                  </li>
+                  <li>
+                    The book that my friend gave me was about Christmas customs
+                    around the world.
+                  </li>
+                  <li>
+                    The library where we borrow books is closed on Sunday.
+                  </li>
+                  <li>Santa lives at the North Pole where it is very cold.</li>
+                  <li>
+                    1 January when the new year begins is a holiday in many
+                    countries.
+                  </li>
+                </ol>
+
+                <textarea
+                  id="l26-b3-ex5-notes"
+                  class="test-textarea"
+                  placeholder="Teacher notes / corrections..."
+                ></textarea>
+              </div>
+            </details>
+
+            <!--
+TEACHER KEY (Block 3)
+Ex 5:
+1. non-defining: Kyiv, which is the capital of Ukraine, has a big Christmas tree.
+2. defining (which market?): no commas
+3. defining (not all children, only those who believe in Santa): no commas
+4. non-defining: My mother, who works at the bakery, makes delicious gingerbread.
+5. defining (which book?): no commas
+6. defining (which library?): no commas
+7. non-defining (one comma, clause at the end): Santa lives at the North Pole, where it is very cold.
+8. non-defining: 1 January, when the new year begins, is a holiday in many countries.
+-->
+
+            <hr />
+
+            <h3 id="g-mixed">Mixed practice</h3>
+
+            <!-- 📚 Exercise 6 -->
+            <details class="task" name="l26" id="l26-b4-ex6">
+              <summary><h4>Exercise 6</h4></summary>
+              <div>
+                <p>
+                  Об'єднай два речення в одне з relative clause. Постав коми
+                  там, де вони потрібні. Якщо можна пропустити
+                  <em>who / which / that</em>, пропусти.
+                </p>
+                <ol style="line-height: 2">
+                  <li>
+                    The man works near the market. He sells Christmas trees.
+                  </li>
+                  <li>This is the scarf. My grandmother made it.</li>
+                  <li>
+                    Mrs Brown is our neighbour. She bakes the best gingerbread.
+                  </li>
+                  <li>Oxford is a famous city. Many students study there.</li>
+                  <li>
+                    December is a busy month. Shops are full of gifts then.
+                  </li>
+                </ol>
+                <textarea
+                  id="l26-b4-ex6-notes"
+                  class="test-textarea"
+                  placeholder="Your sentences..."
+                ></textarea>
+              </div>
+            </details>
+
+            <!-- 📚 Exercise 7 -->
+            <details class="task" name="l26" id="l26-b4-ex7">
+              <summary><h4>Exercise 7</h4></summary>
+              <div>
+                <p>
+                  Склади питання вікторини зі словами та relative clause (див.
+                  шаблони вище). Постав питання вголос — співрозмовник
+                  відповідає.
+                </p>
+                <ol style="line-height: 2">
+                  <li>What / the animal / pull Santa's sleigh</li>
+                  <li>
+                    What / the country / people celebrate Christmas in summer
+                  </li>
+                  <li>What / the month / the new year begins</li>
+                  <li>What / the place / people go skiing in winter</li>
+                  <li>Who / the person / wear a red suit and a white beard</li>
+                </ol>
+                <textarea
+                  id="l26-b4-ex7-notes"
+                  class="test-textarea"
+                  placeholder="Your questions..."
+                ></textarea>
+              </div>
+            </details>
+
+            <!-- 📚 Exercise 8 -->
+            <details class="task" name="l26" id="l26-b4-ex8">
+              <summary><h4>Exercise 8</h4></summary>
+              <div>
+                <p>Переклади речення англійською.</p>
+                <ol style="line-height: 2">
+                  <li>
+                    Різдво — це свято, яке люди святкують у багатьох країнах.
+                  </li>
+                  <li>
+                    Туристи, які приїжджають на різдвяний ярмарок, купують
+                    пряники.
+                  </li>
+                  <li>Це кімната, де ми тримаємо подарунки.</li>
+                  <li>
+                    24 грудня, коли родина збирається разом, на столі немає
+                    м'яса.
+                  </li>
+                  <li>Подарунок, який я хочу, — це книжка.</li>
+                  <li>Моя бабуся, яка живе в селі, готує кутю.</li>
+                </ol>
+                <textarea
+                  id="l26-b4-ex8-notes"
+                  class="test-textarea"
+                  placeholder="Your translation..."
+                ></textarea>
+              </div>
+            </details>
+
+            <!--
+TEACHER KEY (Mixed practice)
+Ex 6:
+1. The man who sells Christmas trees works near the market. (defining)
+2. This is the scarf (which / that) my grandmother made. (can omit)
+3. Mrs Brown, who bakes the best gingerbread, is our neighbour. (non-defining; also accept: Mrs Brown, who is our neighbour, bakes the best gingerbread.)
+4. Oxford, where many students study, is a famous city. (non-defining)
+5. December, when shops are full of gifts, is a busy month. (non-defining)
+
+Ex 7 (answers in brackets):
+1. What is the animal which pulls Santa's sleigh? (reindeer)
+2. What is the country where people celebrate Christmas in summer? (e.g. Australia)
+3. What is the month when the new year begins? (January)
+4. What is the place where people go skiing in winter? (mountains)
+5. Who is the person who wears a red suit and a white beard? (Santa Claus)
+
+Ex 8:
+1. Christmas is a holiday which (that) people celebrate in many countries.
+2. Tourists who (that) come to the Christmas market buy gingerbread.
+3. This is the room where we keep the presents.
+4. On 24 December, when the family gathers together, there is no meat on the table.
+5. The present (which / that) I want is a book.
+6. My grandmother, who lives in a village, cooks kutia. (not "that")
+-->
+          </div>
+        </div>
+      </section>
+
+      <!-- 🍊 SECTION 3: READING -->
+      <section id="part-3" class="lesson-wrapper tab-content">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/orange.svg"
+                class="star"
+                alt="orange"
+              /><span>Reading</span>
+            </h2>
+          </div>
+
+          <div class="lesson-content">
+            <h3 id="r-reading">Reading</h3>
+
+            <div class="callout2" id="r-story" style="margin-bottom: 16px">
+              <h4 style="margin: 0">Christmas Around the World</h4>
+
+              <p>
+                Christmas is celebrated in many countries around the world.
+                Every country has its own
+                <span class="gloss" data-tr="звичаї">customs</span>, many of
+                which are very old.
+              </p>
+
+              <p>
+                In Ukraine, on 24 December, which is the day before Christmas,
+                families
+                <span class="gloss" data-tr="збираються">gather</span> for Holy
+                Supper (Свята вечеря). It begins when the first star appears in
+                the sky. The table has twelve dishes with no meat in them,
+                because it is a
+                <span class="gloss" data-tr="пісний">fasting</span> day. The
+                main dish is kutia (кутя). After the meal, people who sing
+                <span class="gloss" data-tr="колядки">carols</span> go from
+                house to house.
+              </p>
+
+              <p>
+                In Britain, the
+                <span class="gloss" data-tr="святковий">festive</span> dinner on
+                25 December is a big
+                <span class="gloss" data-tr="бенкет">feast</span>. Many families
+                put a Christmas cracker (різдвяна хлопавка) next to each plate.
+                It makes a small
+                <span class="gloss" data-tr="хлопок">bang</span> when it is
+                pulled, and inside there is usually a paper hat and a joke.
+              </p>
+
+              <p>
+                In Germany, the Christmas markets open in the weeks before
+                Christmas (this period is called Advent). People go there to buy
+                <span class="gloss" data-tr="прикраси">ornaments</span> for
+                their Christmas trees and to eat
+                <span class="gloss" data-tr="імбирний пряник">gingerbread</span
+                >.
+              </p>
+
+              <p>
+                In Iceland, people
+                <span class="gloss" data-tr="обмінюються">exchange</span> books
+                on Christmas Eve (Святвечір). This custom, which is called
+                “Christmas book flood” (різдвяний книжковий потік), is very
+                popular there. That evening, many people stay at home and read
+                their new books.
+              </p>
+
+              <p>
+                Traditions are different in every country, but Christmas is
+                always a time when families and friends spend time together.
+              </p>
+            </div>
+
+            <hr />
+
+            <h3 id="q-quiz">Make a quiz</h3>
+            <p class="task-description">
+              Тепер ти — автор вікторини. Придумай
+              <strong>5 питань за текстом</strong>. У кожному питанні має бути
+              <strong>relative clause</strong> (<em>who, which, where, when</em
+              >).
+            </p>
+
+            <div class="callout2" style="margin-bottom: 16px">
+              <p style="margin: 0">
+                <span class="bold">Приклад:</span>
+                <span class="italic"
+                  >What is the name of the place where people in Germany buy
+                  ornaments before Christmas?</span
+                >
+                <span class="small"
+                  >(Це лише зразок. Не використовуй його як своє питання.)</span
+                >
+              </p>
+            </div>
+
+            <textarea
+              id="l26-quiz"
+              class="test-textarea"
+              rows="10"
+              placeholder="1. …&#10;2. …&#10;3. …&#10;4. …&#10;5. …"
+            ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 🍇 SECTION 4: SPEAKING -->
+      <section id="part-4" class="lesson-wrapper tab-content">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/grapes.svg"
+                class="star"
+                alt="grapes"
+              /><span>Speaking</span>
+            </h2>
+          </div>
+
+          <div class="lesson-content">
+            <h3 id="s-santa">Stage 1. Secret Santa</h3>
+            <p class="task-description">
+              Ти — Secret Santa для чотирьох людей. Обери для кожного
+              <strong>один подарунок</strong> зі списку і поясни свій вибір.
+              Єдиної правильної відповіді немає: не всі деталі важливі, тож
+              вирішуй, які саме мають значення. Поясни англійською,
+              використовуючи <em>who, which, that, where</em>.
+            </p>
+
+            <p>
+              <span class="bold">Фрази-підказки:</span>
+              <span class="italic"
+                >I'd choose… because she is a person who… · It is a gift which…
+                · He lives in a place where… · It is something that… · I
+                wouldn't give… because…</span
+              >
+            </p>
+
+            <p class="bold" style="margin-bottom: 8px">Gift ideas</p>
+            <div class="gift-pills" id="s-gifts">
+              <span class="gift-pill">a book</span>
+              <span class="gift-pill">a warm scarf</span>
+              <span class="gift-pill"
+                >a
+                <span class="gloss" data-tr="настільна гра"
+                  >board game</span
+                ></span
+              >
+              <span class="gift-pill"
+                >a
+                <span class="gloss" data-tr="ароматична">scented</span>
+                candle</span
+              >
+              <span class="gift-pill">headphones</span>
+              <span class="gift-pill">a sketchbook and pencils</span>
+              <span class="gift-pill"
+                >a <span class="gloss" data-tr="сертифікат">voucher</span> for a
+                cooking class</span
+              >
+              <span class="gift-pill">a houseplant</span>
+              <span class="gift-pill">a 1000-piece puzzle</span>
+              <span class="gift-pill">a big mug and tea</span>
+              <span class="gift-pill">a wall calendar with photos</span>
+              <span class="gift-pill">a concert ticket</span>
+            </div>
+
+            <div class="callout2" id="s-p1" style="margin-bottom: 12px">
+              <h4 style="margin: 0">1. Margaret, 72</h4>
+              <p style="margin-bottom: 0">
+                Margaret lives in a small village. She has a garden where she
+                grows tomatoes and flowers in summer. In winter she is often at
+                home, because it is cold and the road is
+                <span class="gloss" data-tr="слизька">icy</span>. She likes old
+                films and
+                <span class="gloss" data-tr="в'язання">knitting</span>. She
+                doesn't use a smartphone. Her grandchildren live in another city
+                and visit twice a year.
+              </p>
+            </div>
+
+            <div class="callout2" id="s-p2" style="margin-bottom: 12px">
+              <h4 style="margin: 0">2. Jack, 16</h4>
+              <ul style="line-height: 1.8; margin-bottom: 0">
+                <li>plays football twice a week</li>
+                <li>often loses his headphones</li>
+                <li>doesn't like reading</li>
+                <li>likes cooking pasta for his family</li>
+                <li>shares a room with his younger brother</li>
+                <li>is saving money for a trip</li>
+              </ul>
+            </div>
+
+            <div class="callout2" id="s-p3" style="margin-bottom: 12px">
+              <h4 style="margin: 0">3. Emily, 13</h4>
+              <p style="margin-bottom: 0">
+                Emily is new in your class. She is shy and doesn't talk much,
+                but she draws in her notebook during every break. She loves cats
+                and lives near your school. She wants to join a club, but she
+                doesn't know which one.
+              </p>
+            </div>
+
+            <div class="callout2" id="s-p4" style="margin-bottom: 16px">
+              <h4 style="margin: 0">4. Mr Thompson, 68</h4>
+              <ul style="line-height: 1.8; margin-bottom: 0">
+                <li>
+                  a
+                  <span class="gloss" data-tr="пенсіонер">retired</span> history
+                  teacher
+                </li>
+                <li>lives alone in a flat with a small balcony</li>
+                <li>drinks tea every evening</li>
+                <li>goes for long walks</li>
+                <li>
+                  is
+                  <span class="gloss" data-tr="має алергію на"
+                    >allergic to</span
+                  >
+                  strong smells
+                </li>
+                <li>listens to old music on the radio</li>
+              </ul>
+            </div>
+
+            <textarea
+              id="l26-santa-notes"
+              class="test-textarea"
+              placeholder="Your choices and reasons..."
+            ></textarea>
+
+            <hr />
+
+            <h3 id="w-wrap">Stage 2. Wrap-up</h3>
+            <p class="task-description">
+              Без підглядання напиши (або скажи)
+              <strong>3 речення про різдвяні традиції</strong>: одне зі словом
+              <em>who</em>, одне зі словом <em>which</em>, одне зі словом
+              <em>where</em>.
+            </p>
+            <textarea
+              id="l26-wrap"
+              class="test-textarea"
+              placeholder="Your sentences..."
+            ></textarea>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>🌷 🍓 🌿 Made by Olena Hapchyna 🌿 🍓 🌷</p>
+
+      <div class="footer-credits">
+        <span
+          >Fruit icons by
+          <a
+            href="https://www.svgrepo.com/collection/fruits-vectors/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >An Nguyen</a
+          ></span
+        >
+        |
+        <a href="../credits.html" target="_blank">Credits &amp; Licenses</a>
+      </div>
+    </footer>
+
+    <button
+      id="scrollToTopBtn"
+      class="scroll-to-top"
+      aria-label="Scroll to top"
+    >
+      <img src="../media/icons/apple.svg" />
+    </button>
+
+    <dialog id="clear-confirm-dialog" class="custom-dialog">
+      <div class="dialog-content">
+        <h3>⚠️ Attention!</h3>
+        <p>Do you really want to delete ALL your answers and start over?</p>
+        <div class="dialog-actions">
+          <button type="button" id="dialog-cancel-btn">No</button>
+          <button type="button" id="dialog-confirm-btn">Yes, delete</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      document.querySelectorAll(".gloss").forEach(function (el) {
+        var pill = document.createElement("span");
+        pill.className = "tr-pill";
+        pill.textContent = el.getAttribute("data-tr");
+        el.insertAdjacentElement("afterend", pill);
+        function toggle() {
+          pill.classList.toggle("show");
+        }
+        el.addEventListener("click", toggle);
+        el.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+      });
+
+      document.addEventListener("click", (event) => {
+        const word = event.target.closest(".reveal");
+        if (word) {
+          word.classList.toggle("revealed");
+        }
+      });
+    </script>
+    <script>
+      (function () {
+        var m = document.getElementById("l26-wb");
+        if (!m) return;
+        var key = "lms_wb_" + location.pathname.replace(/[^a-zA-Z0-9]/g, "_"),
+          bank = m.querySelector(".wb-bank"),
+          zones = [].slice.call(m.querySelectorAll(".wb-zone")),
+          chips = [].slice.call(m.querySelectorAll(".draggable-word")),
+          cur = null;
+        var fb = document.getElementById("wb-feedback");
+        function clearMarks() {
+          zones.forEach(function (z) {
+            z.classList.remove("wb-correct", "wb-wrong");
+          });
+          if (fb) fb.textContent = "";
+        }
+        function save() {
+          clearMarks();
+          var s = {};
+          chips.forEach(function (c) {
+            var i = zones.indexOf(c.parentNode);
+            if (i > -1) s[c.textContent.trim()] = i;
+          });
+          try {
+            localStorage.setItem(key, JSON.stringify(s));
+          } catch (e) {}
+        }
+        try {
+          var s = JSON.parse(localStorage.getItem(key) || "{}");
+          chips.forEach(function (c) {
+            var t = c.textContent.trim();
+            if (s[t] != null && zones[s[t]]) zones[s[t]].appendChild(c);
+          });
+        } catch (e) {}
+        chips.forEach(function (c) {
+          c.addEventListener("dragstart", function (e) {
+            cur = c;
+            e.dataTransfer.setData("text/plain", c.textContent);
+            setTimeout(function () {
+              c.classList.add("dragging");
+            }, 0);
+          });
+          c.addEventListener("dragend", function () {
+            c.classList.remove("dragging");
+            cur = null;
+            save();
+          });
+        });
+        [bank].concat(zones).forEach(function (z) {
+          z.addEventListener("dragover", function (e) {
+            e.preventDefault();
+            z.classList.add("drag-over");
+          });
+          z.addEventListener("dragleave", function () {
+            z.classList.remove("drag-over");
+          });
+          z.addEventListener("drop", function (e) {
+            e.preventDefault();
+            z.classList.remove("drag-over");
+            if (cur) {
+              z.appendChild(cur);
+              save();
+            }
+          });
+        });
+        document
+          .getElementById("wb-check-btn")
+          .addEventListener("click", function () {
+            clearMarks();
+            var left = bank.querySelectorAll(".draggable-word").length;
+            if (left) {
+              fb.textContent =
+                "Спочатку розстав усі слова з банку (залишилось: " +
+                left +
+                ").";
+              return;
+            }
+            var ok = 0;
+            zones.forEach(function (z) {
+              var got = [].slice
+                .call(z.querySelectorAll(".draggable-word"))
+                .map(function (c) {
+                  return c.textContent.trim();
+                })
+                .sort()
+                .join("|");
+              var want = z
+                .getAttribute("data-answer")
+                .split("|")
+                .sort()
+                .join("|");
+              var good = got === want;
+              if (good) ok++;
+              z.classList.add(good ? "wb-correct" : "wb-wrong");
+            });
+            fb.textContent =
+              ok === zones.length
+                ? "🎉 Усе правильно!"
+                : "Правильно: " +
+                  ok +
+                  " з " +
+                  zones.length +
+                  ". Спробуй ще раз у червоних реченнях.";
+          });
+        m.querySelector(".inline-reset-btn").addEventListener(
+          "click",
+          function () {
+            chips.forEach(function (c) {
+              bank.appendChild(c);
+            });
+            save();
+          },
+        );
+      })();
+    </script>
+  </body>
+</html>
