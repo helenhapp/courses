@@ -1922,6 +1922,30 @@ pre::-webkit-scrollbar-thumb,
   display: none;
 }
 
+/* Touch-only indent toolbar */
+.editor-keys {
+  display: none;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--panel-alt);
+  border-bottom: 1px dashed var(--accent);
+}
+@media (pointer: coarse) {
+  .editor-keys {
+    display: flex;
+  }
+}
+.editor-keys button {
+  padding: 4px 16px;
+  font-family: "Fira Code", monospace;
+  font-size: 18px;
+}
+
+/* Indent guides */
+.cm-indent-guide-start {
+  box-shadow: inset 1px 0 0 var(--brand4);
+}
+
 /* ✦ - ✦ - ✦ - ✦ - ✦ - ✦ - ✦ - ✦ - ✦ - ✦ */
 /* 📝 17. ТЕСТИ ТА ФОРМИ */
 /* ✦ - ✦ - ✦ - ✦ - ✦ - ✦ - ✦ - ✦ - ✦ - ✦ */

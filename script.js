@@ -459,16 +459,77 @@
           mode: editorMode,
           theme: "dracula",
           lineNumbers: true,
-          tabSize: 4, // Python uses 4 spaces!
+          indentUnit: 4,
+          tabSize: 4,
+          indentWithTabs: false,
+          smartIndent: true,
           lineWrapping: true,
           viewportMargin: Infinity,
           extraKeys: {
             Tab: (cm) =>
-              cm.replaceSelection(
-                Array(cm.getOption("indentUnit") + 1).join(" "),
-              ),
+              cm.somethingSelected()
+                ? cm.indentSelection("add")
+                : cm.execCommand("insertSoftTab"),
+            "Shift-Tab": (cm) => cm.indentSelection("subtract"),
+            // Backspace removes a whole 4-space step, but only in leading whitespace
+            Backspace: (cm) => {
+              const cur = cm.getCursor();
+              const before = cm.getLine(cur.line).slice(0, cur.ch);
+              if (
+                !cm.somethingSelected() &&
+                before.length &&
+                before.trim() === ""
+              ) {
+                cm.execCommand("delSpaceToPrevTabStop");
+              } else {
+                return CodeMirror.Pass;
+              }
+            },
           },
         });
+
+        // Stop the phone keyboard from capitalising / autocorrecting code
+        const inputEl = cm.getInputField();
+        inputEl.setAttribute("autocapitalize", "off");
+        inputEl.setAttribute("autocorrect", "off");
+        inputEl.setAttribute("spellcheck", "false");
+
+        // Faint vertical guide every 4 leading spaces
+        cm.addOverlay({
+          token(stream) {
+            if (
+              stream.string.slice(0, stream.pos).trim() === "" &&
+              stream.peek() === " "
+            ) {
+              stream.next();
+              return (stream.pos - 1) % 4 === 0 ? "indent-guide-start" : null;
+            }
+            stream.skipToEnd();
+            return null;
+          },
+        });
+
+        // Touch toolbar: indent / dedent / undo / redo
+        const keys = document.createElement("div");
+        keys.className = "editor-keys";
+        [
+          ["⇥", "Відступ", () => cm.indentSelection("add")],
+          ["⇤", "Зменшити відступ", () => cm.indentSelection("subtract")],
+          ["↶", "Скасувати", () => cm.undo()],
+          ["↷", "Повторити", () => cm.redo()],
+        ].forEach(([label, title, action]) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = label;
+          b.title = title;
+          b.addEventListener("pointerdown", (e) => e.preventDefault()); // keep keyboard open
+          b.addEventListener("click", () => {
+            action();
+            cm.focus();
+          });
+          keys.appendChild(b);
+        });
+        cm.getWrapperElement().before(keys);
 
         cm.on("change", () => localStorage.setItem(storageKey, cm.getValue()));
 
@@ -1186,7 +1247,7 @@ class Frame(_BaseWidget):
       });
 
       // 4. Clear Reorder List Games
-      const reorderGames = container.querySelectorAll(".reorder-game-module");
+      const reorderGames = section.querySelectorAll(".reorder-game-module");
       reorderGames.forEach((gameModule) => {
         if (gameModule.reorderInstance) {
           gameModule.reorderInstance.resetGame();
@@ -2776,8 +2837,6 @@ class Frame(_BaseWidget):
     const uiManager = new UIManager();
     new CodeManager();
     new GlobalEvents(themeManager, uiManager);
-    new PronunciationManager();
-
     new PronunciationManager();
     new TopBarToolsManager();
 

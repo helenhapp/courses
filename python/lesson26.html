@@ -85,8 +85,8 @@
       src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"
     ></script>
 
-    <link rel="stylesheet" href="../style.css?v=10.0" />
-    <script src="../script.js?v=10.0" defer></script>
+    <link rel="stylesheet" href="../style.css?v=15.0" />
+    <script src="../script.js?v=15.0" defer></script>
 
     <style>
       .lesson-content table {
@@ -167,6 +167,7 @@
         <button class="tab-btn active" data-target="part-1">Проблема</button>
         <button class="tab-btn" data-target="part-2">Свої дані</button>
         <button class="tab-btn" data-target="part-3">Заміна методів</button>
+        <button class="tab-btn" data-target="part-4">Д/з</button>
       </div>
 
       <!-- ===================== PART 1 ===================== -->
@@ -1257,6 +1258,129 @@ True</code></pre>
                 </details>
               </div>
             </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== PART 4 ===================== -->
+      <section id="part-4" class="lesson-wrapper tab-content">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/lemon.svg"
+                class="star"
+                alt="lemon"
+              /><span>Домашнє завдання</span>
+            </h2>
+          </div>
+
+          <div class="lesson-content">
+            <h3>Завдання: Собака</h3>
+
+            <p>
+              У редакторі нижче є вже написаний клас
+              <span class="accent-string">Pet</span> (домашня тварина). Створи
+              на його основі дочірній клас
+              <span class="accent-string">Dog</span>.
+            </p>
+
+            <ol>
+              <li>
+                Зроби клас <span class="accent-string">Dog</span> нащадком класу
+                <span class="accent-string">Pet</span>.
+              </li>
+              <li>
+                Напиши в <span class="accent-string">Dog</span> власний
+                <span class="accent-string">__init__</span>, який приймає
+                <span class="accent-string">name</span>,
+                <span class="accent-string">age</span> та
+                <span class="accent-string">breed</span> (породу собаки). Через
+                <span class="accent-string">super()</span>
+                передай батьківському конструктору потрібні параметри.
+              </li>
+              <li>
+                Додай новий метод <span class="accent-string">bark()</span>,
+                який <span class="bold">повертає</span> рядок вигляду
+                <span class="italic">"[name]: Woof!"</span>.
+              </li>
+              <li>
+                Створи собаку з іменем <span class="accent-string">"Rex"</span>,
+                віком <span class="accent-string">3</span> роки та породою
+                <span class="accent-string">"Labrador"</span>.
+              </li>
+              <li>
+                Виведи <span class="accent-string">info()</span> та
+                <span class="accent-string">bark()</span>. Потім виклич
+                <span class="accent-string">birthday()</span> і виведи
+                <span class="accent-string">info()</span> ще раз. Наприкінці
+                виведи окремо породу (<span class="accent-string">breed</span>).
+              </li>
+            </ol>
+
+            <!-- code editor -->
+            <div
+              class="custom-editor-wrapper python-editor-wrapper"
+              id="l26-hw-dog"
+            >
+              <div class="editor-header">
+                <span class="editor-title">Python: Dog</span>
+                <div class="editor-actions">
+                  <button type="button" class="run-btn" title="Запустити">
+                    ▶️
+                  </button>
+                  <button type="button" class="reset-btn" title="Скинути код">
+                    🔄
+                  </button>
+                </div>
+              </div>
+              <textarea class="custom-editor-input">
+class Pet:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def birthday(self):
+        self.age += 1
+
+    def info(self):
+        return f"{self.name}, {self.age} years old"
+
+
+# Напиши клас Dog тут
+
+
+# Створи об'єкт і виклич методи тут
+</textarea
+              >
+              <pre class="custom-editor-output">Очікування запуску...</pre>
+            </div>
+
+            <p><span class="bold">Очікуваний результат:</span></p>
+
+            <pre
+              style="margin-bottom: 0"
+            ><code class="language-plaintext nocopy">Rex, 3 years old
+Rex: Woof!
+Rex, 4 years old
+Labrador</code></pre>
+
+            <!-- Розв'язання (лише для вчителя):
+class Dog(Pet):
+    def __init__(self, name, age, breed):
+        super().__init__(name, age)
+        self.breed = breed
+
+    def bark(self):
+        return f"{self.name}: Woof!"
+
+dog = Dog("Rex", 3, "Labrador")
+print(dog.info())
+print(dog.bark())
+dog.birthday()
+print(dog.info())
+print(dog.breed)
+-->
           </div>
         </div>
       </section>
