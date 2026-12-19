@@ -217,10 +217,10 @@
 
     def info(self):
         return f"{self.title} by {self.author}"
-      
+
 paper_book = Book("Emma", "Jane Austen", 474)
 paper_book.read(20)
-print(paper_book.info())</code></pre>
+print(paper_book.info())    # Emma by Jane Austen</code></pre>
 
             <ul style="margin-top: 0">
               <li>
@@ -257,23 +257,23 @@ print(paper_book.info())</code></pre>
 
             <pre><code class="language-python">class EBook:
     def __init__(self, title, author, pages, file_size):
-        self.title = title  
-        self.author = author  
-        self.pages = pages 
-        self.current_page = 0 
+        self.title = title
+        self.author = author
+        self.pages = pages
+        self.current_page = 0
         self.file_size = file_size # нове
 
-    def read(self, count):  
+    def read(self, count):
         self.current_page += count
 
-    def info(self): 
+    def info(self):
         return f"{self.title} by {self.author}"
 
-ebook = Book("Emma", "Jane Austen", 474, 3)
+ebook = EBook("Emma", "Jane Austen", 474, 3)
 ebook.read(5)
 print(ebook.info())</code></pre>
 
-            <p>Це працює, але копіювання коду – погана практика.</p>
+            <p>Це працює, але копіювання коду — погана практика.</p>
 
             <ul style="list-style-type: square">
               <li>
@@ -306,7 +306,7 @@ print(ebook.info())</code></pre>
               <span class="accent-string">Book</span>.
             </p>
 
-            <p>Так виглядає це як "родинне дерево" класів:</p>
+            <p>Так це виглядає як "родинне дерево" класів:</p>
 
             <pre><code class="language-plaintext nocopy">        Book              ← батьківський клас
          │
@@ -796,12 +796,12 @@ print(b.file_size)    # AttributeError: 'Book' object has no attribute 'file_siz
                     <span class="accent-string">hours()</span>.
                   </li>
                 </ol>
-                <details class="answer">
+                <details class="answer" open>
                   <summary>🐍 Очікуваний результат</summary>
                   <pre
                     style="margin-bottom: 0"
                   ><code class="language-plaintext nocopy">And Then There Were None by Agatha Christie
-6.2</code></pre>
+6.2 hours</code></pre>
                 </details>
               </div>
             </details>
@@ -907,18 +907,18 @@ a = AudioBook("And Then There Were None", "Agatha Christie", 272, 372)</code></p
     def __init__(self, title, author, pages, file_size):
         super().__init__(title, author, pages)
         self.file_size = file_size
-    
+
     def download(self):
         return f"Завантаження {self.title}: {self.file_size} МБ"
 
     def info(self):    # та сама назва, що й у Book
-        return f"{self.title} by {self.author} (e-book, {self.file_size} МБ)"
+        return f"{self.title} by {self.author} (електронна, {self.file_size} МБ)"
 
 b = Book("Emma", "Jane Austen", 474)
 e = EBook("Emma", "Jane Austen", 474, 3)
 
 print(b.info()) # Emma by Jane Austen
-print(e.info()) # Emma by Jane Austen (e-book, 3 МБ)</code></pre>
+print(e.info()) # Emma by Jane Austen (електронна, 3 МБ)</code></pre>
 
             <p>
               Пригадай правило пошуку з першої частини: Python спершу шукає
@@ -955,7 +955,7 @@ b.info()  →  є info в Book?   так  →  виконати його</code><
     # тут все як раніше...
 
     def info(self):
-        return super().info() + f" (e-book, {self.file_size} МБ)"</code></pre>
+        return super().info() + f" (електронна, {self.file_size} МБ)"</code></pre>
 
             <p>
               Результат той самий, але тепер, якщо ми змінимо формат у
@@ -1019,7 +1019,7 @@ for item in items:
     print(item.info())</code></pre>
 
             <pre><code class="language-plaintext nocopy">Emma by Jane Austen
-Emma by Jane Austen (e-book, 3 МБ)</code></pre>
+Emma by Jane Austen (електронна, 3 МБ)</code></pre>
 
             <p>
               Рядок <span class="accent-string">item.info()</span> у циклі один,
@@ -1031,7 +1031,7 @@ Emma by Jane Austen (e-book, 3 МБ)</code></pre>
 
             <hr />
 
-            <h3 id="p3-isinstance">4. Додатково: isinstance</h3>
+            <h3 id="p3-isinstance">4. isinstance</h3>
 
             <p>
               Іноді потрібно дізнатися, до якого класу належить об'єкт. Для
@@ -1093,7 +1093,7 @@ print(isinstance(Book("A", "B", 1), EBook))    # False (звичайна кни�
                     них.
                   </li>
                 </ol>
-                <details class="answer">
+                <details class="answer" open>
                   <summary>🐍 Очікуваний результат</summary>
                   <pre
                     style="margin-bottom: 0"
@@ -1124,21 +1124,21 @@ And Then There Were None by Agatha Christie, 372 хв</code></pre>
                     <span class="bold">без</span>
                     <span class="accent-string">super()</span>, щоб він повертав
                     рядок виду
-                    <span class="accent-string">Algebra, 7 клас</span>.
+                    <span class="accent-string">Алгебра, 7 клас</span>.
                   </li>
                   <li>
                     Створити
                     <span class="accent-string"
-                      >Textbook("Algebra", "A. Petrov", 220, 7)</span
+                      >Textbook("Алгебра", "А. Мельник", 220, 7)</span
                     >
                     і вивести його <span class="accent-string">info()</span>.
                   </li>
                 </ol>
-                <details class="answer">
+                <details class="answer" open>
                   <summary>🐍 Очікуваний результат</summary>
                   <pre
                     style="margin-bottom: 0"
-                  ><code class="language-plaintext nocopy">Algebra, 7 клас</code></pre>
+                  ><code class="language-plaintext nocopy">Алгебра, 7 клас</code></pre>
                 </details>
               </div>
             </details>
@@ -1173,16 +1173,20 @@ And Then There Were None by Agatha Christie, 372 хв</code></pre>
                     <span class="accent-string">Textbook</span>?
                   </li>
                 </ol>
-                <details class="answer">
+                <details class="answer" open>
                   <summary>🐍 Очікуваний результат</summary>
                   <pre
                     style="margin-bottom: 0"
                   ><code class="language-plaintext nocopy">Murder on the Orient Express by Agatha Christie
 And Then There Were None by Agatha Christie, 372 хв
-Algebra, 7 клас
+Алгебра, 7 клас
 20
 20
 20</code></pre>
+                </details>
+
+                <details class="answer">
+                  <summary>🐍 Відповідь</summary>
                   <p>
                     Метод <span class="accent-string">read()</span> описаний
                     один раз у батьківському класі
@@ -1219,7 +1223,7 @@ Algebra, 7 клас
                   >
                   і
                   <span class="accent-string"
-                    >textbook = Textbook("Algebra", "A. Petrov", 220, 7)</span
+                    >textbook = Textbook("Алгебра", "А. Мельник", 220, 7)</span
                   >. Вивести результати чотирьох перевірок:
                 </p>
                 <ol>
@@ -1240,7 +1244,7 @@ Algebra, 7 клас
                     <span class="accent-string">AudioBook</span>?
                   </li>
                 </ol>
-                <details class="answer">
+                <details class="answer" open>
                   <summary>🐍 Очікуваний результат</summary>
                   <pre
                     style="margin-bottom: 0"
@@ -1280,12 +1284,16 @@ False</code></pre>
                     <span class="accent-string">AudioBook</span>? Чому?
                   </li>
                 </ol>
-                <details class="answer">
+                <details class="answer" open>
                   <summary>🐍 Очікуваний результат</summary>
                   <pre
                     style="margin-bottom: 0"
                   ><code class="language-plaintext nocopy">False
 True</code></pre>
+                </details>
+
+                <details class="answer">
+                  <summary>🐍 Відповідь</summary>
                   <p>
                     Змінювати <span class="accent-string">AudioBook</span> не
                     потрібно: усе, що додається до батьківського класу,
