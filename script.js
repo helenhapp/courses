@@ -458,6 +458,7 @@
         const cm = CodeMirror.fromTextArea(codeInput, {
           mode: editorMode,
           theme: "dracula",
+          inputStyle: "textarea",
           lineNumbers: true,
           indentUnit: 4,
           tabSize: 4,
