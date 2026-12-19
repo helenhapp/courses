@@ -1941,11 +1941,6 @@ pre::-webkit-scrollbar-thumb,
   font-size: 18px;
 }
 
-/* Indent guides */
-.cm-indent-guide-start {
-  box-shadow: inset 1px 0 0 var(--brand4);
-}
-
 /* ✦ - ✦ - ✦ - ✦ - ✦ - ✦ - ✦ - ✦ - ✦ - ✦ */
 /* 📝 17. ТЕСТИ ТА ФОРМИ */
 /* ✦ - ✦ - ✦ - ✦ - ✦ - ✦ - ✦ - ✦ - ✦ - ✦ */

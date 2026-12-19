@@ -471,20 +471,6 @@
                 ? cm.indentSelection("add")
                 : cm.execCommand("insertSoftTab"),
             "Shift-Tab": (cm) => cm.indentSelection("subtract"),
-            // Backspace removes a whole 4-space step, but only in leading whitespace
-            Backspace: (cm) => {
-              const cur = cm.getCursor();
-              const before = cm.getLine(cur.line).slice(0, cur.ch);
-              if (
-                !cm.somethingSelected() &&
-                before.length &&
-                before.trim() === ""
-              ) {
-                cm.execCommand("delSpaceToPrevTabStop");
-              } else {
-                return CodeMirror.Pass;
-              }
-            },
           },
         });
 
@@ -492,22 +478,8 @@
         const inputEl = cm.getInputField();
         inputEl.setAttribute("autocapitalize", "off");
         inputEl.setAttribute("autocorrect", "off");
+        inputEl.setAttribute("autocomplete", "off");
         inputEl.setAttribute("spellcheck", "false");
-
-        // Faint vertical guide every 4 leading spaces
-        cm.addOverlay({
-          token(stream) {
-            if (
-              stream.string.slice(0, stream.pos).trim() === "" &&
-              stream.peek() === " "
-            ) {
-              stream.next();
-              return (stream.pos - 1) % 4 === 0 ? "indent-guide-start" : null;
-            }
-            stream.skipToEnd();
-            return null;
-          },
-        });
 
         // Touch toolbar: indent / dedent / undo / redo
         const keys = document.createElement("div");
