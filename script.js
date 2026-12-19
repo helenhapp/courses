@@ -464,7 +464,7 @@
           tabSize: 4,
           indentWithTabs: false,
           smartIndent: true,
-          lineWrapping: true,
+          lineWrapping: false,
           viewportMargin: Infinity,
           extraKeys: {
             Tab: (cm) =>
