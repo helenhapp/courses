@@ -1,0 +1,2190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Learning materials" />
+
+    <link rel="icon" type="image/svg+xml" href="../media/icons/carambola.svg" />
+
+    <title>English Lesson 27</title>
+
+    <script>
+      const savedTheme = localStorage.getItem("lms_theme") || "light";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+
+      const hljsThemeLink =
+        savedTheme === "dark"
+          ? "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
+          : "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css";
+
+      document.head.insertAdjacentHTML(
+        "beforeend",
+        `<link id="hljs-theme" rel="stylesheet" href="${hljsThemeLink}" />`,
+      );
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Tektur:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"
+    ></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css"
+    />
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"
+    ></script>
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/xml/xml.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/htmlmixed/htmlmixed.min.js"
+    ></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css"
+    />
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"
+    ></script>
+
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"
+    ></script>
+
+    <link rel="stylesheet" href="../style.css?v=15.0" />
+    <script src="../script.js?v=15.0" defer></script>
+
+    <style>
+      #l27-match {
+        max-width: 640px;
+      }
+      .match-nav,
+      .match-words {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .match-card {
+        border: 1px solid var(--brand7);
+        border-radius: 12px;
+        padding: 4px 20px 20px;
+        margin-top: 12px;
+      }
+      .match-card[hidden] {
+        display: none;
+      }
+      .match-text {
+        min-height: 3.2em;
+      }
+      .match-word,
+      .match-dot {
+        font: inherit;
+        color: inherit;
+        background: transparent;
+        border: 1px solid var(--brand7);
+        border-radius: 999px;
+        padding: 4px 14px;
+        cursor: pointer;
+      }
+      .match-dot {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+      }
+      .match-word[aria-pressed="true"],
+      .match-dot[aria-current="true"] {
+        background: var(--brand7);
+        color: #fff;
+      }
+      .match-card.wb-correct {
+        border-width: 3px;
+      }
+      .match-card.wb-wrong {
+        border: 3px solid tomato;
+      }
+      .wb-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .wb-actions p {
+        margin: 0;
+      }
+      details:not(.task) > summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- transition curtain -->
+    <div class="transition-curtain"></div>
+
+    <!-- top-bar -->
+    <div id="nav-container">
+      <nav class="top-bar">
+        <div class="logo-container">
+          <img
+            src="../media/icons/carambola.svg"
+            alt="Logo"
+            class="site-logo"
+          />
+        </div>
+
+        <div class="top-bar__controls">
+          <button
+            id="translator-toggle-btn"
+            class="top-bar-btn"
+            type="button"
+            title="Translator"
+            aria-expanded="false"
+          >
+            🌍 <span class="btn-label">Translator</span>
+          </button>
+
+          <button
+            id="notes-toggle-btn"
+            class="top-bar-btn"
+            type="button"
+            title="Lesson Notes"
+            aria-expanded="false"
+          >
+            📝 <span class="btn-label">Notes</span>
+          </button>
+
+          <label class="toggle-switch" aria-label="Theme switch">
+            <input type="checkbox" id="theme-checkbox" />
+            <span class="slider">
+              <span class="icon sun"
+                ><img src="../media/icons/stars.svg"
+              /></span>
+              <span class="icon moon"
+                ><img src="../media/icons/moon.svg"
+              /></span>
+            </span>
+          </label>
+          <button
+            id="dyslexia-mode-btn"
+            class="wide-toggle"
+            title="Dyslexia-friendly font"
+          >
+            Aa
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- 🌍 TRANSLATOR POP-UP -->
+    <div id="translator-popup" class="top-popup" hidden>
+      <div class="top-popup__header">
+        <h4>🌍 Translator</h4>
+        <button type="button" class="top-popup__close" aria-label="Close">
+          ✕
+        </button>
+      </div>
+
+      <div
+        class="translator-module"
+        data-source-lang="en"
+        data-target-lang="uk"
+      >
+        <div class="translator-lang-labels">
+          <span class="lang-source">English</span>
+          <button type="button" class="swap-lang-btn" title="Swap languages">
+            ⇄
+          </button>
+          <span class="lang-target">Ukrainian</span>
+        </div>
+
+        <div class="translator-inputs">
+          <input
+            type="text"
+            class="translator-input"
+            placeholder="Type a word..."
+          />
+          <button type="button" class="translate-btn">Translate</button>
+        </div>
+
+        <div class="translator-output" style="display: none"></div>
+      </div>
+    </div>
+
+    <!-- 📝 NOTES POP-UP -->
+    <div id="notes-popup" class="top-popup" hidden>
+      <div class="top-popup__header">
+        <h4>📝 Lesson Notes</h4>
+        <div class="top-popup__actions">
+          <span id="notes-status" class="notes-status">Saved</span>
+          <button type="button" class="top-popup__close" aria-label="Close">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <textarea
+        id="lesson-notes-textarea"
+        class="notes-textarea"
+        placeholder="Write your notes here... They are saved automatically."
+      ></textarea>
+    </div>
+
+    <!-- lesson header -->
+    <header>
+      <div class="title-container">
+        <h1 id="lesson-title">English: 27</h1>
+      </div>
+      <p class="topic">
+        Stative Verbs (with a Present Simple / Continuous review)
+      </p>
+      <hr class="pretty-divider" />
+    </header>
+
+    <main>
+      <!-- tab navigation -->
+      <div class="tabs-nav">
+        <button class="tab-btn active" data-target="part-1">Vocabulary</button>
+        <button class="tab-btn" data-target="part-2">Grammar</button>
+        <button class="tab-btn" data-target="part-3">
+          Reading &amp; Speaking
+        </button>
+        <button class="tab-btn" data-target="part-4">Homework</button>
+      </div>
+
+      <!-- 🍓 SECTION 1: VOCABULARY -->
+      <section id="part-1" class="lesson-wrapper tab-content active show">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/strawberry.svg"
+                class="star"
+                alt="strawberry"
+              /><span>Vocabulary</span>
+            </h2>
+          </div>
+
+          <div class="lesson-content">
+            <h3 id="p1-wordlist">1. Word list</h3>
+
+            <div class="tablecontainer" id="v-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Word</th>
+                    <th>Transcription</th>
+                    <th>Meaning</th>
+                    <th>Ukrainian</th>
+                    <th>Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="bold">time zone</span></td>
+                    <td><span class="accent-string">/ˈtaɪm zəʊn/</span></td>
+                    <td>an area where all clocks show the same time</td>
+                    <td>
+                      <span class="reveal" lang="uk">часовий пояс</span>
+                    </td>
+                    <td>
+                      <span class="italic"
+                        >Kyiv and Tokyo are in different time zones.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">ahead of</span></td>
+                    <td><span class="accent-string">/əˈhed əv/</span></td>
+                    <td>having a later time than another place</td>
+                    <td>
+                      <span class="reveal" lang="uk">попереду (за часом)</span>
+                    </td>
+                    <td>
+                      <span class="italic"
+                        >In winter, Dubai is two hours ahead of Kyiv.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">behind</span></td>
+                    <td><span class="accent-string">/bɪˈhaɪnd/</span></td>
+                    <td>having an earlier time than another place</td>
+                    <td>
+                      <span class="reveal" lang="uk">позаду (за часом)</span>
+                    </td>
+                    <td>
+                      <span class="italic"
+                        >London is two hours behind Kyiv.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">sunrise</span></td>
+                    <td><span class="accent-string">/ˈsʌnraɪz/</span></td>
+                    <td>the time when the sun comes up</td>
+                    <td><span class="reveal" lang="uk">схід сонця</span></td>
+                    <td>
+                      <span class="italic"
+                        >We watched the sunrise from the balcony.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">dawn</span></td>
+                    <td><span class="accent-string">/dɔːn/</span></td>
+                    <td>the first light in the sky, <em>before</em> sunrise</td>
+                    <td><span class="reveal" lang="uk">світанок</span></td>
+                    <td>
+                      <span class="italic"
+                        >The birds start singing at dawn.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">early bird</span></td>
+                    <td><span class="accent-string">/ˌɜːli ˈbɜːd/</span></td>
+                    <td>a person who likes getting up early</td>
+                    <td>
+                      <span class="reveal" lang="uk"
+                        >жайворонок (той, хто рано встає)</span
+                      >
+                    </td>
+                    <td>
+                      <span class="italic"
+                        >My grandpa is an early bird: he gets up at 5 a.m.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">night owl</span></td>
+                    <td><span class="accent-string">/ˈnaɪt aʊl/</span></td>
+                    <td>a person who likes going to bed late</td>
+                    <td>
+                      <span class="reveal" lang="uk"
+                        >сова (той, хто пізно лягає)</span
+                      >
+                    </td>
+                    <td>
+                      <span class="italic"
+                        >I'm a night owl, so I do my homework late.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">around the clock, 24/7</span></td>
+                    <td>
+                      <span class="accent-string"
+                        >/əˌraʊnd ðə ˈklɒk/<br />/ˌtwenti fɔː ˈsevən/</span
+                      >
+                    </td>
+                    <td>
+                      all day and all night (<em>24/7</em> is more informal)
+                    </td>
+                    <td><span class="reveal" lang="uk">цілодобово</span></td>
+                    <td>
+                      <span class="italic"
+                        >The shop near my house is open 24/7.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">a nap (verb: to nap)</span></td>
+                    <td><span class="accent-string">/næp/</span></td>
+                    <td>a short sleep during the day</td>
+                    <td>
+                      <span class="reveal" lang="uk"
+                        >короткий денний сон; дрімати вдень</span
+                      >
+                    </td>
+                    <td>
+                      <span class="italic"
+                        >I often take a nap after school.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">a yawn (verb: to yawn)</span></td>
+                    <td><span class="accent-string">/jɔːn/</span></td>
+                    <td>
+                      opening your mouth wide because you are tired or bored
+                    </td>
+                    <td>
+                      <span class="reveal" lang="uk">позіхання; позіхати</span>
+                    </td>
+                    <td>
+                      <span class="italic">The long film made me yawn.</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout2">
+              <p>
+                <span class="accent">What is a time zone?</span> The Earth
+                turns, so the sun doesn't rise everywhere at the same moment.
+                The world is divided into areas called time zones. All the
+                places in one zone use the same clock time.
+              </p>
+            </div>
+
+            <hr />
+
+            <h3 id="p1-vocab">2. Practice</h3>
+
+            <!-- 📚 Vocabulary matching -->
+            <div id="l27-match">
+              <p class="task-description">
+                Choose <span class="bold">all</span> the words that fit each
+                situation and explain your choice. Some words fit more than one
+                situation.
+              </p>
+              <div class="match-nav">
+                <button
+                  type="button"
+                  class="match-dot"
+                  aria-label="Situation 1"
+                >
+                  1</button
+                ><button
+                  type="button"
+                  class="match-dot"
+                  aria-label="Situation 2"
+                >
+                  2</button
+                ><button
+                  type="button"
+                  class="match-dot"
+                  aria-label="Situation 3"
+                >
+                  3</button
+                ><button
+                  type="button"
+                  class="match-dot"
+                  aria-label="Situation 4"
+                >
+                  4</button
+                ><button
+                  type="button"
+                  class="match-dot"
+                  aria-label="Situation 5"
+                >
+                  5</button
+                ><button
+                  type="button"
+                  class="match-dot"
+                  aria-label="Situation 6"
+                >
+                  6
+                </button>
+              </div>
+              <div class="match-card" data-answer="dawn|early bird">
+                <p class="match-text">
+                  Jack gets up at 5 a.m. every day and goes running when the sky
+                  is just starting to get light.
+                </p>
+                <div class="match-words">
+                  <button type="button" class="match-word" aria-pressed="false">
+                    night owl</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    dawn</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    nap</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    early bird</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    behind
+                  </button>
+                </div>
+              </div>
+              <div class="match-card" data-answer="sunrise|early bird" hidden>
+                <p class="match-text">
+                  Emma loves mornings. She often gets up early and goes to the
+                  beach to watch the sun come up.
+                </p>
+                <div class="match-words">
+                  <button type="button" class="match-word" aria-pressed="false">
+                    early bird</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    night owl</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    sunrise</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    24/7</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    ahead of
+                  </button>
+                </div>
+              </div>
+              <div class="match-card" data-answer="behind|time zone" hidden>
+                <p class="match-text">
+                  In London it's only 6 p.m., but in Kyiv it's already 8 p.m.
+                  How is London different?
+                </p>
+                <div class="match-words">
+                  <button type="button" class="match-word" aria-pressed="false">
+                    ahead of</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    time zone</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    nap</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    behind</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    dawn
+                  </button>
+                </div>
+              </div>
+              <div class="match-card" data-answer="ahead of|time zone" hidden>
+                <p class="match-text">
+                  In Tokyo it's already 4 p.m., but in Kyiv it's only 9 a.m. How
+                  is Tokyo different?
+                </p>
+                <div class="match-words">
+                  <button type="button" class="match-word" aria-pressed="false">
+                    time zone</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    behind</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    yawn</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    ahead of</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    night owl
+                  </button>
+                </div>
+              </div>
+              <div class="match-card" data-answer="nap|night owl" hidden>
+                <p class="match-text">
+                  Ben goes to bed late, at 2 a.m. That's why he also often
+                  sleeps for half an hour after work.
+                </p>
+                <div class="match-words">
+                  <button type="button" class="match-word" aria-pressed="false">
+                    early bird</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    nap</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    24/7</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    night owl</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    dawn
+                  </button>
+                </div>
+              </div>
+              <div class="match-card" data-answer="24/7|yawn" hidden>
+                <p class="match-text">
+                  The café on our street never closes. At 3 a.m. the waiter
+                  looks bored and sleepy.
+                </p>
+                <div class="match-words">
+                  <button type="button" class="match-word" aria-pressed="false">
+                    24/7</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    behind</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    yawn</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    ahead of</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    early bird
+                  </button>
+                </div>
+              </div>
+              <div class="wb-actions">
+                <button
+                  type="button"
+                  class="sorting-reset-btn"
+                  id="match-check"
+                >
+                  ✅ Check
+                </button>
+                <button type="button" class="sorting-reset-btn" id="match-next">
+                  Next ➡️
+                </button>
+                <button
+                  type="button"
+                  class="sorting-reset-btn"
+                  id="match-reset"
+                >
+                  🔄 Reset
+                </button>
+                <p
+                  id="match-feedback"
+                  class="task-description"
+                  aria-live="polite"
+                ></p>
+              </div>
+            </div>
+
+            <textarea
+              id="l27-v-notes"
+              class="test-textarea"
+              placeholder="Vocabulary notes..."
+            ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 🍉 SECTION 2: GRAMMAR -->
+      <section id="part-2" class="lesson-wrapper tab-content">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/watermelon.svg"
+                class="star"
+                alt="watermelon"
+              /><span>Grammar</span>
+            </h2>
+          </div>
+
+          <div class="lesson-content">
+            <h3 id="g-block-1">1: Habit or now?</h3>
+
+            <div class="tablecontainer" id="g1-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th>Present Simple</th>
+                    <th>Present Continuous</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="bold">Use</span></td>
+                    <td>habits and facts</td>
+                    <td>happening now or these days</td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">Form</span></td>
+                    <td>I work / she work<span class="accent">s</span></td>
+                    <td>am / is / are + work<span class="accent">ing</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">Question</span></td>
+                    <td>Do you work? / Does she work?</td>
+                    <td>Are you working? / Is she working?</td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">Signal words</span></td>
+                    <td>
+                      <span class="italic">usually, often, every day</span>
+                    </td>
+                    <td>
+                      <span class="italic"
+                        >now, at the moment, today, Look!</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 📚 Exercise 1 -->
+            <details class="task" name="l27" id="l27n-ex1">
+              <summary><h4>Exercise 1</h4></summary>
+              <div>
+                <p>Put the verb into the correct form.</p>
+                <ol style="line-height: 2.2">
+                  <li>
+                    Maya usually (get up)
+                    <input
+                      type="text"
+                      id="l27n-1a"
+                      class="test-input"
+                      style="width: 150px"
+                    />
+                    at 8, but look! It's 7 and she (make)
+                    <input
+                      type="text"
+                      id="l27n-1b"
+                      class="test-input"
+                      style="width: 150px"
+                    />
+                    pancakes.
+                  </li>
+                  <li>
+                    My dad (work)
+                    <input
+                      type="text"
+                      id="l27n-1c"
+                      class="test-input"
+                      style="width: 150px"
+                    />
+                    from home this week.
+                  </li>
+                  <li>
+                    What time
+                    <input
+                      type="text"
+                      id="l27n-1d"
+                      class="test-input"
+                      style="width: 100px"
+                    />
+                    you usually (go)
+                    <input
+                      type="text"
+                      id="l27n-1e"
+                      class="test-input"
+                      style="width: 100px"
+                    />
+                    to bed?
+                  </li>
+                  <li>
+                    Why
+                    <input
+                      type="text"
+                      id="l27n-1f"
+                      class="test-input"
+                      style="width: 100px"
+                    />
+                    you (yawn)
+                    <input
+                      type="text"
+                      id="l27n-1g"
+                      class="test-input"
+                      style="width: 150px"
+                    />
+                    so much? Are you tired?
+                  </li>
+                </ol>
+              </div>
+            </details>
+            <!--
+TEACHER KEY
+1. gets up, is making  2. is working  3. do, go  4. are, yawning
+-->
+            <hr />
+
+            <h3 id="g-block-2">2: Actions and states</h3>
+
+            <p>
+              <span class="bold">An action</span> is something you do. You can
+              film it: <span class="italic">run, cook, call</span>. → Simple
+              <em>or</em> Continuous.
+            </p>
+            <p>
+              <span class="bold">A state</span> is something in your head or
+              heart, or something you own. A camera can't show it:
+              <span class="italic">know, want, have</span>. → usually only
+              Simple, even with <em>now</em>.
+            </p>
+
+            <div class="tablecontainer" id="g2-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>State</th>
+                    <th>Common verbs</th>
+                    <th>Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>💭 mind</td>
+                    <td>know, understand, remember, believe</td>
+                    <td><span class="italic">I understand now.</span></td>
+                  </tr>
+                  <tr>
+                    <td>❤️ feelings</td>
+                    <td>like, love, hate, want, need</td>
+                    <td><span class="italic">I want to sleep.</span></td>
+                  </tr>
+                  <tr>
+                    <td>🎒 owning</td>
+                    <td>have, own, belong</td>
+                    <td><span class="italic">She has a new phone.</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout3" id="g2-wrong">
+              ✗ <span class="italic">I am needing a nap.</span> → ✓
+              <span class="bold">I need a nap.</span>
+            </div>
+
+            <!-- 📚 Exercise 2 -->
+            <details class="task" name="l27" id="l27n-ex2">
+              <summary><h4>Exercise 2</h4></summary>
+              <div>
+                <p>Action or state? Put the verb into the correct form.</p>
+                <ol style="line-height: 2.2">
+                  <li>
+                    Be quiet! Anna (sleep)
+                    <input
+                      type="text"
+                      id="l27n-2a"
+                      class="test-input"
+                      style="width: 150px"
+                    />.
+                  </li>
+                  <li>
+                    I (not / understand)
+                    <input
+                      type="text"
+                      id="l27n-2b"
+                      class="test-input"
+                      style="width: 180px"
+                    />
+                    this question.
+                  </li>
+                  <li>
+                    Tom (cook)
+                    <input
+                      type="text"
+                      id="l27n-2c"
+                      class="test-input"
+                      style="width: 150px"
+                    />
+                    dinner at the moment. He (need)
+                    <input
+                      type="text"
+                      id="l27n-2d"
+                      class="test-input"
+                      style="width: 150px"
+                    />
+                    some salt right now.
+                  </li>
+                  <li>
+                    This bike (belong)
+                    <input
+                      type="text"
+                      id="l27n-2e"
+                      class="test-input"
+                      style="width: 150px"
+                    />
+                    to my sister.
+                  </li>
+                  <li>
+                    <input
+                      type="text"
+                      id="l27n-2f"
+                      class="test-input"
+                      style="width: 220px"
+                    />
+                    (you / remember) my birthday?
+                  </li>
+                </ol>
+              </div>
+            </details>
+            <!--
+TEACHER KEY
+1. is sleeping  2. don't understand  3. is cooking, needs  4. belongs  5. Do you remember
+-->
+            <hr />
+
+            <h3 id="g-block-3">3: Look, sound, smell, taste, feel</h3>
+
+            <p>Use these to say what something seems like to you.</p>
+
+            <div class="tablecontainer" id="g3-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Verb</th>
+                    <th>+ adjective (how?)</th>
+                    <th>+ like + noun (similar to what?)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>👀 look</td>
+                    <td><span class="italic">You look tired.</span></td>
+                    <td>
+                      <span class="italic"
+                        >That cloud looks like a dragon.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>👂 sound</td>
+                    <td><span class="italic">That sounds fun!</span></td>
+                    <td>
+                      <span class="italic">It sounds like a fun plan.</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>👃 smell</td>
+                    <td><span class="italic">It smells nice.</span></td>
+                    <td><span class="italic">It smells like pizza.</span></td>
+                  </tr>
+                  <tr>
+                    <td>😋 taste</td>
+                    <td><span class="italic">It tastes sweet.</span></td>
+                    <td>
+                      <span class="italic">It tastes like chocolate.</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>✋ feel</td>
+                    <td><span class="italic">The blanket feels soft.</span></td>
+                    <td><span class="italic">It feels like silk.</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout3" id="g3-wrong">
+              ✗ <span class="italic">It smells nicely.</span> → ✓
+              <span class="bold">It smells nice.</span><br />✗
+              <span class="italic">It looks like delicious.</span> → ✓
+              <span class="bold">It looks delicious.</span> /
+              <span class="bold">It looks like a cake.</span>
+            </div>
+
+            <!-- 📚 Exercise 3 -->
+            <details class="task" name="l27" id="l27n-ex3">
+              <summary><h4>Exercise 3</h4></summary>
+              <div>
+                <p>Write <em>like</em> or a dash (–) if you don't need it.</p>
+                <ol style="line-height: 2.2">
+                  <li>
+                    Your voice sounds
+                    <input
+                      type="text"
+                      id="l27n-3a"
+                      class="test-input"
+                      style="width: 90px"
+                    />
+                    strange today.
+                  </li>
+                  <li>
+                    This tea smells
+                    <input
+                      type="text"
+                      id="l27n-3b"
+                      class="test-input"
+                      style="width: 90px"
+                    />
+                    flowers.
+                  </li>
+                  <li>
+                    You look
+                    <input
+                      type="text"
+                      id="l27n-3c"
+                      class="test-input"
+                      style="width: 90px"
+                    />
+                    a detective in that coat!
+                  </li>
+                  <li>
+                    The soup tastes
+                    <input
+                      type="text"
+                      id="l27n-3d"
+                      class="test-input"
+                      style="width: 90px"
+                    />
+                    salty.
+                  </li>
+                  <li>
+                    This pillow feels
+                    <input
+                      type="text"
+                      id="l27n-3e"
+                      class="test-input"
+                      style="width: 90px"
+                    />
+                    a cloud.
+                  </li>
+                </ol>
+              </div>
+            </details>
+            <!--
+TEACHER KEY
+1. –  2. like  3. like  4. –  5. like
+-->
+
+            <h4>Be or a sense verb?</h4>
+            <div id="g3-be">
+              <p>
+                <span class="italic">Be</span> states a fact. A sense verb says
+                how something <span class="bold">seems</span> to you.
+              </p>
+              <div class="callout3">
+                <span class="italic">You are tired.</span> (I know it.) →
+                <span class="italic">You look tired.</span> (I can see it in
+                your face.)<br />
+                <span class="italic">He is a chef.</span> (fact) →
+                <span class="italic">He looks like a chef.</span> (my
+                impression, with <span class="bold">like</span> before a noun)
+              </div>
+            </div>
+            <!-- 📚 Exercise 4 -->
+            <details class="task" name="l27" id="l27n-be">
+              <summary><h4>Exercise 4</h4></summary>
+              <div>
+                <p>
+                  Rewrite the sentences with
+                  <em>look, sound, smell, taste</em> or <em>feel</em>. Use the
+                  clue.
+                </p>
+                <ol style="line-height: 2.2">
+                  <li>
+                    Your idea is interesting. <em>(you've just heard it)</em>
+                  </li>
+                  <li>
+                    This cake is delicious. <em>(you haven't tried it yet)</em>
+                  </li>
+                  <li>Anna is worried. <em>(you can see her face)</em></li>
+                  <li>The blanket is warm. <em>(you're touching it)</em></li>
+                  <li>Sam is a pilot. <em>(you see his uniform)</em></li>
+                </ol>
+                <textarea
+                  id="l27n-be-notes"
+                  class="test-textarea"
+                  rows="6"
+                  placeholder="1. Your idea..."
+                ></textarea>
+              </div>
+            </details>
+            <!--
+TEACHER KEY
+1. Your idea sounds interesting.  2. This cake looks / smells delicious.  3. Anna looks worried.  4. The blanket feels warm.  5. Sam looks like a pilot.
+-->
+            <hr />
+
+            <h3 id="g-block-4">4: One verb, two meanings</h3>
+
+            <div class="tablecontainer" id="g4-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Verb</th>
+                    <th>State</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="bold">have</span></td>
+                    <td><span class="italic">I have a cat.</span> (own)</td>
+                    <td>
+                      <span class="italic">I'm having lunch.</span> (eating)
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">think</span></td>
+                    <td>
+                      <span class="italic">I think it's a great movie.</span>
+                      (opinion)
+                    </td>
+                    <td>
+                      <span class="italic">I'm thinking about that movie.</span>
+                      (in the process)
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">look</span></td>
+                    <td><span class="italic">You look happy.</span> (seem)</td>
+                    <td>
+                      <span class="italic">I'm looking at the photo.</span>
+                      (sight)
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">taste / smell</span></td>
+                    <td><span class="italic">The pizza tastes good.</span></td>
+                    <td><span class="italic">I'm tasting the pizza.</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 📚 Exercise 5 -->
+            <details class="task" name="l27" id="l27n-ex4">
+              <summary><h4>Exercise 5</h4></summary>
+              <div>
+                <p>Put the verb into the correct form.</p>
+                <ol style="line-height: 2.2">
+                  <li>
+                    We (have)
+                    <input
+                      type="text"
+                      id="l27n-4a"
+                      class="test-input"
+                      style="width: 150px"
+                    />
+                    breakfast now.
+                  </li>
+                  <li>
+                    We (have)
+                    <input
+                      type="text"
+                      id="l27n-4b"
+                      class="test-input"
+                      style="width: 150px"
+                    />
+                    a big kitchen.
+                  </li>
+                  <li>
+                    I (think)
+                    <input
+                      type="text"
+                      id="l27n-4c"
+                      class="test-input"
+                      style="width: 150px"
+                    />
+                    that travelling is exciting.
+                  </li>
+                  <li>
+                    What
+                    <input
+                      type="text"
+                      id="l27n-4d"
+                      class="test-input"
+                      style="width: 100px"
+                    />
+                    you (think)
+                    <input
+                      type="text"
+                      id="l27n-4e"
+                      class="test-input"
+                      style="width: 150px"
+                    />
+                    about?
+                  </li>
+                  <li>
+                    Why
+                    <input
+                      type="text"
+                      id="l27n-4f"
+                      class="test-input"
+                      style="width: 100px"
+                    />
+                    you (smell)
+                    <input
+                      type="text"
+                      id="l27n-4g"
+                      class="test-input"
+                      style="width: 150px"
+                    />
+                    the flowers?
+                  </li>
+                  <li>
+                    The flowers (smell)
+                    <input
+                      type="text"
+                      id="l27n-4h"
+                      class="test-input"
+                      style="width: 150px"
+                    />
+                    good.
+                  </li>
+                </ol>
+              </div>
+            </details>
+            <!--
+TEACHER KEY
+1. are having  2. have  3. think  4. are, thinking  5. are, smelling  6. smells
+-->
+            <hr />
+
+            <h3 id="g-mix">5: Mixed exercises</h3>
+            <!-- 📚 Exercise 6 -->
+            <details class="task" name="l27" id="l27n-transform">
+              <summary><h4>Exercise 6</h4></summary>
+              <div>
+                <p>
+                  Transform the sentences into the form in brackets: (+), (−) or
+                  (?).
+                </p>
+                <ol style="line-height: 2.2">
+                  <li>Steve knows the answer. (?)</li>
+                  <li>They have a garden near their house. (−)</li>
+                  <li>The soup tastes salty. (?)</li>
+                  <li>I don't remember his name. (+)</li>
+                  <li>Are you thinking about the trip? (+)</li>
+                  <li>This song sounds familiar. (?)</li>
+                </ol>
+                <textarea
+                  id="l27n-transform-notes"
+                  class="test-textarea"
+                  rows="7"
+                  placeholder="1. ..."
+                ></textarea>
+              </div>
+            </details>
+            <!--
+TEACHER KEY
+1. Does Steve know the answer?  2. They don't have a garden near their house.  3. Does the soup taste salty?  4. I remember his name.  5. I am thinking about the trip.  6. Does this song sound familiar?
+-->
+            <!-- 📚 Exercise 7 -->
+            <details class="task" name="l27" id="l27n-rewrite">
+              <summary><h4>Exercise 7</h4></summary>
+              <div>
+                <p>
+                  What does the person feel, know or like? Write a new sentence
+                  with a stative verb.
+                </p>
+                <p>
+                  <span class="italic">Tom keeps asking for water.</span> →
+                  <span class="bold">Tom wants some water.</span>
+                </p>
+                <ol style="line-height: 2.2">
+                  <li>
+                    Anna goes to the cinema every week and never misses a new
+                    film.
+                  </li>
+                  <li>
+                    Max is reading the rule for the fifth time and scratching
+                    his head.
+                  </li>
+                  <li>I can say the whole poem without opening the book.</li>
+                  <li>Lily is shivering and putting on a sweater.</li>
+                  <li>
+                    The boy is playing the violin, and everybody is covering
+                    their ears.
+                  </li>
+                </ol>
+                <textarea
+                  id="l27n-rewrite-notes"
+                  class="test-textarea"
+                  rows="6"
+                  placeholder="1. Anna..."
+                ></textarea>
+              </div>
+            </details>
+            <!--
+TEACHER KEY (possible answers)
+1. Anna loves films.  2. Max doesn't understand the rule.  3. I know / remember the poem.  4. Lily feels cold.  5. The violin sounds terrible.
+-->
+
+            <!-- 📚 Exercise 8 -->
+            <details class="task" name="l27" id="l27n-dialogue">
+              <summary><h4>Exercise 8</h4></summary>
+              <div>
+                <p>
+                  You are on a video call with Mia. Her answers are here, but
+                  your lines are missing. Write them so the conversation makes
+                  sense, using the verb in brackets.
+                </p>
+                <p>
+                  <span class="bold">You</span> (look):
+                  <input
+                    type="text"
+                    id="l27n-d1"
+                    class="test-input"
+                    style="width: 300px"
+                  /><br />
+                  <span class="bold">Mia:</span> Do I? I didn't sleep well.
+                </p>
+                <p>
+                  <span class="bold">You</span> (do):
+                  <input
+                    type="text"
+                    id="l27n-d2"
+                    class="test-input"
+                    style="width: 300px"
+                  /><br />
+                  <span class="bold">Mia:</span> Baking a cake. It's my
+                  grandma's birthday.
+                </p>
+                <p>
+                  <span class="bold">You</span> (smell, cinnamon):
+                  <input
+                    type="text"
+                    id="l27n-d3"
+                    class="test-input"
+                    style="width: 300px"
+                  /><br />
+                  <span class="bold">Mia:</span> You can't smell it through a
+                  phone! But yes, there's cinnamon in it.
+                </p>
+                <p>
+                  <span class="bold">You</span> (want):
+                  <input
+                    type="text"
+                    id="l27n-d4"
+                    class="test-input"
+                    style="width: 300px"
+                  /><br />
+                  <span class="bold">Mia:</span> You can come to the birthday
+                  party at 6:00 p.m.
+                </p>
+              </div>
+            </details>
+            <!--
+TEACHER KEY (possible answers)
+1. You look tired.  2. What are you doing?  3. It smells like cinnamon!  4. Do you want me to come?
+-->
+          </div>
+        </div>
+      </section>
+
+      <!-- 🍊 SECTION 3: READING -->
+      <section id="part-3" class="lesson-wrapper tab-content">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/orange.svg"
+                class="star"
+                alt="orange"
+              /><span>Reading &amp; Speaking</span>
+            </h2>
+          </div>
+
+          <div class="lesson-content">
+            <h3 id="r-title">One Book Club, Four Time Zones</h3>
+            <div class="callout2" id="r-story" style="margin-bottom: 16px">
+              <p>
+                It is a December Saturday in Kyiv, and Sofia wants to start an
+                online book club. She has three friends who love reading mystery
+                stories, but there is one problem: they live in different
+                <b>time zones</b>. She decides to video call them and ask what
+                time suits everyone.
+              </p>
+              <p>
+                <b>2:00 p.m.</b> First, she calls Yuki in Tokyo. Tokyo is seven
+                hours <b>ahead of</b> Kyiv, so it is 9 p.m. there. "You look
+                sleepy," says Sofia. "I am," Yuki answers with a big
+                <b>yawn</b>. "I usually take a <b>nap</b> after school, but
+                today I didn't. A book club sounds fun, but don't make it too
+                late."
+              </p>
+              <p>
+                <b>2:20 p.m.</b> Next is Maya in New York, which is seven hours
+                <b>behind</b> Kyiv. It is only 7:20 a.m. there, but Maya is an
+                <b>early bird</b>. She is standing at the window and watching
+                the <b>sunrise</b>. "I love the idea!" she says. "But on Sundays
+                I go running at <b>dawn</b>, so I'm not free before 8:00 a.m."
+              </p>
+              <p>
+                <b>2:40 p.m.</b> Finally, Sofia calls Oliver in London. It is
+                12:40 p.m. there, but Oliver is still wearing pyjamas. He is a
+                real <b>night owl</b>. "I'm having breakfast," he says. "I want
+                to join the club, but I have football practice on Sundays from 2
+                to 3 p.m."
+              </p>
+              <p>
+                Sofia looks at her notes. "Choosing the time feels like solving
+                a mystery," she says.
+              </p>
+            </div>
+
+            <ol style="line-height: 2.2">
+              <li>What does Sofia want to start? What is the problem?</li>
+              <li>Why does Yuki look sleepy?</li>
+              <li>
+                What is Maya doing when Sofia calls? When is she free on Sunday?
+              </li>
+              <li>Why is Oliver having breakfast at 12:40 p.m.?</li>
+              <li>
+                It is 6 p.m. in Kyiv. What time is it in Tokyo, New York and
+                London?
+              </li>
+            </ol>
+            <textarea
+              id="l27n-r-notes"
+              class="test-textarea"
+              rows="6"
+              placeholder="Answers..."
+            ></textarea>
+            <!--
+TEACHER KEY
+1. An online book club; the friends live in different time zones. 2. It's 9 p.m. and she had no nap. 3. Standing at the window, watching the sunrise; from 8 a.m. 4. He is a night owl, so he gets up late. 5. 1 a.m., 11 a.m., 4 p.m.
+-->
+            <hr />
+            <h3 id="s-call">1. Choose a time for the book club</h3>
+            <p>
+              The book club wants to meet online on Sunday, for one hour. Find
+              the best time and explain your choice.
+            </p>
+            <div class="tablecontainer" id="s-call-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Friend</th>
+                    <th>Compared with Kyiv</th>
+                    <th>Sunday plans (local time)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Sofia, Kyiv</td>
+                    <td>–</td>
+                    <td>free all day</td>
+                  </tr>
+                  <tr>
+                    <td>Yuki, Tokyo</td>
+                    <td>+7 hours</td>
+                    <td>goes to bed at 11 p.m.</td>
+                  </tr>
+                  <tr>
+                    <td>Maya, New York</td>
+                    <td>−7 hours</td>
+                    <td>free from 8 a.m.</td>
+                  </tr>
+                  <tr>
+                    <td>Oliver, London</td>
+                    <td>−2 hours</td>
+                    <td>sleeps until noon, football from 2 p.m.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout3" id="s-call-phrases">
+              <span class="italic"
+                >How about…? · That's too early / late for… · It's … in Tokyo
+                then. · I think … is better because… · That sounds good!</span
+              >
+            </div>
+            <p>
+              <b>Plot twist:</b> Yuki now has to go to bed at 10 p.m. Who should
+              change their plans? Why?
+            </p>
+            <textarea
+              id="l27n-s-plan"
+              class="test-textarea"
+              rows="4"
+              placeholder="Our time: ... in Kyiv"
+            ></textarea>
+            <!--
+TEACHER KEY
+15:00–16:00 Kyiv = 22:00 Tokyo, 8:00 New York, 13:00 London. Twist: open answer (e.g. Maya skips her run and is free from 7).
+-->
+            <hr />
+
+            <h3 id="s-choose">2. Which would you choose?</h3>
+
+            <p>For each question, choose one option and explain your choice.</p>
+
+            <ol style="line-height: 2.2">
+              <li>Be an early bird or a night owl?</li>
+              <li>Live in a city that is awake 24/7 or in a quiet village?</li>
+              <li>
+                Have a friend far away who calls every day, or one next door who
+                is always busy?
+              </li>
+              <li>Read a mystery story or watch a mystery film?</li>
+            </ol>
+            <textarea
+              id="l27n-s-choose"
+              class="test-textarea"
+              rows="4"
+              placeholder="I'd rather... because..."
+            ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 🍎 SECTION 4: HOMEWORK -->
+      <section id="part-4" class="lesson-wrapper tab-content">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/apple.svg"
+                class="star"
+                alt="apple"
+              /><span>Homework</span>
+            </h2>
+          </div>
+
+          <div class="lesson-content">
+            <div id="l27h-case">
+              <h3>Mystery on the Night Train</h3>
+
+              <p>
+                It is morning, and the night train is still moving. The
+                <span class="gloss" data-tr="провідник">conductor</span>
+                <span class="gloss" data-tr="помічає">notices</span> that the
+                golden violin is gone! Nobody panics: the passengers are having
+                a quiet breakfast time. The
+                <span class="gloss" data-tr="злодій">thief</span> is still on
+                the train and is acting as if everything is normal. Detective
+                Flint is on the same train. He watches and takes notes.
+              </p>
+
+              <div class="callout2">
+                <p>
+                  <span class="bold"
+                    >3
+                    <span class="gloss" data-tr="підозрювані">suspects</span
+                    >:</span
+                  >
+                  👒 Rosa · 🎩 Mr Brown · 👓 Mrs Pepper
+                </p>
+                <p>
+                  <span class="bold"
+                    >Your
+                    <span class="gloss" data-tr="завдання">mission</span>:</span
+                  >
+                  find out where each suspect is, what they have with them and
+                  how they look. Then find the violin.
+                </p>
+              </div>
+
+              <h4>🚊 Step 1.</h4>
+
+              <p>
+                Read Flint’s notes. Put the verbs into Present Simple or Present
+                Continuous. Fill in the “word” gaps from the box (one word is
+                extra).
+              </p>
+
+              <div class="callout3">
+                <span class="italic"
+                  >early bird · night owl · nap · sunrise · time zone</span
+                >
+              </div>
+
+              <ol style="line-height: 2.2">
+                <li>
+                  The person in the dining car is an
+                  <input
+                    type="text"
+                    id="l27h-c1"
+                    class="test-input"
+                    style="width: 150px"
+                    placeholder="word"
+                  />. He or she always
+                  <input
+                    type="text"
+                    id="l27h-c2"
+                    class="test-input"
+                    style="width: 150px"
+                    placeholder="(get up)"
+                  />
+                  early, but today breakfast is late. This person
+                  <input
+                    type="text"
+                    id="l27h-c3"
+                    class="test-input"
+                    style="width: 150px"
+                    placeholder="(wait)"
+                  />
+                  for food and
+                  <input
+                    type="text"
+                    id="l27h-c4"
+                    class="test-input"
+                    style="width: 150px"
+                    placeholder="(look)"
+                  />
+                  hungry.
+                </li>
+                <li>
+                  Mr Brown usually
+                  <input
+                    type="text"
+                    id="l27h-c5"
+                    class="test-input"
+                    style="width: 150px"
+                    placeholder="(have)"
+                  />
+                  a big breakfast, but this morning he
+                  <input
+                    type="text"
+                    id="l27h-c6"
+                    class="test-input"
+                    style="width: 170px"
+                    placeholder="(not / want)"
+                  />
+                  any food.
+                </li>
+                <li>
+                  Rosa is a
+                  <input
+                    type="text"
+                    id="l27h-c7"
+                    class="test-input"
+                    style="width: 150px"
+                    placeholder="word"
+                  />. Look! She
+                  <input
+                    type="text"
+                    id="l27h-c8"
+                    class="test-input"
+                    style="width: 150px"
+                    placeholder="(yawn)"
+                  />
+                  because she
+                  <input
+                    type="text"
+                    id="l27h-c9"
+                    class="test-input"
+                    style="width: 150px"
+                    placeholder="(need)"
+                  />
+                  a
+                  <input
+                    type="text"
+                    id="l27h-c10"
+                    class="test-input"
+                    style="width: 100px"
+                    placeholder="word"
+                  />.
+                </li>
+                <li>
+                  Rosa
+                  <input
+                    type="text"
+                    id="l27h-c11"
+                    class="test-input"
+                    style="width: 170px"
+                    placeholder="(not / own)"
+                  />
+                  a big suitcase.
+                </li>
+                <li>
+                  The person in the corridor
+                  <input
+                    type="text"
+                    id="l27h-c12"
+                    class="test-input"
+                    style="width: 150px"
+                    placeholder="(watch)"
+                  />
+                  the
+                  <input
+                    type="text"
+                    id="l27h-c13"
+                    class="test-input"
+                    style="width: 150px"
+                    placeholder="word"
+                  />
+                  and
+                  <input
+                    type="text"
+                    id="l27h-c14"
+                    class="test-input"
+                    style="width: 150px"
+                    placeholder="(hold)"
+                  />
+                  a tiny handbag.
+                </li>
+                <li>
+                  Flint asks: “Mr Brown, why
+                  <input
+                    type="text"
+                    id="l27h-c15"
+                    class="test-input"
+                    style="width: 190px"
+                    placeholder="(you / sit)"
+                  />
+                  on a big suitcase in your compartment?” Mr Brown says: “I
+                  <input
+                    type="text"
+                    id="l27h-c16"
+                    class="test-input"
+                    style="width: 170px"
+                    placeholder="(not / know)"
+                  />!”
+                </li>
+              </ol>
+
+              <h4>🔎 Step 2.</h4>
+
+              <p>
+                Use the notes to complete the table. Each suspect gets one word
+                from each column below. Use every word once.
+              </p>
+
+              <div class="tablecontainer">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>📍 Where?</th>
+                      <th>🎒 With what?</th>
+                      <th>👀 How do they look?</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <span class="gloss" data-tr="вагон-ресторан"
+                          >dining car</span
+                        >
+                      </td>
+                      <td>
+                        <span class="gloss" data-tr="велика валіза"
+                          >a big suitcase</span
+                        >
+                      </td>
+                      <td>hungry</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span class="gloss" data-tr="купе">compartment</span>
+                      </td>
+                      <td>
+                        <span class="gloss" data-tr="крихітна сумочка"
+                          >a tiny handbag</span
+                        >
+                      </td>
+                      <td>
+                        <span class="gloss" data-tr="сонний">sleepy</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span class="gloss" data-tr="коридор">corridor</span>
+                      </td>
+                      <td>a newspaper</td>
+                      <td>
+                        <span class="gloss" data-tr="знервований">nervous</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="tablecontainer">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Suspect</th>
+                      <th>Where?</th>
+                      <th>With what?</th>
+                      <th>How do they look?</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>👒 <span class="bold">Rosa</span></td>
+                      <td>
+                        <textarea
+                          id="l27h-rosa-place"
+                          class="test-textarea"
+                          rows="2"
+                          style="width: 100%; min-width: 90px"
+                          placeholder="where?"
+                        ></textarea>
+                      </td>
+                      <td>
+                        <textarea
+                          id="l27h-rosa-has"
+                          class="test-textarea"
+                          rows="2"
+                          style="width: 100%; min-width: 90px"
+                          placeholder="with?"
+                        ></textarea>
+                      </td>
+                      <td>
+                        <textarea
+                          id="l27h-rosa-looks"
+                          class="test-textarea"
+                          rows="2"
+                          style="width: 100%; min-width: 90px"
+                          placeholder="looks?"
+                        ></textarea>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>🎩 <span class="bold">Mr Brown</span></td>
+                      <td>
+                        <textarea
+                          id="l27h-brown-place"
+                          class="test-textarea"
+                          rows="2"
+                          style="width: 100%; min-width: 90px"
+                          placeholder="where?"
+                        ></textarea>
+                      </td>
+                      <td>
+                        <textarea
+                          id="l27h-brown-has"
+                          class="test-textarea"
+                          rows="2"
+                          style="width: 100%; min-width: 90px"
+                          placeholder="with?"
+                        ></textarea>
+                      </td>
+                      <td>
+                        <textarea
+                          id="l27h-brown-looks"
+                          class="test-textarea"
+                          rows="2"
+                          style="width: 100%; min-width: 90px"
+                          placeholder="looks?"
+                        ></textarea>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>👓 <span class="bold">Mrs Pepper</span></td>
+                      <td>
+                        <textarea
+                          id="l27h-pepper-place"
+                          class="test-textarea"
+                          rows="2"
+                          style="width: 100%; min-width: 90px"
+                          placeholder="where?"
+                        ></textarea>
+                      </td>
+                      <td>
+                        <textarea
+                          id="l27h-pepper-has"
+                          class="test-textarea"
+                          rows="2"
+                          style="width: 100%; min-width: 90px"
+                          placeholder="with?"
+                        ></textarea>
+                      </td>
+                      <td>
+                        <textarea
+                          id="l27h-pepper-looks"
+                          class="test-textarea"
+                          rows="2"
+                          style="width: 100%; min-width: 90px"
+                          placeholder="looks?"
+                        ></textarea>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h4>🎻 Step 3.</h4>
+
+              <p>Where is the golden violin?</p>
+
+              <p style="line-height: 2.6">
+                The thief is
+                <input
+                  type="text"
+                  id="l27h-who"
+                  class="test-input"
+                  style="width: 150px"
+                  placeholder="who?"
+                />. The violin is in the
+                <input
+                  type="text"
+                  id="l27h-where"
+                  class="test-input"
+                  style="width: 150px"
+                  placeholder="what?"
+                />.
+              </p>
+
+              <button type="button" class="sorting-reset-btn" id="l27h-check">
+                ✅ Check
+              </button>
+              <p
+                id="l27h-feedback"
+                aria-live="polite"
+                style="font-size: 22px; color: green"
+              ></p>
+              <script>
+                document
+                  .getElementById("l27h-check")
+                  .addEventListener("click", function () {
+                    var get = function (id) {
+                      return document
+                        .getElementById(id)
+                        .value.trim()
+                        .toLowerCase();
+                    };
+                    var who = /^(mr\.? *)?brown$/.test(get("l27h-who"));
+                    var where = /^((his|a|the) )?(big )?suitcase$/.test(
+                      get("l27h-where"),
+                    );
+                    document.getElementById("l27h-feedback").textContent =
+                      who && where
+                        ? "🎉 You found the violin!"
+                        : "Not quite. Check your table again.";
+                  });
+              </script>
+            </div>
+
+            <!--
+TEACHER KEY
+Step 1: 1. early bird, gets up, is waiting, looks  2. has, doesn't want  3. night owl, is yawning, needs, nap  4. doesn't own  5. is watching, sunrise, is holding  6. are you sitting, don't know
+Step 2: Rosa: corridor, tiny handbag, sleepy. Mr Brown: compartment, big suitcase, nervous. Mrs Pepper: dining car, newspaper, hungry.
+Logic: Rosa is sleepy, so she isn't the hungry person in the dining car; no big suitcase, so not in the compartment -> corridor + handbag. Mr Brown doesn't want food -> not in the dining car -> compartment + suitcase. Mrs Pepper -> dining car + newspaper.
+Step 3: Mr Brown. The violin is in his big suitcase.
+-->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>🌷 🍓 🌿 Made by Olena Hapchyna 🌿 🍓 🌷</p>
+
+      <div class="footer-credits">
+        <span
+          >Fruit icons by
+          <a
+            href="https://www.svgrepo.com/collection/fruits-vectors/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >An Nguyen</a
+          ></span
+        >
+        |
+        <a href="../credits.html" target="_blank">Credits &amp; Licenses</a>
+      </div>
+    </footer>
+
+    <button
+      id="scrollToTopBtn"
+      class="scroll-to-top"
+      aria-label="Scroll to top"
+    >
+      <img src="../media/icons/apple.svg" />
+    </button>
+
+    <dialog id="clear-confirm-dialog" class="custom-dialog">
+      <div class="dialog-content">
+        <h3>⚠️ Attention!</h3>
+        <p>Do you really want to delete ALL your answers and start over?</p>
+        <div class="dialog-actions">
+          <button type="button" id="dialog-cancel-btn">No</button>
+          <button type="button" id="dialog-confirm-btn">Yes, delete</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      document.querySelectorAll(".gloss").forEach(function (el) {
+        var pill = document.createElement("span");
+        pill.className = "tr-pill";
+        pill.textContent = el.getAttribute("data-tr");
+        el.insertAdjacentElement("afterend", pill);
+        function toggle() {
+          pill.classList.toggle("show");
+        }
+        el.addEventListener("click", toggle);
+        el.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+      });
+
+      document.addEventListener("click", (event) => {
+        const word = event.target.closest(".reveal");
+        if (word) {
+          word.classList.toggle("revealed");
+        }
+      });
+    </script>
+    <script>
+      (function () {
+        var root = document.getElementById("l27-match");
+        var key = "lms_match4_" + location.pathname;
+        var all = function (q) {
+          return [].slice.call(root.querySelectorAll(q));
+        };
+        var btns = all(".match-word"),
+          cards = all(".match-card"),
+          dots = all(".match-dot");
+        var fb = document.getElementById("match-feedback");
+        var current = 0;
+        function pressed(b) {
+          return b.getAttribute("aria-pressed") === "true";
+        }
+        function clear() {
+          cards.forEach(function (c) {
+            c.classList.remove("wb-correct", "wb-wrong");
+          });
+          fb.textContent = "";
+        }
+        function save() {
+          try {
+            localStorage.setItem(key, JSON.stringify(btns.map(pressed)));
+          } catch (e) {}
+        }
+        function show(n) {
+          current = n;
+          clear();
+          cards.forEach(function (c, i) {
+            c.hidden = i !== n;
+          });
+          dots.forEach(function (d, i) {
+            d.setAttribute("aria-current", String(i === n));
+          });
+        }
+        try {
+          var saved = JSON.parse(localStorage.getItem(key) || "[]");
+          btns.forEach(function (b, i) {
+            if (saved[i]) b.setAttribute("aria-pressed", "true");
+          });
+        } catch (e) {}
+        btns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            b.setAttribute("aria-pressed", String(!pressed(b)));
+            clear();
+            save();
+          });
+        });
+        dots.forEach(function (d, i) {
+          d.addEventListener("click", function () {
+            show(i);
+          });
+        });
+        document
+          .getElementById("match-next")
+          .addEventListener("click", function () {
+            show((current + 1) % cards.length);
+          });
+        document
+          .getElementById("match-check")
+          .addEventListener("click", function () {
+            clear();
+            var card = cards[current];
+            var got = [].slice
+              .call(card.querySelectorAll(".match-word"))
+              .filter(pressed)
+              .map(function (b) {
+                return b.textContent.trim();
+              })
+              .sort()
+              .join("|");
+            var good = got === card.dataset.answer.split("|").sort().join("|");
+            card.classList.add(good ? "wb-correct" : "wb-wrong");
+            fb.textContent = good ? "🎉 Correct!" : "Not quite. Try again.";
+          });
+        document
+          .getElementById("match-reset")
+          .addEventListener("click", function () {
+            btns.forEach(function (b) {
+              b.setAttribute("aria-pressed", "false");
+            });
+            save();
+            show(0);
+          });
+        show(0);
+      })();
+    </script>
+  </body>
+</html>

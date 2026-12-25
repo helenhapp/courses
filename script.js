@@ -464,6 +464,7 @@
           tabSize: 4,
           indentWithTabs: false,
           smartIndent: true,
+          fixedGutter: !window.matchMedia("(pointer: coarse)").matches,
           lineWrapping: false,
           viewportMargin: Infinity,
           extraKeys: {
