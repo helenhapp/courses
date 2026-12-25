@@ -1300,21 +1300,13 @@ True</code></pre>
                 передай батьківському конструктору потрібні параметри.
               </li>
               <li>
-                Додай новий метод <span class="accent-string">bark()</span>,
-                який <span class="bold">повертає</span> рядок вигляду
-                <span class="italic">"[name]: Woof!"</span>.
-              </li>
-              <li>
                 Створи собаку з іменем <span class="accent-string">"Rex"</span>,
                 віком <span class="accent-string">3</span> роки та породою
                 <span class="accent-string">"Labrador"</span>.
               </li>
               <li>
-                Виведи <span class="accent-string">info()</span> та
-                <span class="accent-string">bark()</span>. Потім виклич
-                <span class="accent-string">birthday()</span> і виведи
-                <span class="accent-string">info()</span> ще раз. Наприкінці
-                виведи окремо породу (<span class="accent-string">breed</span>).
+                Виклич <span class="accent-string">birthday()</span> і виведи
+                <span class="accent-string">info()</span>.
               </li>
             </ol>
 
@@ -1360,10 +1352,7 @@ class Pet:
 
             <pre
               style="margin-bottom: 0"
-            ><code class="language-plaintext nocopy">Rex, 3 years old
-Rex: Woof!
-Rex, 4 years old
-Labrador</code></pre>
+            ><code class="language-plaintext nocopy">Rex, 4 years old</code></pre>
 
             <!-- Розв'язання (лише для вчителя):
 class Dog(Pet):
@@ -1371,15 +1360,9 @@ class Dog(Pet):
         super().__init__(name, age)
         self.breed = breed
 
-    def bark(self):
-        return f"{self.name}: Woof!"
-
 dog = Dog("Rex", 3, "Labrador")
-print(dog.info())
-print(dog.bark())
 dog.birthday()
 print(dog.info())
-print(dog.breed)
 -->
           </div>
         </div>
