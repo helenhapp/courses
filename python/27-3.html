@@ -130,6 +130,20 @@
 
     <link rel="stylesheet" href="../winter.css" />
     <script src="../winter.js" defer></script>
+    <style>
+      .bg-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 220px));
+        justify-content: center;
+        gap: 16px;
+        margin: 16px 0;
+      }
+      .bg-gallery img {
+        width: 100%;
+        height: auto;
+        margin: 0;
+      }
+    </style>
   </head>
 
   <body>
@@ -173,17 +187,19 @@
     <!-- lesson header -->
     <header>
       <div class="title-container"><h1 id="lesson-title">Python: 27</h1></div>
-      <p class="topic">Флешкартки (ООП + Tkinter)</p>
+      <p class="topic">ООП + Tkinter</p>
       <hr class="pretty-divider" />
     </header>
 
     <main>
       <div class="tabs-nav">
-        <button class="tab-btn active" data-target="part-1">Повторення</button
-        ><button class="tab-btn" data-target="part-2">Довідник</button
-        ><button class="tab-btn" data-target="part-3">Флешкартки</button
-        ><button class="tab-btn" data-target="part-4">Фон</button>
+        <button class="tab-btn active" data-target="part-1">ООП</button
+        ><button class="tab-btn" data-target="part-2">Tkinter</button
+        ><button class="tab-btn" data-target="part-3">Міні-проєкт</button
+        ><button class="tab-btn" data-target="part-4">Додатково</button>
       </div>
+
+      <!-- ❄️ PART 1 -->
       <section id="part-1" class="lesson-wrapper tab-content active show">
         <div class="lesson-block">
           <div class="lesson-header">
@@ -195,23 +211,10 @@
               /><span>Повторення</span>
             </h2>
           </div>
+
           <div class="lesson-content">
-            <h3 id="p1-1">Що робимо сьогодні</h3>
-            <p>
-              Сьогодні ти створиш власну програму з флешкартками: на картці
-              видно запитання, ти пригадуєш відповідь, а потім перевіряєш себе.
-              Такі картки підійдуть для будь-якого предмета, а сьогодні
-              запитання будуть про Python. У цьому проєкті знадобиться все, що
-              ти вже знаєш про класи, і трохи Tkinter. Tkinter можна швидко
-              повторити у вкладці "Довідник".
-            </p>
-            <img
-              src="./images/lesson27/27-1.png"
-              alt="готова програма, на картці запитання, під нею кнопки Flip і Next"
-              style="max-width: 100%"
-            />
-            <hr />
             <h3 id="p1-2">1. Клас і об'єкт</h3>
+
             <p>
               <span class="bold">Клас</span> це креслення, а
               <span class="bold">об'єкт</span> це конкретна річ, створена за цим
@@ -220,24 +223,28 @@
               атрибути, а <span class="accent-string">self</span> означає "саме
               цей об'єкт".
             </p>
+
             <pre><code class="language-python">class Song:
     def __init__(self, title, singer):
         self.title = title
         self.singer = singer
         self.plays = 0
 
-
 first = Song("Imagine", "John Lennon")
 second = Song("Yesterday", "The Beatles")
 
 print(first.title)   # Imagine
 print(second.title)  # Yesterday</code></pre>
+
             <hr />
+
             <h3 id="p1-3">2. Методи</h3>
+
             <p>
               <span class="bold">Метод</span> це функція всередині класу. Він
               може повертати значення або змінювати об'єкт.
             </p>
+
             <pre><code class="language-python">class Song:
     def __init__(self, title, singer):
         self.title = title
@@ -250,40 +257,42 @@ print(second.title)  # Yesterday</code></pre>
     def info(self):          # повертає рядок
         return f"{self.title} - {self.singer}"
 
-
 song = Song("Imagine", "John Lennon")
 song.play()
 print(song.info())   # Imagine - John Lennon
 print(song.plays)    # 1</code></pre>
+
             <hr />
             <h3 id="p1-4">3. Спадкування</h3>
+
             <p>
               Дочірній клас отримує все від батьківського. Якщо якийсь метод має
               працювати інакше, ми пишемо його ще раз у дочірньому класі, тобто
               <span class="bold">перевизначаємо</span>.
             </p>
-            <pre><code class="language-python">class Animal:
+
+            <pre
+              style="max-height: none"
+            ><code class="language-python">class Animal:
     def __init__(self, name):
         self.name = name
 
     def sound(self):
         return "..."
 
-
 class Cat(Animal):
     def sound(self):
         return "Meow"
-
 
 class Dog(Animal):
     def sound(self):
         return "Woof"
 
-
 pets = [Cat("Luna"), Dog("Rex")]
 
 for pet in pets:
     print(pet.name, pet.sound())</code></pre>
+
             <p>
               Зверни увагу: у <span class="accent-string">Cat</span> немає
               <span class="accent-string">__init__</span>, але ім'я все одно
@@ -291,21 +300,25 @@ for pet in pets:
               <span class="accent-string">pet.sound()</span> дає різний
               результат.
             </p>
+
             <p>
               Якщо дочірньому класу потрібен ще й власний атрибут, пишемо свій
               <span class="accent-string">__init__</span> і викликаємо в ньому
               <span class="accent-string">super().__init__(...)</span>:
             </p>
+
             <pre><code class="language-python">class Puppy(Animal):
     def __init__(self, name, age):
         super().__init__(name)   # спільна частина: name
         self.age = age           # своє: age
 
-
 puppy = Puppy("Rex", 1)
 print(puppy.name, puppy.age)   # Rex 1</code></pre>
+
             <hr />
+
             <h3 id="p1-5">Перевір себе</h3>
+
             <ol>
               <li>Чим клас відрізняється від об'єкта?</li>
               <li>
@@ -325,6 +338,8 @@ print(puppy.name, puppy.age)   # Rex 1</code></pre>
           </div>
         </div>
       </section>
+
+      <!-- 🎄 PART 2 -->
       <section id="part-2" class="lesson-wrapper tab-content">
         <div class="lesson-block">
           <div class="lesson-header">
@@ -795,6 +810,8 @@ window.mainloop()</code></pre>
           </div>
         </div>
       </section>
+
+      <!-- 🎁 PART 3 -->
       <section id="part-3" class="lesson-wrapper tab-content">
         <div class="lesson-block">
           <div class="lesson-header">
@@ -806,7 +823,34 @@ window.mainloop()</code></pre>
               /><span>Флешкартки</span>
             </h2>
           </div>
+
           <div class="lesson-content">
+            <h3 id="p1-1">Що робимо</h3>
+
+            <p>
+              Сьогодні ти створиш власну програму з флешкартками: на картці
+              видно запитання, ти пригадуєш відповідь, а потім перевіряєш себе.
+              Такі картки підійдуть для будь-якого предмета, а сьогодні
+              запитання будуть про Python. У цьому проєкті знадобиться все, що
+              ти вже знаєш про класи, і трохи Tkinter. Tkinter можна швидко
+              повторити у вкладці "Довідник".
+            </p>
+
+            <div class="image-gallery3">
+              <img
+                src="./images/lesson27/27-1-1.png"
+                alt="готова програма, на картці запитання, під нею кнопки Flip і Next"
+                style="max-width: 100%; height: 200px"
+              />
+              <img
+                src="./images/lesson27/27-1-2.png"
+                alt="готова програма, на картці запитання, під нею кнопки Flip і Next"
+                style="max-width: 100%; height: 200px"
+              />
+            </div>
+
+            <hr />
+
             <h3 id="p3-1">Частина 1. Картка</h3>
             <p>
               Усі завдання цього уроку виконуються в одному файлі
@@ -1089,6 +1133,8 @@ window.mainloop()</code></pre>
           </div>
         </div>
       </section>
+
+      <!-- 🎅 PART 4 -->
       <section id="part-4" class="lesson-wrapper tab-content">
         <div class="lesson-block">
           <div class="lesson-header">
@@ -1103,21 +1149,57 @@ window.mainloop()</code></pre>
           <div class="lesson-content">
             <h3 id="p4-1">1. Збережи картинку</h3>
             <p>
-              Ось фон для флешкарток. Клацни по картинці правою кнопкою миші та
-              вибери "Зберегти зображення як..." (на телефоні чи планшеті: довге
-              натискання). Файл збережеться в такому самому розмірі й форматі,
-              як тут: 400x300, PNG.
+              Ось фони для флешкарток. Вибери один, клацни по картинці правою
+              кнопкою миші та вибери "Зберегти зображення як..." (на телефоні чи
+              планшеті: довге натискання). Файл збережеться в такому самому
+              розмірі й форматі, як тут: 400x300, PNG.
             </p>
-            <div class="image-gallery3">
+            <div class="bg-gallery">
               <img
                 src="./images/lesson27/bg1.png"
                 alt="фон bg1.png"
                 style="height: auto"
               />
+              <img
+                src="./images/lesson27/bg2.png"
+                alt="фон bg2.png"
+                style="height: auto"
+              />
+              <img
+                src="./images/lesson27/bg3.png"
+                alt="фон bg3.png"
+                style="height: auto"
+              />
+              <img
+                src="./images/lesson27/bg4.png"
+                alt="фон bg4.png"
+                style="height: auto"
+              />
+              <img
+                src="./images/lesson27/bg5.png"
+                alt="фон bg5.png"
+                style="height: auto"
+              />
+              <img
+                src="./images/lesson27/bg6.png"
+                alt="фон bg6.png"
+                style="height: auto"
+              />
+              <img
+                src="./images/lesson27/bg7.png"
+                alt="фон bg7.png"
+                style="height: auto"
+              />
+              <img
+                src="./images/lesson27/bg8.png"
+                alt="фон bg8.png"
+                style="height: auto"
+              />
             </div>
             <p>
-              Файл називається <span class="accent-string">bg1.png</span>.
-              Збережи його
+              Файли називаються від
+              <span class="accent-string">bg1.png</span> до
+              <span class="accent-string">bg9.png</span>. Збережи вибраний
               <span class="bold">у ту саму папку, де лежить</span>
               <span class="accent-string">flashcards.py</span>.
             </p>
@@ -1128,6 +1210,10 @@ window.mainloop()</code></pre>
               замість тексту в ньому картинка. Його розтягують на все вікно
               методом <span class="accent-string">place()</span>, а решту
               віджетів розміщують поверх нього, як завжди.
+            </p>
+            <p>
+              Якщо вибраний фон називається інакше, заміни в коді
+              <span class="accent-string">bg1.png</span> на його назву.
             </p>
             <pre><code class="language-python">window = Tk()
 window.title("Flashcards")
