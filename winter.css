@@ -1,0 +1,107 @@
+/* ❄ - ❄ - ❄ - ❄ - ❄ - ❄ - ❄ - ❄ - ❄ - ❄ */
+/* WINTER THEME: підключати ПІСЛЯ style.css */
+/* ❄ - ❄ - ❄ - ❄ - ❄ - ❄ - ❄ - ❄ - ❄ - ❄ */
+
+/* Світла тема: крижано-блакитна */
+:root {
+  --brand1: #12304f; /* темний синій: заголовки */
+  --brand2: #2a6aa8; /* основний синій */
+  --brand3: #e0a43a; /* золото: тіні кнопок, рамки */
+  --brand4: #a4c8ec; /* льодяний блакитний: рамки коду, скролбар */
+  --brand5: #f3f9ff;
+  --brand6: #d9475c; /* акцент (червоний, як льодяник); змінити тут */
+  --brand7: #3a78b8; /* рамки, вкладки */
+
+  --top-bar-shadow: 0 3px 6px rgba(42, 106, 168, 0.12);
+
+  --bg1: #f5f9fe;
+  --bg2: #e9f1fb;
+  --panel: #ffffff;
+  --panel-alt: #eef5fd;
+  --hover-bg: #dcebfa;
+  --code-bg: #f6faff;
+
+  --link-bg: rgba(42, 106, 168, 0.1);
+  --soft-callout: rgba(90, 160, 230, 0.13);
+
+  --text-main: #1b2b3f;
+  --text-soft: #546b85;
+  --text-soft2: #1f6fb5;
+
+  --shadow-accent: rgba(18, 48, 79, 0.09);
+
+  --snow: rgba(110, 165, 225, 0.55);
+}
+
+/* Темна тема: нічне зимове небо */
+[data-theme="dark"] {
+  --brand2: #8ec5ff;
+  --brand3: #f0c27a;
+  --brand4: #9cc4f0;
+  --brand6: #ff8fa3;
+  --brand7: #2f5f93;
+
+  --top-bar-shadow: 0 0 4px rgba(0, 0, 0, 0.7);
+
+  --bg1: #0e1624;
+  --bg2: #121c2d;
+  --panel: #162136;
+  --panel-alt: #1b2840;
+  --hover-bg: #2a3b5a;
+  --code-bg: #0b121e;
+
+  --soft-callout: rgba(255, 255, 255, 0.05);
+  --link-bg: rgba(142, 197, 255, 0.12);
+
+  --text-main: #e8f1fb;
+  --text-soft: #b7c6d9;
+  --text-soft2: #8ec5ff;
+
+  --shadow-accent: rgba(0, 0, 0, 0.6);
+
+  --snow: rgba(255, 255, 255, 0.7);
+}
+
+/* Кольори, які в style.css записані напряму */
+.accent-string {
+  background-color: rgb(222, 236, 250);
+  border-color: rgb(170, 201, 232);
+}
+[data-theme="dark"] .accent-string {
+  background-color: rgba(90, 150, 230, 0.2);
+  border-color: rgb(40, 90, 150);
+}
+[data-theme="dark"] .callout2 {
+  background-color: rgb(15, 24, 38);
+}
+img {
+  border-color: var(--brand4);
+}
+.reveal {
+  background: #8fb8dd;
+}
+.reveal:hover {
+  background: #6a9bc9;
+}
+
+/* Лагідний сніг на полях сторінки (за контентом) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(3px 3px at 20px 30px, var(--snow), transparent),
+    radial-gradient(2px 2px at 90px 120px, var(--snow), transparent),
+    radial-gradient(3px 3px at 160px 60px, var(--snow), transparent),
+    radial-gradient(2px 2px at 60px 200px, var(--snow), transparent),
+    radial-gradient(2px 2px at 130px 170px, var(--snow), transparent);
+  background-size: 200px 250px;
+  animation: winter-snow 20s linear infinite;
+}
+@keyframes winter-snow {
+  to {
+    background-position: 40px 250px;
+  }
+}
