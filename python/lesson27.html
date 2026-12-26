@@ -229,7 +229,7 @@
     def __init__(self, title, singer):
         self.title = title
         self.singer = singer
-        self.plays = 0
+        self.times_played = 0
 
 first = Song("Imagine", "John Lennon")
 second = Song("Yesterday", "The Beatles")
@@ -882,7 +882,7 @@ window.mainloop()</code></pre>
             <p>
               Сьогодні створимо програму з флешкартками: на картці з одного боку
               розміщене запитання, з іншого – відповідь на нього, а знизу є
-              кнопки щоб перевернути картку або перейти до наступної.
+              кнопки, щоб перевернути картку або перейти до наступної.
             </p>
 
             <div class="image-gallery3">
@@ -977,7 +977,23 @@ append()</code></pre>
               </div>
             </details>
 
-            <!-- add a short example about using " ".join to make a string from a list (instead of the hint inside the exercise) -->
+            <h4>Як зробити рядок зі списку: join()</h4>
+
+            <p>
+              Метод <span class="accent-string">join()</span> з'єднує рядки зі
+              списку в один рядок. Те, що записано в лапках перед крапкою, буде
+              стояти між елементами.
+            </p>
+
+            <pre><code class="language-python">colors = ["red", "green", "blue"]
+
+res = "  ".join(colors)  # red  green  blue
+
+text = "Colors:"
+print(text + "\n" + ", ".join(colors))</code></pre>
+
+            <pre><code class="language-plaintext nocopy">Colors:
+red, green, blue</code></pre>
 
             <!-- Task 2 -->
             <details class="task" name="l27-p3a">
@@ -1003,30 +1019,23 @@ append()</code></pre>
                   <li>
                     Метод
                     <span class="accent-string">get_question()</span> повертає
-                    запитання, а під ним варіанти:
-                    <pre><code class="language-python">return self.question + "\n\n" + "   ".join(self.options)</code></pre>
+                    запитання, а під ним варіанти відповіді.
                   </li>
                 </ul>
 
                 <p>
                   Створи ще одну картку, з варіантами відповіді. Питання та
-                  варіанти відповіді:
+                  варіанти (між ними порожній рядок):
                 </p>
                 <pre><code class="language-plaintext">Якого типу значення 3.5?
 
-int float str</code></pre>
+int   float   str</code></pre>
 
                 <p>
                   На цьому етапі має бути створено три картки. Помісти їх усі у
                   список <span class="accent-string">cards</span>, якщо вони ще
                   не там.
                 </p>
-
-                <!-- <p>
-                  Підказка: щоб записати варіанти зі списку в один рядок,
-                  використай
-                  <span class="accent-string">" ".join(self.options)</span>.
-                </p> -->
               </div>
             </details>
 
@@ -1042,7 +1051,7 @@ int float str</code></pre>
                 <p>Створи головне вікно програми:</p>
 
                 <ul>
-                  <li>великий текст посередині (поки щобудь-який);</li>
+                  <li>великий текст посередині (поки що будь-який);</li>
                   <li>
                     дві кнопки, <span class="bold">Flip</span> і
                     <span class="bold">Next</span>, в одному рядку (поки нічого
@@ -1071,10 +1080,8 @@ int float str</code></pre>
             <h3 id="p3-3">Частина 3. Вікно як клас</h3>
 
             <p>
-              Зараз віджети й функції створені в програмі всі окремо. Зберемо їх
-              в один клас. Так об'єкт зможе
-              <span class="bold">пам'ятати</span>, що зараз відбувається у
-              вікні.
+              Зараз віджети й функції створені в програмі всі окремо. Їх можна
+              зібрати в один клас.
             </p>
 
             <p>
@@ -1138,17 +1145,46 @@ main()</code></pre>
               <summary><h4>Завдання 4: клас FlashcardApp</h4></summary>
               <div>
                 <p>
-                  Перенеси віджети (текст, кнопки) в клас
-                  <span class="accent-string">FlashcardApp</span>. Він отримує
-                  вікно та список карток і показує запитання першої картки
-                  (через <span class="accent-string">get_question()</span>).
-                  Запусти: вікно має виглядати так само, як раніше.
+                  Зараз напис і кнопки створюються в
+                  <span class="accent-string">main()</span>. Перенеси їх у клас.
                 </p>
+                <ol>
+                  <li>
+                    Під коментарем
+                    <span class="accent-string"># Клас FlashcardApp</span>
+                    створи клас <span class="accent-string">FlashcardApp</span>.
+                    Його <span class="accent-string">__init__</span> отримує
+                    <span class="accent-string">window</span> та
+                    <span class="accent-string">cards</span>.
+                  </li>
+                  <li>
+                    В <span class="accent-string">__init__</span> збережи список
+                    карток у <span class="accent-string">self.cards</span>, а
+                    першу картку зі списку в
+                    <span class="accent-string">self.current_card</span> (це
+                    картка, яка зараз на екрані).
+                  </li>
+                  <li>
+                    Перенеси з <span class="accent-string">main()</span> в
+                    <span class="accent-string">__init__</span> код для
+                    створення напису та кнопок. Напис збережи як
+                    <span class="accent-string">self.card_label</span>, бо його
+                    текст будуть змінювати інші методи.
+                  </li>
+                  <li>
+                    В написі має відображатися запитання з поточної картки:
+                    <span class="accent-string"
+                      >self.current_card.get_question()</span
+                    >.
+                  </li>
+                  <li>
+                    У <span class="accent-string">main()</span>, там, де раніше
+                    були віджети, створи новий обʼєкт класу.
+                  </li>
+                </ol>
                 <p>
-                  Використай класи <span class="accent-string">Card</span> і
-                  <span class="accent-string">ChoiceCard</span> із Частини 1:
-                  склади список із кількох карток
-                  <span class="bold">обох видів</span>.
+                  <span class="bold">Результат:</span> у вікні видно запитання
+                  першої картки.
                 </p>
               </div>
             </details>
@@ -1160,48 +1196,79 @@ main()</code></pre>
             <!-- Task 5 -->
             <details class="task" name="l27-p3c">
               <summary><h4>Завдання 5: кнопка Flip</h4></summary>
+
               <div>
                 <p>
-                  Зроби так, щоб <span class="bold">Flip</span> показувала
-                  відповідь поточної картки.
+                  <span class="bold">Flip</span> має показувати відповідь на
+                  питання, яке зараз на екрані.
                 </p>
+
+                <ol>
+                  <li>
+                    У класі
+                    <span class="accent-string">FlashcardApp</span> створи метод
+                    <span class="accent-string">flip</span>.
+                  </li>
+                  <li>
+                    У цьому методі заміни текст напису на відповідь картки
+                    <span class="accent-string">self.current_card</span>.
+                  </li>
+                  <li>
+                    Додай до кнопки <span class="bold">Flip</span> параметр
+                    <span class="accent-string">command</span>.
+                  </li>
+                </ol>
+
                 <p>
-                  <span class="italic"
-                    >Подумай: як метод дізнається, яка картка зараз на
-                    екрані?</span
-                  >
+                  <span class="bold">Результат:</span> після натискання Flip
+                  замість запитання видно відповідь (зараз це працює лише в один
+                  бік).
                 </p>
-                <img
-                  src="./images/lesson27/27-4.png"
-                  alt="після натискання Flip на картці видно відповідь"
-                  style="max-width: 100%"
-                />
               </div>
             </details>
 
             <!-- Task 6 -->
             <details class="task" name="l27-p3c">
               <summary><h4>Завдання 6: кнопка Next</h4></summary>
+
               <div>
                 <p>
-                  Зроби так, щоб <span class="bold">Next</span> показувала
-                  запитання випадкової картки зі списку. Перевір, що
-                  <span class="bold">Flip</span> після цього показує відповідь
-                  саме нової картки. Інколи може випасти та сама картка: так
-                  працює випадковий вибір.
+                  <span class="bold">Next</span> має показувати запитання
+                  випадкової картки зі списку.
                 </p>
+
+                <ol>
+                  <li>
+                    У класі
+                    <span class="accent-string">FlashcardApp</span> створи метод
+                    <span class="accent-string">next_card</span>.
+                  </li>
+                  <li>
+                    У цьому методі вибери випадкову картку зі списку і збережи
+                    її в
+                    <span class="accent-string">self.current_card</span>.
+                  </li>
+                  <li>Онови текст напису на нове запитання.</li>
+                  <li>
+                    Додай до кнопки <span class="bold">Next</span> параметр
+                    <span class="accent-string">command</span>.
+                  </li>
+                </ol>
+
                 <p>
                   Випадковий елемент списку вибирає
-                  <span class="accent-string">random.choice(список)</span>
-                  (спершу потрібен
-                  <span class="accent-string">import random</span>). Приклад є у
-                  вкладці "Довідник".
+                  <span class="accent-string">random.choice()</span>:
                 </p>
-                <img
-                  src="./images/lesson27/27-5.png"
-                  alt="нова картка після натискання Next"
-                  style="max-width: 100%"
-                />
+
+                <pre><code class="language-python">words = ["apple", "pear", "plum"]
+word = random.choice(words)   # випадковий елемент списку</code></pre>
+
+                <p>
+                  <span class="bold">Результат:</span> Next показує нове
+                  запитання, а Flip після цього показує відповідь саме на нього.
+                  Зважай, що зараз інколи може випасти та сама картка кілька
+                  разів поспіль, бо так працює випадковий вибір.
+                </p>
               </div>
             </details>
 
@@ -1211,16 +1278,44 @@ main()</code></pre>
 
             <ul>
               <li>
-                <span class="bold">Туди й назад:</span> друге натискання Flip
-                знову показує запитання.
+                <span class="bold">Туди й назад:</span>
+                друге натискання Flip знову показує запитання.
+                <br />
+                Підказка: програма має пам'ятати, що зараз на картці. Створи
+                атрибут
+                <span class="accent-string">self.is_question</span> (<span
+                  class="accent-string"
+                  >True</span
+                >
+                або <span class="accent-string">False</span>) і перевіряй його в
+                методі <span class="accent-string">flip</span>. Після Next
+                картка знову має бути стороною із запитанням.
               </li>
               <li>
-                <span class="bold">Дві сторони:</span> лицьова та зворотна
-                сторони мають різні кольори фону, а сама картка має рамку.
+                <span class="bold">Дві сторони:</span>
+                сторона із запитанням і сторона з відповіддю мають різні кольори
+                фону, а картка має рамку.
+                <br />
+                Підказка: там, де ти змінюєш текст картки через
+                <span class="accent-string">config()</span>, додай параметр
+                <span class="accent-string">bg</span>: один колір для запитання,
+                інший для відповіді. Рамку задають
+                <span class="accent-string">relief</span> та
+                <span class="accent-string">borderwidth</span>.
               </li>
               <li>
-                <span class="bold">Фон:</span> додай картинку-фон. Як це
-                зробити, написано у четвертій вкладці .
+                <span class="bold">Без повторів:</span>
+                Next не показує ту саму картку двічі поспіль.
+                <br />
+                Підказка: вибери випадкову картку, а потім у циклі
+                <span class="accent-string">while</span> вибирай ще раз, поки
+                вона така сама, як поточна. У списку має бути щонайменше дві
+                картки.
+              </li>
+              <li>
+                <span class="bold">Фон:</span>
+                додай картинку-фон. Як це зробити, написано у вкладці
+                "Додатково".
               </li>
             </ul>
           </div>
@@ -1242,11 +1337,13 @@ main()</code></pre>
           <div class="lesson-content">
             <h3 id="p4-1">1. Збережи картинку</h3>
             <p>
-              Ось фони для флешкарток. Вибери один, клацни по картинці правою
-              кнопкою миші та вибери "Зберегти зображення як..." (на телефоні чи
-              планшеті: довге натискання). Файл збережеться в такому самому
-              розмірі й форматі, як тут: 400x300, PNG.
+              Вибери фон, клікни по картинці правою кнопкою миші та вибери
+              "Зберегти зображення як...". Збережи його в тій самій папці, де
+              знаходиться твій код (<span class="accent-string"
+                >flashcards.py</span
+              >).
             </p>
+
             <div class="bg-gallery">
               <img
                 src="./images/lesson27/bg1.png"
@@ -1289,45 +1386,55 @@ main()</code></pre>
                 style="height: auto"
               />
             </div>
-            <p>
-              Файли називаються від
-              <span class="accent-string">bg1.png</span> до
-              <span class="accent-string">bg8.png</span>. Збережи вибраний
-              <span class="bold">у ту саму папку, де лежить</span>
-              <span class="accent-string">flashcards.py</span>.
-            </p>
+
             <hr />
+
             <h3 id="p4-2">2. Код</h3>
+
             <p>
               Фон це звичайний <span class="accent-string">Label</span>, але
               замість тексту в ньому картинка. Його розтягують на все вікно
               методом <span class="accent-string">place()</span>, а решту
               віджетів розміщують поверх нього, як завжди.
             </p>
+
             <p>
               Якщо вибраний фон називається інакше, заміни в коді
               <span class="accent-string">bg1.png</span> на його назву.
             </p>
-            <pre><code class="language-python">window = Tk()
+            <pre><code class="language-python"># ці рядки мають бути в main()
+
+window = Tk()
 window.title("Flashcards")
 window.geometry("400x300")
 
-bg_image = PhotoImage(file="bg1.png")
-background = Label(window, image=bg_image)
-background.place(x=0, y=0, relwidth=1, relheight=1)
+bg_image = PhotoImage(file="bg1.png")          # завантажуємо картинку з файлу
+background = Label(window, image=bg_image)     # напис із картинкою замість тексту
+background.place(x=0, y=0, relwidth=1, relheight=1)   # на все вікно
 
-FlashcardApp(window, cards)    # віджети картки створюємо ПІСЛЯ фону</code></pre>
+app = FlashcardApp(window, cards)    # віджети картки створюємо ПІСЛЯ фону</code></pre>
+
             <ul>
               <li>
-                <span class="accent-string">PhotoImage</span> читає файли
-                <span class="bold">PNG і GIF</span>. З JPG він не працює.
+                <span class="accent-string">x=0</span> та
+                <span class="accent-string">y=0</span> задають, де починається
+                <span class="accent-string">Label</span>: це відступ у пікселях
+                зліва (<span class="accent-string">x</span>) і зверху (<span
+                  class="accent-string"
+                  >y</span
+                >). Нулі означають лівий верхній кут вікна.
+              </li>
+              <li>
+                <span class="accent-string">PhotoImage</span> вміє читати лише
+                файли <span class="bold">PNG і GIF</span>, з JPG він не працює.
               </li>
               <li>
                 <span class="accent-string">relwidth=1</span> і
                 <span class="accent-string">relheight=1</span> розтягують
                 <span class="bold">Label</span> на все вікно, але саму картинку
-                не змінюють. Якщо вона більша за вікно, видно лише її верхній
-                лівий кут, а якщо менша, решта залишиться порожньою.
+                не змінюють. Якщо вона більша за вікно, буде видно лише її
+                верхній лівий кут, а якщо менша – частина вікна залишиться
+                порожньою.
               </li>
               <li>
                 Фон треба створити <span class="bold">першим</span>. Те, що
@@ -1336,66 +1443,26 @@ FlashcardApp(window, cards)    # віджети картки створюємо 
               <li>
                 Картинку треба тримати у змінній (тут
                 <span class="accent-string">bg_image</span>). Якщо змінна
-                зникне, Tkinter покаже порожній фон. Усередині класу пиши
+                зникне, Tkinter покаже порожній фон. А всередині класу –
                 <span class="accent-string">self.bg_image</span>.
               </li>
             </ul>
-            <hr />
-            <h3 id="p4-3">3. Якщо не працює</h3>
-            <div class="table-scroll">
-              <table>
-                <tr>
-                  <th>Що бачиш</th>
-                  <th>Що перевірити</th>
-                </tr>
-                <tr>
-                  <td>
-                    <span class="accent-string">couldn't open "bg1.png"</span>
-                  </td>
-                  <td>
-                    файл лежить не там, звідки запущена програма, або має іншу
-                    назву. Перевір папку й назву.
-                  </td>
-                </tr>
-                <tr>
-                  <td>видно лише частину картинки</td>
-                  <td>
-                    картинка більша за вікно. Збільш вікно або візьми меншу
-                    картинку.
-                  </td>
-                </tr>
-                <tr>
-                  <td>фон порожній</td>
-                  <td>
-                    картинка не збережена у змінній, або фон створено після
-                    інших віджетів.
-                  </td>
-                </tr>
-              </table>
-            </div>
-            <p>
-              Кнопки на фоні краще класти у
-              <span class="accent-string">Frame</span> із власним кольором фону:
-              на macOS колір самої кнопки не змінюється.
-            </p>
-            <hr />
-            <h3 id="p4-4">Завдання</h3>
+
+            <!-- Task 7 -->
             <details class="task" name="l27-p4">
-              <summary><h4>Завдання 7 (бонус): фон для флешкарток</h4></summary>
+              <summary><h4>Завдання 7: фон</h4></summary>
               <div>
                 <ol>
-                  <li>Збережи картинку поруч із програмою.</li>
+                  <li>
+                    Збережи картинку поруч із програмою, якщо вона ще не
+                    збережена.
+                  </li>
                   <li>Додай її як фон вікна.</li>
                   <li>
-                    Переконайся, що картка та кнопки добре видно поверх фону.
-                    Якщо ні, зміни кольори.
+                    Переконайся, що всі елементи добре видно поверх фону. Якщо
+                    ні, зміни їхні кольори.
                   </li>
                 </ol>
-                <img
-                  src="./images/lesson27/27-7.png"
-                  alt="флешкартка на картинці-фоні"
-                  style="max-width: 100%"
-                />
               </div>
             </details>
           </div>
