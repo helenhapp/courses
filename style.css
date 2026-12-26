@@ -1358,7 +1358,8 @@ details.task summary::before {
   flex-shrink: 0;
 }
 details.answer[open] > summary::before,
-details.task[open] > summary::before {
+details.task[open] > summary::before,
+details.task details[open] > summary::before {
   transform: rotate(90deg);
 }
 .answer summary,

@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Навчальні матеріали з Python" />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="../media/icons/winter-star.svg"
+    />
+
+    <title>Python Lesson 28</title>
+
+    <script>
+      const savedTheme = localStorage.getItem("lms_theme") || "light";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+
+      const hljsThemeLink =
+        savedTheme === "dark"
+          ? "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
+          : "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css";
+
+      document.head.insertAdjacentHTML(
+        "beforeend",
+        `<link id="hljs-theme" rel="stylesheet" href="${hljsThemeLink}" />`,
+      );
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Tektur:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"
+    ></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css"
+    />
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"
+    ></script>
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/xml/xml.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/htmlmixed/htmlmixed.min.js"
+    ></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css"
+    />
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"
+    ></script>
+
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"
+    ></script>
+
+    <link rel="stylesheet" href="../style.css?v=16.4" />
+    <script src="../script.js?v=16.4" defer></script>
+
+    <style>
+      .lesson-content table {
+        border-collapse: collapse;
+        margin: 1rem 0;
+        width: 100%;
+      }
+      .lesson-content th,
+      .lesson-content td {
+        border: 1px solid rgba(128, 128, 128, 0.4);
+        padding: 0.5rem 0.75rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      .lesson-content th {
+        background: rgba(128, 128, 128, 0.12);
+      }
+      .swatch {
+        display: inline-block;
+        width: 3rem;
+        height: 1.4rem;
+        border: 1px solid rgba(128, 128, 128, 0.7);
+        border-radius: 4px;
+        vertical-align: middle;
+      }
+      .table-scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: 1rem 0;
+      }
+
+      .table-scroll table {
+        min-width: 32rem;
+        margin: 0;
+      }
+    </style>
+
+    <link rel="stylesheet" href="../winter.css" />
+    <script src="../winter.js" defer></script>
+    <style>
+      .bg-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 220px));
+        justify-content: center;
+        gap: 16px;
+        margin: 16px 0;
+      }
+      .bg-gallery img {
+        width: 100%;
+        height: auto;
+        margin: 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- transition curtain -->
+    <div class="transition-curtain"></div>
+
+    <!-- top-bar -->
+    <div id="nav-container">
+      <nav class="top-bar">
+        <div class="logo-container">
+          <img
+            src="../media/icons/winter-star.svg"
+            alt="Logo"
+            class="site-logo"
+          />
+        </div>
+
+        <div class="top-bar__controls">
+          <label class="toggle-switch" aria-label="Перемикач теми">
+            <input type="checkbox" id="theme-checkbox" />
+            <span class="slider">
+              <span class="icon sun"
+                ><img src="../media/icons/stars.svg"
+              /></span>
+              <span class="icon moon"
+                ><img src="../media/icons/moon.svg"
+              /></span>
+            </span>
+          </label>
+          <button
+            id="dyslexia-mode-btn"
+            class="wide-toggle"
+            title="Шрифт для дислектиків"
+          >
+            Aa
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- lesson header -->
+    <header>
+      <div class="title-container"><h1 id="lesson-title">Python: 28</h1></div>
+      <p class="topic">ООП + Tkinter</p>
+      <hr class="pretty-divider" />
+    </header>
+
+    <main>
+      <div class="tabs-nav">
+        <button class="tab-btn active" data-target="part-1">Теорія</button>
+        <button class="tab-btn" data-target="part-2">Міні-проєкт</button>
+        <button class="tab-btn" data-target="part-3">Фон</button>
+        <button class="tab-btn" data-target="part-4">Д/з</button>
+      </div>
+
+      <section id="part-1" class="lesson-wrapper tab-content active show">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/winter-bauble.svg"
+                class="star"
+                alt=""
+              /><span>Теорія</span>
+            </h2>
+          </div>
+          <div class="lesson-content">
+            <h3 id="p1-1">1. Випадковий вибір</h3>
+            <p>
+              <span class="accent-string">random.choice()</span> повертає один
+              випадковий елемент списку. Сам список не змінюється, тому той
+              самий елемент може випасти кілька разів поспіль.
+            </p>
+            <pre><code class="language-python">import random
+
+words = ["apple", "pear", "plum"]
+word = random.choice(words)
+print(word)    # наприклад, pear</code></pre>
+            <hr />
+            <h3 id="p1-2">2. isinstance(): якого класу об'єкт?</h3>
+            <p>
+              <span class="accent-string">isinstance(обʼєкт, Клас)</span>
+              повертає <span class="accent-string">True</span>, якщо об'єкт
+              створений за цим класом або за його дочірнім класом, інакше
+              <span class="accent-string">False</span>.
+            </p>
+            <pre
+              style="max-height: none"
+            ><code class="language-python">class Animal:
+    pass
+
+class Dog(Animal):
+    pass
+
+rex = Dog()
+thing = Animal()
+
+print(isinstance(rex, Dog))      # True
+print(isinstance(rex, Animal))   # True: Dog це теж Animal
+print(isinstance(thing, Dog))    # False</code></pre>
+            <hr />
+            <h3 id="p1-3">3. Кнопки в циклі</h3>
+            <p>
+              Якщо кнопок кілька і вони схожі, не треба писати кожну окремо. Їх
+              можна створити циклом: одна кнопка на кожен елемент списку.
+            </p>
+            <pre
+              style="max-height: none"
+            ><code class="language-python">from tkinter import *
+
+window = Tk()
+
+row = Frame(window)
+row.pack(padx=20, pady=20)
+
+for fruit in ["apple", "pear", "plum"]:
+    button = Button(row, text=fruit, width=8)
+    button.pack(side=LEFT, padx=5)
+
+window.mainloop()</code></pre>
+            <hr />
+            <h3 id="p1-4">4. command з аргументом: lambda</h3>
+            <p>
+              У <span class="accent-string">command=</span> пишуть назву функції
+              <span class="bold">без дужок</span>. А що, коли функції треба щось
+              передати? Якщо написати
+              <span class="accent-string">command=choose("apple")</span>,
+              функція виконається одразу, ще до натискання.
+            </p>
+            <p>
+              Тут допомагає <span class="accent-string">lambda</span>: це
+              маленька функція без назви. Вона чекає на натискання і тільки тоді
+              викликає нашу функцію з потрібним аргументом.
+            </p>
+            <pre><code class="language-python">def choose(fruit):
+    print("Ти вибрав:", fruit)
+
+button = Button(window, text="apple", command=lambda: choose("apple"))</code></pre>
+            <p>
+              У циклі є пастка.
+              <span class="accent-string">lambda: choose(fruit)</span> бере
+              значення <span class="accent-string">fruit</span> лише в момент
+              натискання, а цикл на той час уже закінчився. Тому всі кнопки
+              передадуть <span class="bold">останній</span> фрукт. Щоб кожна
+              кнопка запам'ятала свій, пишемо так:
+            </p>
+            <pre
+              style="max-height: none"
+            ><code class="language-python">from tkinter import *
+
+def choose(fruit):
+    print("Ти вибрав:", fruit)
+
+window = Tk()
+
+for fruit in ["apple", "pear", "plum"]:
+    button = Button(window, text=fruit, command=lambda chosen=fruit: choose(chosen))
+    button.pack(pady=5)
+
+window.mainloop()</code></pre>
+            <p>
+              <span class="accent-string">chosen=fruit</span> копіює значення
+              одразу, коли створюється кнопка.
+            </p>
+            <hr />
+            <h3 id="p1-5">5. Як прибрати віджети</h3>
+            <p>
+              <span class="accent-string">destroy()</span> видаляє віджет
+              назавжди.
+              <span class="accent-string">winfo_children()</span> повертає
+              список усіх віджетів, які лежать усередині рамки. Разом вони дають
+              змогу очистити рамку:
+            </p>
+            <pre
+              style="max-height: none"
+            ><code class="language-python">from tkinter import *
+
+window = Tk()
+
+row = Frame(window)
+row.pack(pady=10)
+
+for number in ["1", "2", "3"]:
+    Button(row, text=number).pack(side=LEFT)
+
+def clear():
+    for widget in row.winfo_children():
+        widget.destroy()
+    row.config(height=1)   # щоб порожня рамка стиснулася
+
+Button(window, text="Clear", command=clear).pack(pady=10)
+
+window.mainloop()</code></pre>
+            <hr />
+            <h3 id="p1-6">Перевір себе</h3>
+            <ol>
+              <li>
+                Чи може <span class="accent-string">random.choice()</span> двічі
+                поспіль вибрати той самий елемент?
+              </li>
+              <li>
+                Що поверне
+                <span class="accent-string">isinstance(rex, Animal)</span>, якщо
+                <span class="accent-string">rex = Dog()</span>, а
+                <span class="accent-string">Dog</span> успадковує
+                <span class="accent-string">Animal</span>?
+              </li>
+              <li>
+                Чим відрізняються
+                <span class="accent-string">command=say_hi</span> та
+                <span class="accent-string">command=say_hi()</span>?
+              </li>
+              <li>
+                Навіщо в циклі писати
+                <span class="accent-string">lambda chosen=fruit:</span>?
+              </li>
+              <li>Як прибрати всі кнопки з рамки?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="part-2" class="lesson-wrapper tab-content">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/winter-hat.svg"
+                class="star"
+                alt=""
+              /><span>Флешкартки</span>
+            </h2>
+          </div>
+          <div class="lesson-content">
+            <p>
+              Минулого разу ми створили картки та вікно програми, а вдома ти
+              навчив(-ла) Flip перевертати картку. Сьогодні доробимо кнопку Next
+              і зробимо варіанти відповіді клікабельними.
+            </p>
+            <details class="task">
+              <summary><h4>Код після домашнього завдання</h4></summary>
+              <div>
+                <p>
+                  Звір зі своїм
+                  <span class="accent-string">flashcards.py</span>.
+                </p>
+                <pre
+                  style="max-height: none"
+                ><code class="language-python">from tkinter import *
+import random
+
+
+def main():
+    cards = [
+        Card("Яка функція виводить текст на екран?", "print()"),
+        Card("Який метод додає елемент у кінець списку?", "append()"),
+        ChoiceCard("Якого типу значення 3.5?", "float", ["int", "float", "str"]),
+    ]
+
+    window = Tk()
+    window.title("Flashcards")
+    window.geometry("400x300")
+
+    FlashcardApp(window, cards)
+
+    window.eval("tk::PlaceWindow . center")
+    window.mainloop()
+
+
+class Card:
+    def __init__(self, question, answer):
+        self.question = question
+        self.answer = answer
+
+    def get_question(self):
+        return self.question
+
+    def get_answer(self):
+        return self.answer
+
+
+class ChoiceCard(Card):
+    def __init__(self, question, answer, options):
+        super().__init__(question, answer)
+        self.options = options
+
+    def get_question(self):
+        return self.question + "\n\n" + "   ".join(self.options)
+
+
+class FlashcardApp:
+    def __init__(self, window, cards):
+        self.cards = cards
+        self.current_card = cards[0]
+        self.is_question = True
+
+        self.card_label = Label(
+            window,
+            text=self.current_card.get_question(),
+            font=("Arial", 18),
+            fg="indigo",
+            bg="aliceblue",
+            padx=5,
+            width=25,
+            height=5,
+            wraplength=320,
+            relief="solid",
+            borderwidth=3,
+        )
+        self.card_label.pack(pady=20)
+
+        row = Frame(window)
+        row.pack(pady=10)
+
+        flip = Button(row, text="Flip", font=("Arial", 12), width=8,
+                      command=self.flip_card)
+        flip.pack(side=LEFT, padx=5)
+
+        next_button = Button(row, text="Next", font=("Arial", 12), width=8)
+        next_button.pack(side=LEFT, padx=5)
+
+    def flip_card(self):
+        if self.is_question:
+            self.card_label.config(text=self.current_card.get_answer())
+            self.is_question = False
+        else:
+            self.card_label.config(text=self.current_card.get_question())
+            self.is_question = True
+
+
+main()</code></pre>
+              </div>
+            </details>
+            <hr />
+            <details class="task" name="l28-p">
+              <summary><h4>Завдання 1: кнопка Next</h4></summary>
+              <div>
+                <p>
+                  <span class="bold">Next</span> має показувати запитання
+                  випадкової картки зі списку.
+                </p>
+                <ol>
+                  <li>
+                    У класі
+                    <span class="accent-string">FlashcardApp</span> створи метод
+                    <span class="accent-string">next_card</span>.
+                  </li>
+                  <li>
+                    У ньому вибери випадкову картку зі списку і збережи її в
+                    <span class="accent-string">self.current_card</span>.
+                  </li>
+                  <li>
+                    Онови текст напису на нове запитання. Нова картка завжди
+                    починається із запитання, тому встанови
+                    <span class="accent-string">self.is_question = True</span>.
+                  </li>
+                  <li>
+                    Додай до кнопки <span class="bold">Next</span> параметр
+                    <span class="accent-string">command</span> з назвою нового
+                    методу.
+                  </li>
+                </ol>
+                <p>
+                  <span class="bold">Результат:</span> Next показує запитання
+                  випадкової картки, а Flip показує відповідь саме на нього.
+                  Інколи може випасти та сама картка кілька разів поспіль.
+                </p>
+                <hr />
+                <details>
+                  <summary>💡 Підказка: де взяти випадкову картку</summary>
+                  <p>
+                    Список карток зберігається в
+                    <span class="accent-string">self.cards</span>. Подивись на
+                    перший пункт теорії.
+                  </p>
+                </details>
+                <details>
+                  <summary>💡 Підказка: схема методу</summary>
+                  <pre><code class="language-python">def next_card(self):
+    # вибери нову картку
+    ...
+    # покажи її запитання
+    ...</code></pre>
+                </details>
+              </div>
+            </details>
+
+            <details class="task" name="l28-p">
+              <summary>
+                <h4>Завдання 2: варіанти, які можна натискати</h4>
+              </summary>
+              <div>
+                <p>
+                  Зараз варіанти відповіді це просто текст. Зроби з них кнопки:
+                  правильна відповідь фарбує картку в зелений, неправильна в
+                  рожевий.
+                </p>
+                <ol>
+                  <li>
+                    У класі <span class="accent-string">ChoiceCard</span> видали
+                    метод <span class="accent-string">get_question()</span>.
+                    Варіанти тепер будуть кнопками, а запитання поверне
+                    батьківський метод.
+                  </li>
+                  <li>
+                    В <span class="accent-string">__init__</span> класу
+                    <span class="accent-string">FlashcardApp</span>, між написом
+                    і рядком з кнопками Flip та Next, створи порожню рамку
+                    <span class="accent-string">self.options_row</span> і
+                    розмісти її.
+                  </li>
+                  <li>
+                    Створи метод <span class="accent-string">show_card</span>.
+                    Він показує поточну картку: запитання в написі, колір фону
+                    <span class="accent-string">"aliceblue"</span> та
+                    <span class="accent-string">self.is_question = True</span>.
+                  </li>
+                  <li>
+                    У <span class="accent-string">show_card</span> спочатку
+                    прибери з
+                    <span class="accent-string">self.options_row</span> старі
+                    кнопки. Потім, якщо поточна картка це
+                    <span class="accent-string">ChoiceCard</span>, створи по
+                    кнопці на кожен варіант.
+                  </li>
+                  <li>
+                    Створи метод
+                    <span class="accent-string">check_answer(self, chosen)</span
+                    >. Якщо <span class="accent-string">chosen</span> збігається
+                    з відповіддю картки, зроби фон напису
+                    <span class="accent-string">"honeydew"</span>, інакше
+                    <span class="accent-string">"mistyrose"</span>.
+                  </li>
+                  <li>
+                    Тепер картку показує
+                    <span class="accent-string">show_card</span>. Тому в
+                    <span class="accent-string">next_card</span> залиш вибір
+                    картки та виклик
+                    <span class="accent-string">self.show_card()</span>. Виклич
+                    <span class="accent-string">self.show_card()</span> також у
+                    самому кінці <span class="accent-string">__init__</span>.
+                  </li>
+                  <li>
+                    Збільш вікно:
+                    <span class="accent-string">window.geometry("400x350")</span
+                    >.
+                  </li>
+                </ol>
+                <p>
+                  <span class="bold">Результат:</span> на картці з варіантами
+                  з'являються три кнопки. Натискання на
+                  <span class="accent-string">float</span> робить картку
+                  зеленою, а на інші варіанти рожевою. На звичайних картках
+                  кнопок з варіантами немає.
+                </p>
+                <hr />
+                <details>
+                  <summary>
+                    💡 Підказка: як прибрати старі кнопки і створити нові
+                  </summary>
+                  <pre
+                    style="max-height: none"
+                  ><code class="language-python">def show_card(self):
+    # запитання, колір і is_question
+    ...
+
+    for button in self.options_row.winfo_children():
+        button.destroy()
+    self.options_row.config(height=1)
+
+    if isinstance(self.current_card, ChoiceCard):
+        for option in self.current_card.options:
+            # створи кнопку в self.options_row
+            ...</code></pre>
+                </details>
+                <details>
+                  <summary>💡 Підказка: що написати в command</summary>
+                  <p>Кожна кнопка має передати свій варіант:</p>
+                  <pre><code class="language-python">command=lambda chosen=option: self.check_answer(chosen)</code></pre>
+                </details>
+                <details>
+                  <summary>
+                    💡 Підказка: кнопки є, але стоять одна під одною
+                  </summary>
+                  <p>
+                    Додай у <span class="accent-string">pack()</span> параметр
+                    <span class="accent-string">side=LEFT</span>.
+                  </p>
+                </details>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="part-3" class="lesson-wrapper tab-content">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/winter-gingerbread.svg"
+                class="star"
+                alt=""
+              /><span>Фон-картинка</span>
+            </h2>
+          </div>
+          <div class="lesson-content">
+            <h3 id="p4-1">1. Збережи картинку</h3>
+            <p>
+              Вибери фон, клікни по картинці правою кнопкою миші та вибери
+              "Зберегти зображення як...". Збережи його в тій самій папці, де
+              знаходиться твій код (<span class="accent-string"
+                >flashcards.py</span
+              >).
+            </p>
+
+            <div class="bg-gallery">
+              <img
+                src="./images/lesson27/bg1.png"
+                alt="фон bg1.png"
+                style="height: auto"
+              />
+              <img
+                src="./images/lesson27/bg2.png"
+                alt="фон bg2.png"
+                style="height: auto"
+              />
+              <img
+                src="./images/lesson27/bg3.png"
+                alt="фон bg3.png"
+                style="height: auto"
+              />
+              <img
+                src="./images/lesson27/bg4.png"
+                alt="фон bg4.png"
+                style="height: auto"
+              />
+              <img
+                src="./images/lesson27/bg5.png"
+                alt="фон bg5.png"
+                style="height: auto"
+              />
+              <img
+                src="./images/lesson27/bg6.png"
+                alt="фон bg6.png"
+                style="height: auto"
+              />
+              <img
+                src="./images/lesson27/bg7.png"
+                alt="фон bg7.png"
+                style="height: auto"
+              />
+              <img
+                src="./images/lesson27/bg8.png"
+                alt="фон bg8.png"
+                style="height: auto"
+              />
+            </div>
+
+            <hr />
+
+            <h3 id="p4-2">2. Код</h3>
+
+            <p>
+              Фон це звичайний <span class="accent-string">Label</span>, але
+              замість тексту в ньому картинка. Його розтягують на все вікно
+              методом <span class="accent-string">place()</span>, а решту
+              віджетів розміщують поверх нього, як завжди.
+            </p>
+
+            <p>
+              Якщо вибраний фон називається інакше, заміни в коді
+              <span class="accent-string">bg1.png</span> на його назву.
+            </p>
+
+            <p>
+              Нові тут лише три рядки з
+              <span class="accent-string">bg_image</span> та
+              <span class="accent-string">background</span>, решта вже є у
+              твоєму коді. Встав їх після
+              <span class="accent-string">window.geometry()</span>, перед
+              створенням <span class="accent-string">FlashcardApp</span>.
+            </p>
+            <pre><code class="language-python"># ці рядки мають бути в main()
+
+window = Tk()
+window.title("Flashcards")
+window.geometry("400x350")
+
+bg_image = PhotoImage(file="bg1.png")          # завантажуємо картинку з файлу
+background = Label(window, image=bg_image)     # напис із картинкою замість тексту
+background.place(x=0, y=0, relwidth=1, relheight=1)   # на все вікно
+
+FlashcardApp(window, cards)    # віджети картки створюємо ПІСЛЯ фону</code></pre>
+
+            <ul>
+              <li>
+                <span class="accent-string">x=0</span> та
+                <span class="accent-string">y=0</span> задають, де починається
+                <span class="accent-string">Label</span>: це відступ у пікселях
+                зліва (<span class="accent-string">x</span>) і зверху (<span
+                  class="accent-string"
+                  >y</span
+                >). Нулі означають лівий верхній кут вікна.
+              </li>
+              <li>
+                <span class="accent-string">PhotoImage</span> вміє читати лише
+                файли <span class="bold">PNG і GIF</span>, з JPG він не працює.
+              </li>
+              <li>
+                <span class="accent-string">relwidth=1</span> і
+                <span class="accent-string">relheight=1</span> розтягують
+                <span class="bold">Label</span> на все вікно, але саму картинку
+                не змінюють. Якщо вона більша за вікно, буде видно лише її
+                верхній лівий кут, а якщо менша – частина вікна залишиться
+                порожньою.
+              </li>
+              <li>
+                Фон треба створити <span class="bold">першим</span>. Те, що
+                створено пізніше, лежить зверху.
+              </li>
+              <li>
+                Картинку треба тримати у змінній (тут
+                <span class="accent-string">bg_image</span>). Якщо змінна
+                зникне, Tkinter покаже порожній фон. А всередині класу пиши
+                <span class="accent-string">self.bg_image</span>.
+              </li>
+            </ul>
+
+            <!-- Task 2 -->
+            <details class="task" name="l28-bg">
+              <summary><h4>Завдання 3: фон</h4></summary>
+              <div>
+                <ol>
+                  <li>
+                    Збережи картинку поруч із програмою, якщо вона ще не
+                    збережена.
+                  </li>
+                  <li>Додай її як фон вікна.</li>
+                  <li>
+                    Переконайся, що всі елементи добре видно поверх фону. Якщо
+                    ні, зміни їхні кольори.
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="part-4" class="lesson-wrapper tab-content">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/winter-snowman.svg"
+                class="star"
+                alt=""
+              /><span>Домашнє завдання</span>
+            </h2>
+          </div>
+          <div class="lesson-content">
+            <p>
+              Продовжуй працювати у файлі
+              <span class="accent-string">flashcards.py</span>.
+            </p>
+            <details class="task" name="l28-hw">
+              <summary><h4>Завдання 4: дві сторони картки</h4></summary>
+              <div>
+                <p>
+                  Сторона із запитанням і сторона з відповіддю мають різні
+                  кольори фону: запитання на
+                  <span class="accent-string">"aliceblue"</span>, відповідь на
+                  <span class="accent-string">"lavender"</span>.
+                </p>
+                <p>
+                  <span class="bold">Результат:</span> Flip змінює і текст, і
+                  колір картки.
+                </p>
+                <hr />
+                <details>
+                  <summary>💡 Підказка: де змінювати колір</summary>
+                  <p>
+                    Там, де <span class="accent-string">flip_card</span> змінює
+                    текст через <span class="accent-string">config()</span>,
+                    додай параметр <span class="accent-string">bg</span>.
+                  </p>
+                </details>
+              </div>
+            </details>
+            <details class="task" name="l28-hw">
+              <summary>
+                <h4>(⭐️ Не обовʼязково) Завдання 5: без повторів</h4>
+              </summary>
+              <div>
+                <p>Next не повинен показувати ту саму картку двічі поспіль.</p>
+                <p>
+                  <span class="bold">Результат:</span> після кожного натискання
+                  Next з'являється інша картка.
+                </p>
+                <hr />
+                <details>
+                  <summary>💡 Підказка: ідея</summary>
+                  <p>
+                    Вибери випадкову картку, а потім у циклі
+                    <span class="accent-string">while</span> вибирай ще раз,
+                    поки вона така сама, як поточна. У списку має бути
+                    щонайменше дві картки.
+                  </p>
+                </details>
+                <details>
+                  <summary>💡 Підказка: схема</summary>
+                  <pre><code class="language-python">new_card = random.choice(self.cards)
+while ...:    # поки нова картка така сама, як поточна
+    ...       # вибери ще раз
+self.current_card = new_card</code></pre>
+                </details>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>❄️ ☃️ 🎄 Made by Olena Hapchyna 🎄 ☃️ ❄️</p>
+    </footer>
+
+    <button
+      id="scrollToTopBtn"
+      class="scroll-to-top"
+      aria-label="Scroll to top"
+    >
+      <img src="../media/icons/snowflake.svg" />
+    </button>
+  </body>
+</html>

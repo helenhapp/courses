@@ -89,8 +89,8 @@
       src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"
     ></script>
 
-    <link rel="stylesheet" href="../style.css?v=16.3" />
-    <script src="../script.js?v=16.3" defer></script>
+    <link rel="stylesheet" href="../style.css?v=16.4" />
+    <script src="../script.js?v=16.4" defer></script>
 
     <style>
       .lesson-content table {
@@ -193,10 +193,10 @@
 
     <main>
       <div class="tabs-nav">
-        <button class="tab-btn active" data-target="part-1">ООП</button
-        ><button class="tab-btn" data-target="part-2">Tkinter</button
-        ><button class="tab-btn" data-target="part-3">Міні-проєкт</button
-        ><button class="tab-btn" data-target="part-4">Додатково</button>
+        <button class="tab-btn active" data-target="part-1">ООП</button>
+        <button class="tab-btn" data-target="part-2">Tkinter</button>
+        <button class="tab-btn" data-target="part-3">Міні-проєкт</button>
+        <button class="tab-btn" data-target="part-4">Д/з</button>
       </div>
 
       <!-- ❄️ PART 1 -->
@@ -1198,139 +1198,6 @@ main()</code></pre>
                 </p>
               </div>
             </details>
-
-            <hr />
-
-            <h3 id="p3-5">Частина 4. Збираємо програму</h3>
-
-            <!-- Task 5 -->
-            <details class="task" name="l27-p3c">
-              <summary><h4>Завдання 5: кнопка Flip</h4></summary>
-
-              <div>
-                <p>
-                  <span class="bold">Flip</span> має показувати відповідь на
-                  питання, яке зараз на екрані.
-                </p>
-
-                <ol>
-                  <li>
-                    У класі
-                    <span class="accent-string">FlashcardApp</span> створи метод
-                    <span class="accent-string">flip</span>.
-                  </li>
-                  <li>
-                    У цьому методі заміни текст напису на відповідь картки
-                    <span class="accent-string">self.current_card</span>.
-                  </li>
-                  <li>
-                    Додай до кнопки <span class="bold">Flip</span> параметр
-                    <span class="accent-string">command</span> з назвою нового
-                    методу (як у прикладі з лічильником).
-                  </li>
-                </ol>
-
-                <p>
-                  <span class="bold">Результат:</span> після натискання Flip
-                  замість запитання видно відповідь (зараз це працює лише в один
-                  бік).
-                </p>
-              </div>
-            </details>
-
-            <!-- Task 6 -->
-            <details class="task" name="l27-p3c">
-              <summary><h4>Завдання 6: кнопка Next</h4></summary>
-
-              <div>
-                <p>
-                  <span class="bold">Next</span> має показувати запитання
-                  випадкової картки зі списку.
-                </p>
-
-                <ol>
-                  <li>
-                    У класі
-                    <span class="accent-string">FlashcardApp</span> створи метод
-                    <span class="accent-string">next_card</span>.
-                  </li>
-                  <li>
-                    У цьому методі вибери випадкову картку зі списку і збережи
-                    її в
-                    <span class="accent-string">self.current_card</span>.
-                  </li>
-                  <li>Онови текст напису на нове запитання.</li>
-                  <li>
-                    Додай до кнопки <span class="bold">Next</span> параметр
-                    <span class="accent-string">command</span> з назвою нового
-                    методу (як у прикладі з лічильником).
-                  </li>
-                </ol>
-
-                <p>
-                  Випадковий елемент списку вибирає
-                  <span class="accent-string">random.choice()</span>:
-                </p>
-
-                <pre><code class="language-python">words = ["apple", "pear", "plum"]
-word = random.choice(words)   # випадковий елемент списку</code></pre>
-
-                <p>
-                  <span class="bold">Результат:</span> Next показує нове
-                  запитання, а Flip після цього показує відповідь саме на нього.
-                  Зважай, що зараз інколи може випасти та сама картка кілька
-                  разів поспіль, бо так працює випадковий вибір.
-                </p>
-              </div>
-            </details>
-
-            <hr />
-
-            <h3 id="p3-6">Додаткові завдання</h3>
-
-            <ul>
-              <li>
-                <span class="bold">Туди й назад:</span>
-                друге натискання Flip знову показує запитання.
-                <br />
-                Підказка: програма має пам'ятати, що зараз на картці. Створи
-                атрибут
-                <span class="accent-string">self.is_question</span> (<span
-                  class="accent-string"
-                  >True</span
-                >
-                або <span class="accent-string">False</span>) і перевіряй його в
-                методі <span class="accent-string">flip</span>. Змінюй значення
-                щоразу, коли на картці зʼявляється запитання або відповідь,
-                зокрема після Next.
-              </li>
-              <li>
-                <span class="bold">Дві сторони:</span>
-                сторона із запитанням і сторона з відповіддю мають різні кольори
-                фону, а картка має рамку.
-                <br />
-                Підказка: там, де ти змінюєш текст картки через
-                <span class="accent-string">config()</span>, додай параметр
-                <span class="accent-string">bg</span>: один колір для запитання,
-                інший для відповіді. Рамку задають
-                <span class="accent-string">relief</span> та
-                <span class="accent-string">borderwidth</span>.
-              </li>
-              <li>
-                <span class="bold">Без повторів:</span>
-                Next не показує ту саму картку двічі поспіль.
-                <br />
-                Підказка: вибери випадкову картку, а потім у циклі
-                <span class="accent-string">while</span> вибирай ще раз, поки
-                вона така сама, як поточна. У списку має бути щонайменше дві
-                картки.
-              </li>
-              <li>
-                <span class="bold">Фон:</span>
-                додай картинку-фон. Як це зробити, написано у вкладці
-                "Додатково".
-              </li>
-            </ul>
           </div>
         </div>
       </section>
@@ -1343,148 +1210,157 @@ word = random.choice(words)   # випадковий елемент списку
               <img
                 src="../media/icons/winter-gingerbread.svg"
                 class="star"
-                alt="orange"
-              /><span>Фон-картинка</span>
+                alt=""
+              /><span>Домашнє завдання</span>
             </h2>
           </div>
+
           <div class="lesson-content">
-            <h3 id="p4-1">1. Збережи картинку</h3>
             <p>
-              Вибери фон, клікни по картинці правою кнопкою миші та вибери
-              "Зберегти зображення як...". Збережи його в тій самій папці, де
-              знаходиться твій код (<span class="accent-string"
-                >flashcards.py</span
-              >).
+              Продовжуй працювати у файлі
+              <span class="accent-string">flashcards.py</span>.
             </p>
 
-            <div class="bg-gallery">
-              <img
-                src="./images/lesson27/bg1.png"
-                alt="фон bg1.png"
-                style="height: auto"
-              />
-              <img
-                src="./images/lesson27/bg2.png"
-                alt="фон bg2.png"
-                style="height: auto"
-              />
-              <img
-                src="./images/lesson27/bg3.png"
-                alt="фон bg3.png"
-                style="height: auto"
-              />
-              <img
-                src="./images/lesson27/bg4.png"
-                alt="фон bg4.png"
-                style="height: auto"
-              />
-              <img
-                src="./images/lesson27/bg5.png"
-                alt="фон bg5.png"
-                style="height: auto"
-              />
-              <img
-                src="./images/lesson27/bg6.png"
-                alt="фон bg6.png"
-                style="height: auto"
-              />
-              <img
-                src="./images/lesson27/bg7.png"
-                alt="фон bg7.png"
-                style="height: auto"
-              />
-              <img
-                src="./images/lesson27/bg8.png"
-                alt="фон bg8.png"
-                style="height: auto"
-              />
-            </div>
+            <!-- Task 5 -->
+            <details class="task" name="l27-hw" open>
+              <summary><h4>Завдання 5: кнопка Flip</h4></summary>
 
-            <hr />
-
-            <h3 id="p4-2">2. Код</h3>
-
-            <p>
-              Фон це звичайний <span class="accent-string">Label</span>, але
-              замість тексту в ньому картинка. Його розтягують на все вікно
-              методом <span class="accent-string">place()</span>, а решту
-              віджетів розміщують поверх нього, як завжди.
-            </p>
-
-            <p>
-              Якщо вибраний фон називається інакше, заміни в коді
-              <span class="accent-string">bg1.png</span> на його назву.
-            </p>
-
-            <p>
-              Нові тут лише три рядки з
-              <span class="accent-string">bg_image</span> та
-              <span class="accent-string">background</span>, решта вже є у
-              твоєму коді. Встав їх після
-              <span class="accent-string">window.geometry()</span>, перед
-              створенням <span class="accent-string">FlashcardApp</span>.
-            </p>
-            <pre><code class="language-python"># ці рядки мають бути в main()
-
-window = Tk()
-window.title("Flashcards")
-window.geometry("400x300")
-
-bg_image = PhotoImage(file="bg1.png")          # завантажуємо картинку з файлу
-background = Label(window, image=bg_image)     # напис із картинкою замість тексту
-background.place(x=0, y=0, relwidth=1, relheight=1)   # на все вікно
-
-app = FlashcardApp(window, cards)    # віджети картки створюємо ПІСЛЯ фону</code></pre>
-
-            <ul>
-              <li>
-                <span class="accent-string">x=0</span> та
-                <span class="accent-string">y=0</span> задають, де починається
-                <span class="accent-string">Label</span>: це відступ у пікселях
-                зліва (<span class="accent-string">x</span>) і зверху (<span
-                  class="accent-string"
-                  >y</span
-                >). Нулі означають лівий верхній кут вікна.
-              </li>
-              <li>
-                <span class="accent-string">PhotoImage</span> вміє читати лише
-                файли <span class="bold">PNG і GIF</span>, з JPG він не працює.
-              </li>
-              <li>
-                <span class="accent-string">relwidth=1</span> і
-                <span class="accent-string">relheight=1</span> розтягують
-                <span class="bold">Label</span> на все вікно, але саму картинку
-                не змінюють. Якщо вона більша за вікно, буде видно лише її
-                верхній лівий кут, а якщо менша – частина вікна залишиться
-                порожньою.
-              </li>
-              <li>
-                Фон треба створити <span class="bold">першим</span>. Те, що
-                створено пізніше, лежить зверху.
-              </li>
-              <li>
-                Картинку треба тримати у змінній (тут
-                <span class="accent-string">bg_image</span>). Якщо змінна
-                зникне, Tkinter покаже порожній фон. А всередині класу пиши
-                <span class="accent-string">self.bg_image</span>.
-              </li>
-            </ul>
-
-            <!-- Task 7 -->
-            <details class="task" name="l27-p4">
-              <summary><h4>Завдання 7: фон</h4></summary>
               <div>
+                <p>
+                  <span class="bold">Flip</span> має показувати відповідь на
+                  запитання, яке зараз на екрані (по суті, перевертає картку).
+                </p>
+
                 <ol>
                   <li>
-                    Збережи картинку поруч із програмою, якщо вона ще не
-                    збережена.
+                    У класі
+                    <span class="accent-string">FlashcardApp</span> створи метод
+                    <span class="accent-string">flip_card</span>.
                   </li>
-                  <li>Додай її як фон вікна.</li>
                   <li>
-                    Переконайся, що всі елементи добре видно поверх фону. Якщо
-                    ні, зміни їхні кольори.
+                    У цьому методі заміни текст напису
+                    <span class="accent-string">self.card_label</span> на
+                    відповідь картки
+                    <span class="accent-string">self.current_card</span>
+                    (замість питання).
+                  </li>
+                  <li>
+                    Додай до кнопки <span class="bold">Flip</span> параметр
+                    <span class="accent-string">command</span> з назвою нового
+                    методу (як у прикладі з лічильником).
+                  </li>
+                  <li>
+                    Зроби так, щоб картка не змінювала ширину залежно від
+                    тексту: додай до
+                    <span class="accent-string">Label</span> параметр
+                    <span class="accent-string">width=25</span>.
                   </li>
                 </ol>
+
+                <p>
+                  <span class="bold">Результат:</span> після натискання Flip
+                  замість запитання видно відповідь, а картка залишається того
+                  самого розміру. Після повторного натискання кнопки поки нічого
+                  не відбувається – на екрані залишається відповідь.
+                </p>
+
+                <hr />
+
+                <details>
+                  <summary>💡 Підказка: як виглядає метод</summary>
+                  <p>
+                    Метод пишемо всередині класу, з таким самим відступом, як і
+                    <span class="accent-string">__init__</span>:
+                  </p>
+                  <pre><code class="language-python">def flip_card(self):
+    # заміни текст напису
+    ...</code></pre>
+                </details>
+
+                <details>
+                  <summary>💡 Підказка: як змінити текст</summary>
+                  <p>
+                    Текст напису змінює
+                    <span class="accent-string">label.config(text=...)</span>, а
+                    відповідь поточної картки повертає її метод
+                    <span class="accent-string">card.get_answer()</span>.
+                  </p>
+                </details>
+
+                <details>
+                  <summary>
+                    💡 Підказка: нічого не відбувається після натискання
+                  </summary>
+                  <p>
+                    Перевір, чи є в кнопки
+                    <span class="accent-string">command=self.flip_card</span>:
+                    із <span class="accent-string">self.</span> і без дужок ().
+                  </p>
+                </details>
+              </div>
+            </details>
+
+            <!-- Task 6 -->
+            <details class="task" name="l27-hw">
+              <summary>
+                <h4>
+                  (⭐️ Не обовʼязково) Завдання 6: перевертаємо картку назад
+                </h4>
+              </summary>
+
+              <div>
+                <p>
+                  Зараз Flip працює лише в один бік. Зроби так, щоб друге
+                  натискання знову показувало запитання.
+                </p>
+
+                <ol>
+                  <li>
+                    Програма має пам'ятати, що зараз на картці. В
+                    <span class="accent-string">__init__</span> створи атрибут
+                    <span class="accent-string">self.is_question = True</span>
+                    (True – значить зараз видно питання, False – відповідь).
+                  </li>
+                  <li>
+                    У методі
+                    <span class="accent-string">flip_card</span> перевір: якщо
+                    на картці запитання, покажи відповідь, інакше покажи
+                    запитання.
+                  </li>
+                  <li>
+                    Кожного разу, коли змінюєш текст, змінюй і значення
+                    <span class="accent-string">self.is_question</span>.
+                  </li>
+                </ol>
+
+                <p>
+                  <span class="bold">Результат:</span> Flip по черзі показує
+                  запитання та відповідь.
+                </p>
+
+                <hr />
+
+                <details>
+                  <summary>💡 Підказка: де створити атрибут</summary>
+                  <p>
+                    Поряд з
+                    <span class="accent-string">self.current_card</span>, бо це
+                    теж інформація про те, що зараз на екрані.
+                  </p>
+                </details>
+
+                <details>
+                  <summary>💡 Підказка: схема методу</summary>
+                  <pre><code class="language-python">def flip_card(self):
+    if self.is_question:
+        # покажи відповідь
+        # запамʼятай, що тепер видно відповідь (зміни is_question)
+        ...
+    else:
+        # покажи запитання
+        # запамʼятай, що тепер видно запитання
+        ...</code></pre>
+                </details>
               </div>
             </details>
           </div>
