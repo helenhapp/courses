@@ -965,15 +965,15 @@ main()</code></pre>
 
                 <p>
                   На початку <span class="accent-string">main()</span> створи
-                  дві картки з запитаннями про Python:
+                  дві картки з запитаннями про Python. Потім виведи через
+                  <span class="accent-string">print()</span> запитання та
+                  відповідь кожної картки. Має вийти так:
                 </p>
 
                 <pre><code class="language-plaintext">Яка функція виводить текст на екран?
 print()</code></pre>
                 <pre><code class="language-plaintext">Який метод додає елемент у кінець списку?
 append()</code></pre>
-
-                <p>Перевір чи все працює.</p>
               </div>
             </details>
 
@@ -1024,8 +1024,11 @@ red, green, blue</code></pre>
                 </ul>
 
                 <p>
-                  Створи ще одну картку, з варіантами відповіді. Питання та
-                  варіанти (між ними порожній рядок):
+                  Створи ще одну картку, з варіантами відповіді. Правильна
+                  відповідь у неї <span class="accent-string">float</span>.
+                  Виведи через <span class="accent-string">print()</span> її
+                  <span class="accent-string">get_question()</span>. Має вийти
+                  так (між запитанням і варіантами порожній рядок):
                 </p>
                 <pre><code class="language-plaintext">Якого типу значення 3.5?
 
@@ -1048,7 +1051,11 @@ int   float   str</code></pre>
               <summary><h4>Завдання 3: вікно програми</h4></summary>
 
               <div>
-                <p>Створи головне вікно програми:</p>
+                <p>
+                  Створи віджети головного вікна. Пиши код у
+                  <span class="accent-string">main()</span> замість коментаря
+                  <span class="accent-string"># ...</span>:
+                </p>
 
                 <ul>
                   <li>великий текст посередині (поки що будь-який);</li>
@@ -1179,7 +1186,10 @@ main()</code></pre>
                   </li>
                   <li>
                     У <span class="accent-string">main()</span>, там, де раніше
-                    були віджети, створи новий обʼєкт класу.
+                    були віджети, створи обʼєкт класу:
+                    <span class="accent-string"
+                      >FlashcardApp(window, cards)</span
+                    >.
                   </li>
                 </ol>
                 <p>
@@ -1215,7 +1225,8 @@ main()</code></pre>
                   </li>
                   <li>
                     Додай до кнопки <span class="bold">Flip</span> параметр
-                    <span class="accent-string">command</span>.
+                    <span class="accent-string">command</span> з назвою нового
+                    методу (як у прикладі з лічильником).
                   </li>
                 </ol>
 
@@ -1251,7 +1262,8 @@ main()</code></pre>
                   <li>Онови текст напису на нове запитання.</li>
                   <li>
                     Додай до кнопки <span class="bold">Next</span> параметр
-                    <span class="accent-string">command</span>.
+                    <span class="accent-string">command</span> з назвою нового
+                    методу (як у прикладі з лічильником).
                   </li>
                 </ol>
 
@@ -1288,8 +1300,9 @@ word = random.choice(words)   # випадковий елемент списку
                   >True</span
                 >
                 або <span class="accent-string">False</span>) і перевіряй його в
-                методі <span class="accent-string">flip</span>. Після Next
-                картка знову має бути стороною із запитанням.
+                методі <span class="accent-string">flip</span>. Змінюй значення
+                щоразу, коли на картці зʼявляється запитання або відповідь,
+                зокрема після Next.
               </li>
               <li>
                 <span class="bold">Дві сторони:</span>
@@ -1402,6 +1415,15 @@ word = random.choice(words)   # випадковий елемент списку
               Якщо вибраний фон називається інакше, заміни в коді
               <span class="accent-string">bg1.png</span> на його назву.
             </p>
+
+            <p>
+              Нові тут лише три рядки з
+              <span class="accent-string">bg_image</span> та
+              <span class="accent-string">background</span>, решта вже є у
+              твоєму коді. Встав їх після
+              <span class="accent-string">window.geometry()</span>, перед
+              створенням <span class="accent-string">FlashcardApp</span>.
+            </p>
             <pre><code class="language-python"># ці рядки мають бути в main()
 
 window = Tk()
@@ -1443,7 +1465,7 @@ app = FlashcardApp(window, cards)    # віджети картки створю�
               <li>
                 Картинку треба тримати у змінній (тут
                 <span class="accent-string">bg_image</span>). Якщо змінна
-                зникне, Tkinter покаже порожній фон. А всередині класу –
+                зникне, Tkinter покаже порожній фон. А всередині класу пиши
                 <span class="accent-string">self.bg_image</span>.
               </li>
             </ul>
