@@ -338,7 +338,53 @@ Button(window, text="Clear", command=clear).pack(pady=10)
 
 window.mainloop()</code></pre>
             <hr />
-            <h3 id="p1-6">Перевір себе</h3>
+            <h3 id="p1-6">6. main() як директор</h3>
+            <p>
+              <span class="accent-string">main()</span> схожа на пульт керування
+              або директора: вона не робить усю роботу сама, а лише каже, що
+              створити і коли почати. Деталі (вікно, віджети, реакції на кнопки)
+              знає клас.
+            </p>
+            <p>
+              Ось лічильник з минулого уроку, в якому вікно тепер створює сам
+              клас:
+            </p>
+            <pre
+              style="max-height: none"
+            ><code class="language-python">from tkinter import *
+
+def main():
+    app = Counter()
+    app.start_app()
+
+class Counter:
+    def __init__(self):
+        self.window = Tk()
+        self.window.geometry("250x180")
+        self.count = 0
+
+        self.label = Label(self.window, text="0", font=("Arial", 30))
+        self.label.pack(pady=20)
+
+        button = Button(self.window, text="+1", command=self.add_one)
+        button.pack()
+
+    def add_one(self):
+        self.count += 1
+        self.label.config(text=self.count)
+
+    def start_app(self):
+        self.window.mainloop()
+
+main()</code></pre>
+            <p>
+              <span class="accent-string">window</span> тепер пишемо як
+              <span class="accent-string">self.window</span>, бо вікно потрібне
+              не тільки в <span class="accent-string">__init__</span>, а й у
+              методі <span class="accent-string">start_app</span>.
+            </p>
+            <hr />
+            <h3 id="p1-7">Перевір себе</h3>
             <ol>
               <li>
                 Чи може <span class="accent-string">random.choice()</span> двічі
@@ -361,6 +407,11 @@ window.mainloop()</code></pre>
                 <span class="accent-string">lambda chosen=fruit:</span>?
               </li>
               <li>Як прибрати всі кнопки з рамки?</li>
+              <li>
+                Чому в класі пишемо
+                <span class="accent-string">self.window</span>, а не просто
+                <span class="accent-string">window</span>?
+              </li>
             </ol>
           </div>
         </div>
@@ -380,8 +431,9 @@ window.mainloop()</code></pre>
           <div class="lesson-content">
             <p>
               Минулого разу ми створили картки та вікно програми, а вдома ти
-              навчив(-ла) Flip перевертати картку. Сьогодні доробимо кнопку Next
-              і зробимо варіанти відповіді клікабельними.
+              навчив(-ла) Flip перевертати картку. Сьогодні доробимо кнопку
+              Next, зробимо варіанти відповіді клікабельними і наведемо лад у
+              main().
             </p>
             <details class="task">
               <summary><h4>Код після домашнього завдання</h4></summary>
@@ -635,6 +687,79 @@ main()</code></pre>
                 </details>
               </div>
             </details>
+
+            <details class="task" name="l28-p">
+              <summary><h4>Завдання 3: почисти main()</h4></summary>
+              <div>
+                <p>
+                  Зроби так, щоб <span class="accent-string">main()</span> лише
+                  керувала програмою: створювала картки, створювала застосунок і
+                  запускала його.
+                </p>
+                <ol>
+                  <li>
+                    Перенеси створення вікна (<span class="accent-string"
+                      >Tk()</span
+                    >, <span class="accent-string">title</span>,
+                    <span class="accent-string">geometry</span>) з
+                    <span class="accent-string">main()</span> на початок
+                    <span class="accent-string">__init__</span> класу
+                    <span class="accent-string">FlashcardApp</span>. Збережи
+                    вікно як <span class="accent-string">self.window</span>.
+                  </li>
+                  <li>
+                    Тепер <span class="accent-string">__init__</span> отримує
+                    лише <span class="accent-string">cards</span>. Усюди в ньому
+                    заміни <span class="accent-string">window</span> на
+                    <span class="accent-string">self.window</span>.
+                  </li>
+                  <li>
+                    Перенеси рядок
+                    <span class="accent-string"
+                      >window.eval("tk::PlaceWindow . center")</span
+                    >
+                    у самий кінець <span class="accent-string">__init__</span>,
+                    після створення віджетів.
+                  </li>
+                  <li>
+                    Створи метод <span class="accent-string">start_app</span>,
+                    який запускає
+                    <span class="accent-string">self.window.mainloop()</span>.
+                  </li>
+                  <li>
+                    У <span class="accent-string">main()</span> створи об'єкт
+                    <span class="accent-string">app = FlashcardApp(cards)</span>
+                    і виклич <span class="accent-string">app.start_app()</span>.
+                  </li>
+                </ol>
+                <p>
+                  <span class="bold">Результат:</span> програма працює так само,
+                  як і раніше, а в
+                  <span class="accent-string">main()</span> залишилися тільки
+                  картки та два рядки про застосунок.
+                </p>
+                <hr />
+                <details>
+                  <summary>💡 Підказка: як має виглядати main()</summary>
+                  <pre><code class="language-python">def main():
+    cards = [...]    # твої картки
+
+    app = FlashcardApp(cards)
+    app.start_app()</code></pre>
+                </details>
+                <details>
+                  <summary>
+                    💡 Підказка: NameError: name 'window' is not defined
+                  </summary>
+                  <p>
+                    Десь у
+                    <span class="accent-string">__init__</span> залишилося
+                    <span class="accent-string">window</span> без
+                    <span class="accent-string">self.</span>.
+                  </p>
+                </details>
+              </div>
+            </details>
           </div>
         </div>
       </section>
@@ -723,21 +848,21 @@ main()</code></pre>
               Нові тут лише три рядки з
               <span class="accent-string">bg_image</span> та
               <span class="accent-string">background</span>, решта вже є у
-              твоєму коді. Встав їх після
-              <span class="accent-string">window.geometry()</span>, перед
-              створенням <span class="accent-string">FlashcardApp</span>.
+              твоєму коді. Встав їх в
+              <span class="accent-string">__init__</span> класу
+              <span class="accent-string">FlashcardApp</span>, одразу після
+              <span class="accent-string">self.window.geometry()</span>, перед
+              створенням напису та кнопок.
             </p>
-            <pre><code class="language-python"># ці рядки мають бути в main()
+            <pre><code class="language-python"># ці рядки мають бути в __init__
 
-window = Tk()
-window.title("Flashcards")
-window.geometry("400x350")
+self.window.geometry("400x350")
 
-bg_image = PhotoImage(file="bg1.png")          # завантажуємо картинку з файлу
-background = Label(window, image=bg_image)     # напис із картинкою замість тексту
-background.place(x=0, y=0, relwidth=1, relheight=1)   # на все вікно
+self.bg_image = PhotoImage(file="bg1.png")          # завантажуємо картинку з файлу
+background = Label(self.window, image=self.bg_image)    # напис із картинкою замість тексту
+background.place(x=0, y=0, relwidth=1, relheight=1)     # на все вікно
 
-FlashcardApp(window, cards)    # віджети картки створюємо ПІСЛЯ фону</code></pre>
+# далі створюються напис і кнопки</code></pre>
 
             <ul>
               <li>
@@ -766,16 +891,17 @@ FlashcardApp(window, cards)    # віджети картки створюємо 
                 створено пізніше, лежить зверху.
               </li>
               <li>
-                Картинку треба тримати у змінній (тут
-                <span class="accent-string">bg_image</span>). Якщо змінна
-                зникне, Tkinter покаже порожній фон. А всередині класу пиши
-                <span class="accent-string">self.bg_image</span>.
+                Картинку треба зберігати в
+                <span class="accent-string">self.bg_image</span>. Звичайна
+                змінна зникне після завершення
+                <span class="accent-string">__init__</span>, і Tkinter покаже
+                порожній фон.
               </li>
             </ul>
 
             <!-- Task 2 -->
             <details class="task" name="l28-bg">
-              <summary><h4>Завдання 3: фон</h4></summary>
+              <summary><h4>Завдання 4: фон</h4></summary>
               <div>
                 <ol>
                   <li>
@@ -811,7 +937,7 @@ FlashcardApp(window, cards)    # віджети картки створюємо 
               <span class="accent-string">flashcards.py</span>.
             </p>
             <details class="task" name="l28-hw">
-              <summary><h4>Завдання 4: дві сторони картки</h4></summary>
+              <summary><h4>Завдання 5: дві сторони картки</h4></summary>
               <div>
                 <p>
                   Сторона із запитанням і сторона з відповіддю мають різні
@@ -836,7 +962,7 @@ FlashcardApp(window, cards)    # віджети картки створюємо 
             </details>
             <details class="task" name="l28-hw">
               <summary>
-                <h4>(⭐️ Не обовʼязково) Завдання 5: без повторів</h4>
+                <h4>(⭐️ Не обовʼязково) Завдання 6: без повторів</h4>
               </summary>
               <div>
                 <p>Next не повинен показувати ту саму картку двічі поспіль.</p>
