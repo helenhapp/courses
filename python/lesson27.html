@@ -1319,13 +1319,15 @@ main()</code></pre>
                     Програма має пам'ятати, що зараз на картці. В
                     <span class="accent-string">__init__</span> створи атрибут
                     <span class="accent-string">self.is_question = True</span>
-                    (True – значить зараз видно питання, False – видно відповідь).
+                    (True – значить зараз видно питання, False – видно
+                    відповідь).
                   </li>
                   <li>
                     У методі
-                    <span class="accent-string">flip_card</span> перевір: якщо
-                    на картці запитання, покажи відповідь, інакше покажи
-                    запитання.
+                    <span class="accent-string">flip_card</span> перевір
+                    <span class="accent-string">self.is_question</span>: якщо на
+                    картці запитання, то покажи натомість відповідь, інакше –
+                    покажи запитання.
                   </li>
                   <li>
                     Кожного разу, коли змінюєш текст, змінюй і значення
