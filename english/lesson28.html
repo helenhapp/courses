@@ -1,0 +1,1351 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Learning materials" />
+
+    <link rel="icon" type="image/svg+xml" href="../media/icons/carambola.svg" />
+
+    <title>English Lesson 28</title>
+
+    <script>
+      const savedTheme = localStorage.getItem("lms_theme") || "light";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+
+      const hljsThemeLink =
+        savedTheme === "dark"
+          ? "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
+          : "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css";
+
+      document.head.insertAdjacentHTML(
+        "beforeend",
+        `<link id="hljs-theme" rel="stylesheet" href="${hljsThemeLink}" />`,
+      );
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Tektur:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"
+    ></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css"
+    />
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"
+    ></script>
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/xml/xml.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/htmlmixed/htmlmixed.min.js"
+    ></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css"
+    />
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"
+    ></script>
+
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"
+    ></script>
+
+    <link rel="stylesheet" href="../style.css?v=15.0" />
+    <script src="../script.js?v=15.0" defer></script>
+
+    <style>
+      #l28-match {
+        max-width: 640px;
+      }
+      .match-nav,
+      .match-words {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .match-card {
+        border: 1px solid var(--brand7);
+        border-radius: 12px;
+        padding: 4px 20px 20px;
+        margin-top: 12px;
+      }
+      .match-card[hidden] {
+        display: none;
+      }
+      .match-text {
+        min-height: 3.2em;
+      }
+      .match-word,
+      .match-dot {
+        font: inherit;
+        color: inherit;
+        background: transparent;
+        border: 1px solid var(--brand7);
+        border-radius: 999px;
+        padding: 4px 14px;
+        cursor: pointer;
+      }
+      .match-dot {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+      }
+      .match-word[aria-pressed="true"],
+      .match-dot[aria-current="true"] {
+        background: var(--brand7);
+        color: #fff;
+      }
+      .match-card.wb-correct {
+        border-width: 3px;
+      }
+      .match-card.wb-wrong {
+        border: 3px solid tomato;
+      }
+      .wb-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .wb-actions p {
+        margin: 0;
+      }
+      details:not(.task) > summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      #l28-notebook {
+        min-height: 60vh;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- transition curtain -->
+    <div class="transition-curtain"></div>
+
+    <!-- top-bar -->
+    <div id="nav-container">
+      <nav class="top-bar">
+        <div class="logo-container">
+          <img
+            src="../media/icons/carambola.svg"
+            alt="Logo"
+            class="site-logo"
+          />
+        </div>
+
+        <div class="top-bar__controls">
+          <button
+            id="translator-toggle-btn"
+            class="top-bar-btn"
+            type="button"
+            title="Translator"
+            aria-expanded="false"
+          >
+            🌍 <span class="btn-label">Translator</span>
+          </button>
+
+          <button
+            id="notes-toggle-btn"
+            class="top-bar-btn"
+            type="button"
+            title="Lesson Notes"
+            aria-expanded="false"
+          >
+            📝 <span class="btn-label">Notes</span>
+          </button>
+
+          <label class="toggle-switch" aria-label="Theme switch">
+            <input type="checkbox" id="theme-checkbox" />
+            <span class="slider">
+              <span class="icon sun"
+                ><img src="../media/icons/stars.svg"
+              /></span>
+              <span class="icon moon"
+                ><img src="../media/icons/moon.svg"
+              /></span>
+            </span>
+          </label>
+          <button
+            id="dyslexia-mode-btn"
+            class="wide-toggle"
+            title="Dyslexia-friendly font"
+          >
+            Aa
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- 🌍 TRANSLATOR POP-UP -->
+    <div id="translator-popup" class="top-popup" hidden>
+      <div class="top-popup__header">
+        <h4>🌍 Translator</h4>
+        <button type="button" class="top-popup__close" aria-label="Close">
+          ✕
+        </button>
+      </div>
+
+      <div
+        class="translator-module"
+        data-source-lang="en"
+        data-target-lang="uk"
+      >
+        <div class="translator-lang-labels">
+          <span class="lang-source">English</span>
+          <button type="button" class="swap-lang-btn" title="Swap languages">
+            ⇄
+          </button>
+          <span class="lang-target">Ukrainian</span>
+        </div>
+
+        <div class="translator-inputs">
+          <input
+            type="text"
+            class="translator-input"
+            placeholder="Type a word..."
+          />
+          <button type="button" class="translate-btn">Translate</button>
+        </div>
+
+        <div class="translator-output" style="display: none"></div>
+      </div>
+    </div>
+
+    <!-- 📝 NOTES POP-UP -->
+    <div id="notes-popup" class="top-popup" hidden>
+      <div class="top-popup__header">
+        <h4>📝 Lesson Notes</h4>
+        <div class="top-popup__actions">
+          <span id="notes-status" class="notes-status">Saved</span>
+          <button type="button" class="top-popup__close" aria-label="Close">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <textarea
+        id="lesson-notes-textarea"
+        class="notes-textarea"
+        placeholder="Write your notes here... They are saved automatically."
+      ></textarea>
+    </div>
+
+    <!-- lesson header -->
+    <header>
+      <div class="title-container">
+        <h1 id="lesson-title">English: 28</h1>
+      </div>
+      <hr class="pretty-divider" />
+    </header>
+
+    <main>
+      <div class="tabs-nav">
+        <button class="tab-btn active" data-target="part-1">Vocabulary</button>
+        <button class="tab-btn" data-target="part-2">Grammar</button>
+        <button class="tab-btn" data-target="part-3">Notebook</button>
+      </div>
+
+      <!-- 🍀 PART 1 -->
+      <section id="part-1" class="lesson-wrapper tab-content active show">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/strawberry.svg"
+                class="star"
+                alt="strawberry"
+              /><span>Vocabulary</span>
+            </h2>
+          </div>
+
+          <div class="lesson-content">
+            <h3 id="p1-wordlist">1. Word list</h3>
+
+            <div class="tablecontainer" id="v-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Word</th>
+                    <th>Transcription</th>
+                    <th>Meaning</th>
+                    <th>Ukrainian</th>
+                    <th>Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="bold">in a rush</span></td>
+                    <td><span class="accent-string">/ɪn ə ˈrʌʃ/</span></td>
+                    <td>hurrying because you have little time</td>
+                    <td><span class="reveal" lang="uk">поспіхом</span></td>
+                    <td>
+                      <span class="italic"
+                        >I'm always in a rush on Mondays.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">snooze button</span></td>
+                    <td><span class="accent-string">/ˈsnuːz ˌbʌtn/</span></td>
+                    <td>the alarm button that gives you a few more minutes</td>
+                    <td>
+                      <span class="reveal" lang="uk"
+                        >кнопка відкладення будильника</span
+                      >
+                    </td>
+                    <td>
+                      <span class="italic"
+                        >He hit the snooze button twice.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">to feel rested</span></td>
+                    <td><span class="accent-string">/fiːl ˈrestɪd/</span></td>
+                    <td>to have energy after sleep or a break</td>
+                    <td>
+                      <span class="reveal" lang="uk"
+                        >почуватися відпочилим</span
+                      >
+                    </td>
+                    <td>
+                      <span class="italic"
+                        >I feel rested after the weekend.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">in advance</span></td>
+                    <td><span class="accent-string">/ɪn ədˈvɑːns/</span></td>
+                    <td>before the time when something is needed</td>
+                    <td><span class="reveal" lang="uk">заздалегідь</span></td>
+                    <td>
+                      <span class="italic">We made the salad in advance.</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">to skip</span></td>
+                    <td><span class="accent-string">/skɪp/</span></td>
+                    <td>not to do or have something</td>
+                    <td><span class="reveal" lang="uk">пропускати</span></td>
+                    <td><span class="italic">Try not to skip lunch.</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">to put (something) away</span></td>
+                    <td><span class="accent-string">/ˌpʊt əˈweɪ/</span></td>
+                    <td>to move something to the place where you keep it</td>
+                    <td>
+                      <span class="reveal" lang="uk">прибрати, відкласти</span>
+                    </td>
+                    <td>
+                      <span class="italic"
+                        >Put your headphones away, please.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">daylight</span></td>
+                    <td><span class="accent-string">/ˈdeɪlaɪt/</span></td>
+                    <td>the natural light of the day</td>
+                    <td><span class="reveal" lang="uk">денне світло</span></td>
+                    <td>
+                      <span class="italic"
+                        >The room gets a lot of daylight.</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">to stretch</span></td>
+                    <td><span class="accent-string">/stretʃ/</span></td>
+                    <td>to make your arms, legs or body long and straight</td>
+                    <td>
+                      <span class="reveal" lang="uk"
+                        >потягуватися, розтягуватися</span
+                      >
+                    </td>
+                    <td>
+                      <span class="italic">The cat woke up and stretched.</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">quiet</span></td>
+                    <td><span class="accent-string">/ˈkwaɪət/</span></td>
+                    <td>with little or no noise</td>
+                    <td>
+                      <span class="reveal" lang="uk">тихий, спокійний</span>
+                    </td>
+                    <td>
+                      <span class="italic">The library is very quiet.</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">decision</span></td>
+                    <td><span class="accent-string">/dɪˈsɪʒn/</span></td>
+                    <td>a choice that you make</td>
+                    <td><span class="reveal" lang="uk">рішення</span></td>
+                    <td>
+                      <span class="italic">It was an easy decision.</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <hr />
+
+            <h3 id="p1-vocab">2. Practice</h3>
+
+            <div id="l28-match">
+              <p class="task-description">
+                Choose <span class="bold">all</span> the words that fit each
+                situation and explain your choice. Some words fit more than one
+                situation.
+              </p>
+              <div class="match-nav">
+                <button
+                  type="button"
+                  class="match-dot"
+                  aria-label="Situation 1"
+                >
+                  1</button
+                ><button
+                  type="button"
+                  class="match-dot"
+                  aria-label="Situation 2"
+                >
+                  2</button
+                ><button
+                  type="button"
+                  class="match-dot"
+                  aria-label="Situation 3"
+                >
+                  3</button
+                ><button
+                  type="button"
+                  class="match-dot"
+                  aria-label="Situation 4"
+                >
+                  4</button
+                ><button
+                  type="button"
+                  class="match-dot"
+                  aria-label="Situation 5"
+                >
+                  5</button
+                ><button
+                  type="button"
+                  class="match-dot"
+                  aria-label="Situation 6"
+                >
+                  6
+                </button>
+              </div>
+              <div class="match-card" data-answer="snooze button|in a rush">
+                <p class="match-text">
+                  Nina's alarm rings at 7. She presses a button to get ten more
+                  minutes of sleep, then does it again. Now she has to run!
+                </p>
+                <div class="match-words">
+                  <button type="button" class="match-word" aria-pressed="false">
+                    daylight</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    in a rush</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    in advance</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    snooze button</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    quiet
+                  </button>
+                </div>
+              </div>
+              <div class="match-card" data-answer="in advance|decision" hidden>
+                <p class="match-text">
+                  On Sunday evening Leo makes a sandwich for Monday and chooses
+                  which T-shirt he is going to wear.
+                </p>
+                <div class="match-words">
+                  <button type="button" class="match-word" aria-pressed="false">
+                    decision</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    to skip</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    in advance</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    daylight</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    snooze button
+                  </button>
+                </div>
+              </div>
+              <div class="match-card" data-answer="to skip|in a rush" hidden>
+                <p class="match-text">
+                  Kate gets up very late. She runs out of the door without
+                  eating anything.
+                </p>
+                <div class="match-words">
+                  <button type="button" class="match-word" aria-pressed="false">
+                    quiet</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    in a rush</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    to stretch</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    to skip</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    in advance
+                  </button>
+                </div>
+              </div>
+              <div
+                class="match-card"
+                data-answer="to put (something) away|quiet"
+                hidden
+              >
+                <p class="match-text">
+                  At 9 p.m. Dan closes his laptop, leaves his phone in a drawer
+                  and reads in his silent bedroom.
+                </p>
+                <div class="match-words">
+                  <button type="button" class="match-word" aria-pressed="false">
+                    daylight</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    to put (something) away</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    in a rush</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    quiet</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    to skip
+                  </button>
+                </div>
+              </div>
+              <div class="match-card" data-answer="daylight|to stretch" hidden>
+                <p class="match-text">
+                  Right after waking up, Mia opens the curtains to let the sun
+                  in and reaches her arms up high.
+                </p>
+                <div class="match-words">
+                  <button type="button" class="match-word" aria-pressed="false">
+                    to put (something) away</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    to stretch</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    snooze button</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    daylight</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    decision
+                  </button>
+                </div>
+              </div>
+              <div
+                class="match-card"
+                data-answer="to feel rested|to stretch"
+                hidden
+              >
+                <p class="match-text">
+                  After nine hours of sleep, Sam wakes up full of energy. He
+                  does some arm and leg exercises before school.
+                </p>
+                <div class="match-words">
+                  <button type="button" class="match-word" aria-pressed="false">
+                    in a rush</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    to feel rested</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    to skip</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    to stretch</button
+                  ><button
+                    type="button"
+                    class="match-word"
+                    aria-pressed="false"
+                  >
+                    snooze button
+                  </button>
+                </div>
+              </div>
+              <div class="wb-actions">
+                <button
+                  type="button"
+                  class="sorting-reset-btn"
+                  id="match-check"
+                >
+                  ✅ Check
+                </button>
+                <button type="button" class="sorting-reset-btn" id="match-next">
+                  Next ➡️
+                </button>
+                <button
+                  type="button"
+                  class="sorting-reset-btn"
+                  id="match-reset"
+                >
+                  🔄 Reset
+                </button>
+                <p
+                  id="match-feedback"
+                  class="task-description"
+                  aria-live="polite"
+                ></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 🍁 PART 2 -->
+      <section id="part-2" class="lesson-wrapper tab-content">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/watermelon.svg"
+                class="star"
+                alt="watermelon"
+              /><span>Grammar</span>
+            </h2>
+          </div>
+
+          <div class="lesson-content">
+            <h3 id="g-block-1">1: First Conditional</h3>
+
+            <div class="callout2" id="g1-dialogue">
+              <p>
+                <span class="bold">Mum:</span> Tea or cocoa?<br />
+                <span class="bold">Ola:</span> Cocoa, please.
+                <span class="accent">If I drink</span> tea now,
+                <span class="accent">I won't sleep</span>.
+              </p>
+            </div>
+
+            <p>
+              Is Ola talking about now or later? Is it possible? Which verb form
+              comes after <em>if</em>?
+            </p>
+
+            <p>
+              Use the First Conditional for a
+              <span class="bold">real result in the future</span>.
+            </p>
+
+            <div class="tablecontainer" id="g1-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>If + Present Simple</th>
+                    <th>will / won't + verb</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="italic">If you read before bed,</span></td>
+                    <td><span class="italic">you will relax.</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="italic">If Tom plays games all night,</span>
+                    </td>
+                    <td><span class="italic">he won't sleep well.</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout3">
+              ✗ <span class="italic">If you will read, you will relax.</span> →
+              ✓ <span class="bold">If you read, you will relax.</span>
+            </div>
+
+            <!-- 🍕 Exercise 1 -->
+            <details class="task" name="l28" id="l28-ex1">
+              <summary><h4>Exercise 1</h4></summary>
+              <div>
+                <p>Choose, complete, correct and rewrite.</p>
+                <ol style="line-height: 2.2">
+                  <li>
+                    If you
+                    <select id="l28-1a" class="test-input" aria-label="Choose">
+                      <option value="">...</option>
+                      <option>go</option>
+                      <option>will go</option>
+                    </select>
+                    to bed earlier, you
+                    <select id="l28-1b" class="test-input" aria-label="Choose">
+                      <option value="">...</option>
+                      <option>feel</option>
+                      <option>will feel</option>
+                    </select>
+                    better.
+                  </li>
+                  <li>
+                    She
+                    <select id="l28-1c" class="test-input" aria-label="Choose">
+                      <option value="">...</option>
+                      <option>is</option>
+                      <option>will be</option>
+                    </select>
+                    tired tomorrow if she
+                    <select id="l28-1d" class="test-input" aria-label="Choose">
+                      <option value="">...</option>
+                      <option>watches</option>
+                      <option>will watch</option>
+                    </select>
+                    videos all night.
+                  </li>
+                  <li>
+                    If I
+                    <select id="l28-1e" class="test-input" aria-label="Choose">
+                      <option value="">...</option>
+                      <option>don't</option>
+                      <option>won't</option>
+                    </select>
+                    set an alarm, I will oversleep.
+                  </li>
+                  <li>
+                    Correct the mistake:
+                    <em
+                      >If he will leave his phone in the kitchen, he won't check
+                      it at night.</em
+                    ><br /><input
+                      type="text"
+                      id="l28-1f"
+                      class="test-input"
+                      style="width: 420px; max-width: 100%"
+                    />
+                  </li>
+                  <li>
+                    Rewrite:
+                    <em
+                      >Finish your homework early and you will have time to
+                      relax.</em
+                    ><br />If you
+                    <input
+                      type="text"
+                      id="l28-1g"
+                      class="test-input"
+                      style="width: 420px; max-width: 100%"
+                    />
+                  </li>
+                </ol>
+              </div>
+            </details>
+            <!--
+TEACHER KEY
+1. go, will feel  2. will be, watches  3. don't  4. If he leaves his phone in the kitchen, he won't check it at night.  5. If you finish your homework early, you will have time to relax.
+-->
+            <hr />
+
+            <h3 id="g-block-2">2: Imperatives</h3>
+
+            <p>
+              Use them for instructions and advice. The verb comes first,
+              without <em>you</em>.
+            </p>
+
+            <div class="tablecontainer" id="g2-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>(+) verb</th>
+                    <th>(−) don't + verb</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="italic">Open the window.</span></td>
+                    <td><span class="italic">Don't stay up too late.</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="italic">Try to relax.</span></td>
+                    <td><span class="italic">Don't forget your bag.</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 🍕 Exercise 2 -->
+            <details class="task" name="l28" id="l28-ex2">
+              <summary><h4>Exercise 2</h4></summary>
+              <div>
+                <p>Choose the correct option, then rewrite as imperatives.</p>
+                <ol style="line-height: 2.2">
+                  <li>
+                    <select id="l28-2a" class="test-input" aria-label="Choose">
+                      <option value="">...</option>
+                      <option>Turn</option>
+                      <option>Turning</option>
+                    </select>
+                    off the big light.
+                  </li>
+                  <li>
+                    <select id="l28-2b" class="test-input" aria-label="Choose">
+                      <option value="">...</option>
+                      <option>Not drink</option>
+                      <option>Don't drink</option>
+                    </select>
+                    coffee late in the evening.
+                  </li>
+                  <li>
+                    <select id="l28-2c" class="test-input" aria-label="Choose">
+                      <option value="">...</option>
+                      <option>Try</option>
+                      <option>To try</option>
+                    </select>
+                    to go to bed at the same time every day.
+                  </li>
+                  <li>
+                    You shouldn't use your laptop in bed.<br /><input
+                      type="text"
+                      id="l28-2d"
+                      class="test-input"
+                      style="width: 420px; max-width: 100%"
+                    />
+                  </li>
+                  <li>
+                    It's a good idea to air your room before you sleep.<br /><input
+                      type="text"
+                      id="l28-2e"
+                      class="test-input"
+                      style="width: 420px; max-width: 100%"
+                    />
+                  </li>
+                </ol>
+              </div>
+            </details>
+            <!--
+TEACHER KEY
+1. Turn  2. Don't drink  3. Try  4. Don't use your laptop in bed.  5. Air your room before you sleep.
+-->
+            <hr />
+
+            <h3 id="g-block-3">3: Purpose: to / so that</h3>
+
+            <p>
+              Both tell us <span class="bold">why</span> somebody does
+              something.
+            </p>
+
+            <div class="tablecontainer" id="g3-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Form</th>
+                    <th>Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="bold">to</span> + verb</td>
+                    <td>
+                      <span class="italic">I have a shower to relax.</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="bold">so that</span> + subject + verb</td>
+                    <td>
+                      <span class="italic"
+                        >I turn my phone off so that nobody wakes me.</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout3">
+              ✗ <span class="italic">I read for relax.</span> → ✓
+              <span class="bold">I read to relax.</span>
+            </div>
+
+            <!-- 🍕 Exercise 3 -->
+            <details class="task" name="l28" id="l28-ex3">
+              <summary><h4>Exercise 3</h4></summary>
+              <div>
+                <p>Choose, join and complete.</p>
+                <ol style="line-height: 2.2">
+                  <li>
+                    I read before bed
+                    <select id="l28-3a" class="test-input" aria-label="Choose">
+                      <option value="">...</option>
+                      <option>to relax</option>
+                      <option>for relax</option></select
+                    >.
+                  </li>
+                  <li>
+                    He closes the curtains
+                    <select id="l28-3b" class="test-input" aria-label="Choose">
+                      <option value="">...</option>
+                      <option>so that</option>
+                      <option>to</option>
+                    </select>
+                    the street light doesn't wake him.
+                  </li>
+                  <li>
+                    She writes a list
+                    <select id="l28-3c" class="test-input" aria-label="Choose">
+                      <option value="">...</option>
+                      <option>to</option>
+                      <option>so that</option>
+                    </select>
+                    remember her tasks.
+                  </li>
+                  <li>
+                    Join with <em>so that</em>:
+                    <em
+                      >I charge my phone in the evening. I want it to be ready
+                      in the morning.</em
+                    ><br /><input
+                      type="text"
+                      id="l28-3d"
+                      class="test-input"
+                      style="width: 420px; max-width: 100%"
+                    />
+                  </li>
+                  <li>
+                    Use <b>THAT</b> (2–5 words):
+                    <em
+                      >Max packs his bag at night because he doesn't want to
+                      hurry.</em
+                    ><br />Max packs his bag at night
+                    <input
+                      type="text"
+                      id="l28-3e"
+                      class="test-input"
+                      style="width: 220px; max-width: 100%"
+                    />
+                    have to hurry.
+                  </li>
+                </ol>
+              </div>
+            </details>
+            <!--
+TEACHER KEY
+1. to relax  2. so that  3. to  4. I charge my phone in the evening so that it is / will be ready in the morning.  5. so that he doesn't / so that he won't
+-->
+            <hr />
+
+            <h3 id="g-mix">4: Mixed practice (extra)</h3>
+
+            <!-- 🍕 Exercise 4 -->
+            <details class="task" name="l28" id="l28-mix">
+              <summary><h4>Exercise 4</h4></summary>
+              <div>
+                <ol style="line-height: 2.2">
+                  <li>
+                    (not / take)
+                    <input
+                      type="text"
+                      id="l28-m1"
+                      class="test-input"
+                      style="width: 150px; max-width: 100%"
+                    />
+                    your phone to bed.
+                  </li>
+                  <li>
+                    If you (drink)
+                    <input
+                      type="text"
+                      id="l28-m2a"
+                      class="test-input"
+                      style="width: 150px; max-width: 100%"
+                    />
+                    cola at night, you (not / fall)
+                    <input
+                      type="text"
+                      id="l28-m2b"
+                      class="test-input"
+                      style="width: 150px; max-width: 100%"
+                    />
+                    asleep easily.
+                  </li>
+                  <li>
+                    Get your clothes ready tonight
+                    <input
+                      type="text"
+                      id="l28-m3"
+                      class="test-input"
+                      style="width: 110px; max-width: 100%"
+                    />
+                    save time tomorrow.
+                  </li>
+                  <li>
+                    She sets two alarms
+                    <input
+                      type="text"
+                      id="l28-m4"
+                      class="test-input"
+                      style="width: 130px; max-width: 100%"
+                    />
+                    she doesn't oversleep.
+                  </li>
+                  <li>
+                    Correct the mistake:
+                    <em>To go to bed now, or you'll be tired.</em><br /><input
+                      type="text"
+                      id="l28-m5"
+                      class="test-input"
+                      style="width: 420px; max-width: 100%"
+                    />
+                  </li>
+                  <li>
+                    If he (not / hurry)
+                    <input
+                      type="text"
+                      id="l28-m6a"
+                      class="test-input"
+                      style="width: 150px; max-width: 100%"
+                    />, he (miss)
+                    <input
+                      type="text"
+                      id="l28-m6b"
+                      class="test-input"
+                      style="width: 150px; max-width: 100%"
+                    />
+                    the bus.
+                  </li>
+                  <li>
+                    Ask a question about the part in bold:
+                    <em>She drinks water <b>when she wakes up</b>.</em
+                    ><br /><input
+                      type="text"
+                      id="l28-m7"
+                      class="test-input"
+                      style="width: 420px; max-width: 100%"
+                    />
+                  </li>
+                  <li>
+                    Join with <em>so that</em>:
+                    <em
+                      >I leave my keys by the door. I don't want to forget
+                      them.</em
+                    ><br /><input
+                      type="text"
+                      id="l28-m8"
+                      class="test-input"
+                      style="width: 420px; max-width: 100%"
+                    />
+                  </li>
+                </ol>
+              </div>
+            </details>
+            <!--
+TEACHER KEY
+1. Don't take  2. drink, won't fall  3. to  4. so that  5. Go to bed now, or you'll be tired.  6. doesn't hurry, will miss  7. When does she drink water?  8. I leave my keys by the door so that I don't forget them.
+-->
+          </div>
+        </div>
+      </section>
+
+      <!-- 🎄 PART 3 -->
+      <section id="part-3" class="lesson-wrapper tab-content">
+        <div class="lesson-block">
+          <div class="lesson-header">
+            <h2>
+              <img
+                src="../media/icons/orange.svg"
+                class="star"
+                alt="orange"
+              /><span>Notebook</span>
+            </h2>
+          </div>
+
+          <div class="lesson-content">
+            <p class="task-description">
+              Write new words, phrases and ideas here. Everything is saved
+              automatically.
+            </p>
+
+            <textarea
+              id="l28-notebook"
+              class="test-textarea"
+              placeholder="My notes..."
+            ></textarea>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>🌷 🍓 🌿 Made by Olena Hapchyna 🌿 🍓 🌷</p>
+
+      <div class="footer-credits">
+        <span
+          >Fruit icons by
+          <a
+            href="https://www.svgrepo.com/collection/fruits-vectors/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >An Nguyen</a
+          ></span
+        >
+        |
+        <a href="../credits.html" target="_blank">Credits &amp; Licenses</a>
+      </div>
+    </footer>
+
+    <button
+      id="scrollToTopBtn"
+      class="scroll-to-top"
+      aria-label="Scroll to top"
+    >
+      <img src="../media/icons/apple.svg" />
+    </button>
+
+    <dialog id="clear-confirm-dialog" class="custom-dialog">
+      <div class="dialog-content">
+        <h3>⚠️ Attention!</h3>
+        <p>Do you really want to delete ALL your answers and start over?</p>
+        <div class="dialog-actions">
+          <button type="button" id="dialog-cancel-btn">No</button>
+          <button type="button" id="dialog-confirm-btn">Yes, delete</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      document.querySelectorAll(".gloss").forEach(function (el) {
+        var pill = document.createElement("span");
+        pill.className = "tr-pill";
+        pill.textContent = el.getAttribute("data-tr");
+        el.insertAdjacentElement("afterend", pill);
+        function toggle() {
+          pill.classList.toggle("show");
+        }
+        el.addEventListener("click", toggle);
+        el.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+      });
+
+      document.addEventListener("click", (event) => {
+        const word = event.target.closest(".reveal");
+        if (word) {
+          word.classList.toggle("revealed");
+        }
+      });
+    </script>
+    <script>
+      (function () {
+        var root = document.getElementById("l28-match");
+        var key = "lms_match4_" + location.pathname;
+        var all = function (q) {
+          return [].slice.call(root.querySelectorAll(q));
+        };
+        var btns = all(".match-word"),
+          cards = all(".match-card"),
+          dots = all(".match-dot");
+        var fb = document.getElementById("match-feedback");
+        var current = 0;
+        function pressed(b) {
+          return b.getAttribute("aria-pressed") === "true";
+        }
+        function clear() {
+          cards.forEach(function (c) {
+            c.classList.remove("wb-correct", "wb-wrong");
+          });
+          fb.textContent = "";
+        }
+        function save() {
+          try {
+            localStorage.setItem(key, JSON.stringify(btns.map(pressed)));
+          } catch (e) {}
+        }
+        function show(n) {
+          current = n;
+          clear();
+          cards.forEach(function (c, i) {
+            c.hidden = i !== n;
+          });
+          dots.forEach(function (d, i) {
+            d.setAttribute("aria-current", String(i === n));
+          });
+        }
+        try {
+          var saved = JSON.parse(localStorage.getItem(key) || "[]");
+          btns.forEach(function (b, i) {
+            if (saved[i]) b.setAttribute("aria-pressed", "true");
+          });
+        } catch (e) {}
+        btns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            b.setAttribute("aria-pressed", String(!pressed(b)));
+            clear();
+            save();
+          });
+        });
+        dots.forEach(function (d, i) {
+          d.addEventListener("click", function () {
+            show(i);
+          });
+        });
+        document
+          .getElementById("match-next")
+          .addEventListener("click", function () {
+            show((current + 1) % cards.length);
+          });
+        document
+          .getElementById("match-check")
+          .addEventListener("click", function () {
+            clear();
+            var card = cards[current];
+            var got = [].slice
+              .call(card.querySelectorAll(".match-word"))
+              .filter(pressed)
+              .map(function (b) {
+                return b.textContent.trim();
+              })
+              .sort()
+              .join("|");
+            var good = got === card.dataset.answer.split("|").sort().join("|");
+            card.classList.add(good ? "wb-correct" : "wb-wrong");
+            fb.textContent = good ? "🎉 Correct!" : "Not quite. Try again.";
+          });
+        document
+          .getElementById("match-reset")
+          .addEventListener("click", function () {
+            btns.forEach(function (b) {
+              b.setAttribute("aria-pressed", "false");
+            });
+            save();
+            show(0);
+          });
+        show(0);
+      })();
+    </script>
+  </body>
+</html>
