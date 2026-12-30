@@ -1,0 +1,111 @@
+.nb-note {
+  background: var(--panel);
+  /* same look as .test-textarea */
+  border: 2px dashed var(--accent);
+  border-radius: 6px;
+  margin-bottom: 24px;
+}
+.nb-note:focus-within {
+  border-style: solid;
+  border-color: var(--brand4);
+}
+.nb-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  border-bottom: 2px dashed var(--accent);
+}
+.nb-note:focus-within .nb-head {
+  border-bottom: 2px solid var(--brand4);
+}
+.nb-title {
+  flex: 1;
+  min-width: 0;
+  font:
+    500 18px "Tektur",
+    sans-serif;
+  color: var(--title);
+  background: transparent;
+  border: 0;
+  padding: 4px 6px;
+  outline: none;
+}
+.nb-title::placeholder {
+  color: var(--text-soft);
+  opacity: 0.5;
+}
+/* tools appear only while you are working in the note */
+.nb-tools {
+  display: flex;
+  gap: 2px;
+  visibility: hidden;
+}
+.nb-note:focus-within .nb-tools {
+  visibility: visible;
+}
+.nb-btn {
+  min-width: 32px;
+  padding: 4px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--text-soft);
+}
+.nb-actions .nb-add {
+  padding: 8px 16px;
+  border: 2px solid var(--accent);
+  background: var(--panel-alt);
+  color: var(--text-main);
+  font-weight: 600;
+  box-shadow: var(--btn-shadow);
+}
+.nb-actions .nb-add:hover {
+  background: var(--hover-bg);
+}
+.nb-editor {
+  min-height: 130px;
+  padding: 12px 14px 14px;
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  outline: none;
+}
+.nb-editor:empty::before {
+  content: attr(data-placeholder);
+  color: var(--text-soft);
+  opacity: 0.6;
+}
+.nb-editor ul,
+.nb-editor ol {
+  margin: 0; /* the site's list margins made the text jump */
+  padding-left: 22px;
+  line-height: inherit;
+}
+.nb-editor [style*="background-color: rgb(255, 232, 138)"] {
+  color: #222;
+}
+.nb-note button:focus-visible,
+.nb-actions button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.nb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.nb-status {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+.dialog-actions .nb-danger {
+  background: transparent;
+  color: tomato;
+  border-color: tomato;
+}
+.dialog-actions .nb-danger:hover {
+  background: tomato;
+  color: #fff;
+}
