@@ -180,116 +180,38 @@
       <section id="part-1" class="lesson-wrapper tab-content active show">
         <div class="lesson-block">
           <div class="lesson-content">
-            <h3 id="p1-intro">Intro</h3>
+            <h3>Повторення</h3>
 
             <p>
-              Це код, який у нас вийшов після минулого уроку та домашнього
-              завдання. Звір зі своїм
-              <span class="accent-string">flashcards.py</span>.
+              Сьогодні далі працюємо над проєктом з минулого уроку. Для початку
+              пригадаємо, як працює код, який вже написаний – класи
+              <span class="accent-string">Card</span>,
+              <span class="accent-string">ChoiceCard</span> та
+              <span class="accent-string">FlashcardApp</span>.
             </p>
 
-            <p>
-              У кожному блоці спочатку <span class="bold">передбач</span>, що
-              станеться, і поясни чому. Перевіряти запуском будемо після
-              відповіді.
-            </p>
-
-            <p>Програма складається з чотирьох частин:</p>
-
-            <div class="tablecontainer">
-              <table>
-                <tr>
-                  <th>Частина</th>
-                  <th>За що відповідає</th>
-                </tr>
-                <tr>
-                  <td><span class="accent-string">Card</span></td>
-                  <td>звичайна картка: запитання та відповідь</td>
-                </tr>
-                <tr>
-                  <td><span class="accent-string">ChoiceCard</span></td>
-                  <td>картка з варіантами відповіді</td>
-                </tr>
-                <tr>
-                  <td><span class="accent-string">FlashcardApp</span></td>
-                  <td>віджети та те, що відбувається після натискань</td>
-                </tr>
-                <tr>
-                  <td><span class="accent-string">main()</span></td>
-                  <td>створює картки та вікно і запускає програму</td>
-                </tr>
-              </table>
+            <div class="image-gallery3">
+              <img
+                src="./images/lesson27/27-1-1.png"
+                alt="готова програма, на картці запитання, під нею кнопки Flip і Next"
+                style="max-width: 100%; height: 200px"
+              />
+              <img
+                src="./images/lesson27/27-1-2.png"
+                alt="готова програма, на картці запитання, під нею кнопки Flip і Next"
+                style="max-width: 100%; height: 200px"
+              />
             </div>
 
-            <hr />
+            <details id="p1-code">
+              <summary>Повний код програми</summary>
 
-            <h3 id="r1">1. Картки</h3>
-
-            <pre
-              style="max-height: none"
-            ><code class="language-python">class Card:
-    def __init__(self, question, answer):
-        self.question = question
-        self.answer = answer
-
-    def get_question(self):
-        return self.question
-
-    def get_answer(self):
-        return self.answer
-
-
-class ChoiceCard(Card):
-    def __init__(self, question, answer, options):
-        super().__init__(question, answer)
-        self.options = options
-
-    def get_question(self):
-        return self.question + "\n\n" + "   ".join(self.options)</code></pre>
-
-            <p>Що виведе цей код?</p>
-
-            <pre
-              style="max-height: none"
-            ><code class="language-python">card = ChoiceCard("2 + 2 = ?", "4", ["3", "4", "5"])
-
-print(card.get_answer())
-print(card.get_question())</code></pre>
-
-            <ol>
-              <li>Запиши або назви результат обох рядків.</li>
-              <li>
-                У <span class="accent-string">ChoiceCard</span> є два методи
-                <span class="accent-string">get_...</span>: один написаний, а
-                другий ні. Звідки береться кожен?
-              </li>
-              <li>
-                Прибираємо рядок із
-                <span class="accent-string">super().__init__</span>. На якому
-                рядку прикладу виникне помилка і чому саме там?
-              </li>
-            </ol>
-
-            <!--
-TEACHER KEY
-1. 4
-   2 + 2 = ?
-   (порожній рядок)
-   3   4   5
-2. get_answer успадкований від Card; get_question перевизначений у ChoiceCard.
-3. На print(card.get_answer()): AttributeError, немає атрибута answer.
-   Створення картки проходить без помилки, бо options зберігається,
-   а question та answer ніхто не створив.
--->
-
-            <hr />
-
-            <h3 id="r2">2. Запуск і вікно</h3>
-
-            <pre
-              style="max-height: none"
-            ><code class="language-python">from tkinter import *
+              <div>
+                <pre
+                  style="max-height: none"
+                ><code class="language-python">from tkinter import *
 import random
+
 
 def main():
     cards = [
@@ -307,13 +229,29 @@ def main():
     window.eval("tk::PlaceWindow . center")
     window.mainloop()
 
-# класи Card, ChoiceCard, FlashcardApp
 
-main()</code></pre>
+class Card:
+    def __init__(self, question, answer):
+        self.question = question
+        self.answer = answer
 
-            <pre
-              style="max-height: none"
-            ><code class="language-python">class FlashcardApp:
+    def get_question(self):
+        return self.question
+
+    def get_answer(self):
+        return self.answer
+
+
+class ChoiceCard(Card):
+    def __init__(self, question, answer, options):
+        super().__init__(question, answer)
+        self.options = options
+
+    def get_question(self):
+        return self.question + "\n\n" + "   ".join(self.options)
+
+
+class FlashcardApp:
     def __init__(self, window, cards):
         self.cards = cards
         self.current_card = cards[0]
@@ -332,48 +270,18 @@ main()</code></pre>
             relief="solid",
             borderwidth=3,
         )
-        self.card_label.pack(pady=20)</code></pre>
+        self.card_label.pack(pady=20)
 
-            <ol>
-              <li>
-                <span class="accent-string">main()</span> використовує класи,
-                які написані нижче за неї. Чому це не викликає помилки?
-              </li>
-              <li>
-                Хочемо, щоб першою відкривалася картка з варіантами. Назви два
-                різні способи це зробити.
-              </li>
-              <li>
-                Чому <span class="accent-string">self.card_label</span> пишемо з
-                <span class="accent-string">self</span>?
-              </li>
-              <li>
-                <span class="accent-string">width=25</span> менше, ніж
-                <span class="accent-string">wraplength=320</span>. Як таке може
-                бути, якщо обидва задають ширину?
-              </li>
-            </ol>
-
-            <!--
-TEACHER KEY
-1. main() викликається в останньому рядку, коли всі класи вже прочитані.
-2. Поставити ChoiceCard першою в списку cards або написати cards[2]
-   замість cards[0].
-3. Напис потрібен в інших методах (flip_card).
-4. Різні одиниці: width у символах, wraplength у пікселях.
--->
-
-            <hr />
-
-            <h3 id="r3">3. Кнопки та переворот</h3>
-
-            <pre
-              style="max-height: none"
-            ><code class="language-python">        # продовження __init__
         row = Frame(window)
         row.pack(pady=10)
 
-        flip = Button(row, text="Flip", font=("Arial", 12), width=8, command=self.flip_card)
+        flip = Button(
+            row,
+            text="Flip",
+            font=("Arial", 12),
+            width=8,
+            command=self.flip_card,
+        )
         flip.pack(side=LEFT, padx=5)
 
         next_button = Button(row, text="Next", font=("Arial", 12), width=8)
@@ -385,712 +293,406 @@ TEACHER KEY
             self.is_question = False
         else:
             self.card_label.config(text=self.current_card.get_question())
-            self.is_question = True</code></pre>
+            self.is_question = True
 
-            <p>
-              <span class="bold">А. Простеж за програмою.</span> Flip натискають
-              тричі. Заповни таблицю.
-            </p>
 
-            <div class="tablecontainer">
-              <table>
-                <tr>
-                  <th>Натискання</th>
-                  <th>Що на картці</th>
-                  <th><span class="accent-string">self.is_question</span></th>
-                </tr>
-                <tr>
-                  <td>ще не натискали</td>
-                  <td>
-                    <input
-                      type="text"
-                      class="test-input"
-                      style="width: 100%; margin: 0"
-                      autocomplete="off"
-                      aria-label="Що на картці, до натискань"
-                    />
-                  </td>
-                  <td>
-                    <input
-                      type="text"
-                      class="test-input"
-                      style="width: 100%; margin: 0"
-                      autocomplete="off"
-                      aria-label="is_question, до натискань"
-                    />
-                  </td>
-                </tr>
-                <tr>
-                  <td>1</td>
-                  <td>
-                    <input
-                      type="text"
-                      class="test-input"
-                      style="width: 100%; margin: 0"
-                      autocomplete="off"
-                      aria-label="Що на картці, натискання 1"
-                    />
-                  </td>
-                  <td>
-                    <input
-                      type="text"
-                      class="test-input"
-                      style="width: 100%; margin: 0"
-                      autocomplete="off"
-                      aria-label="is_question, натискання 1"
-                    />
-                  </td>
-                </tr>
-                <tr>
-                  <td>2</td>
-                  <td>
-                    <input
-                      type="text"
-                      class="test-input"
-                      style="width: 100%; margin: 0"
-                      autocomplete="off"
-                      aria-label="Що на картці, натискання 2"
-                    />
-                  </td>
-                  <td>
-                    <input
-                      type="text"
-                      class="test-input"
-                      style="width: 100%; margin: 0"
-                      autocomplete="off"
-                      aria-label="is_question, натискання 2"
-                    />
-                  </td>
-                </tr>
-                <tr>
-                  <td>3</td>
-                  <td>
-                    <input
-                      type="text"
-                      class="test-input"
-                      style="width: 100%; margin: 0"
-                      autocomplete="off"
-                      aria-label="Що на картці, натискання 3"
-                    />
-                  </td>
-                  <td>
-                    <input
-                      type="text"
-                      class="test-input"
-                      style="width: 100%; margin: 0"
-                      autocomplete="off"
-                      aria-label="is_question, натискання 3"
-                    />
-                  </td>
-                </tr>
-              </table>
-            </div>
-
-            <!--
-TEACHER KEY
-0: запитання, True
-1: відповідь, False
-2: запитання, True
-3: відповідь, False
--->
-
-            <p>
-              <span class="bold">Б. Знайди помилку.</span> Що побачить
-              користувач, якщо метод написати так?
-            </p>
-
-            <pre
-              style="max-height: none"
-            ><code class="language-python">def flip_card(self):
-    if self.is_question:
-        self.card_label.config(text=self.current_card.get_answer())
-    else:
-        self.card_label.config(text=self.current_card.get_question())</code></pre>
-
-            <!--
-TEACHER KEY
-Перше натискання покаже відповідь, далі нічого не змінюється:
-is_question завжди True, тому гілка else ніколи не виконується.
--->
-
-            <p>
-              <span class="bold">В. Передбач.</span> Що зміниться, якщо написати
-              <span class="accent-string">command=self.flip_card()</span> з
-              дужками?
-            </p>
-
-            <!--
-TEACHER KEY
-Метод виконається один раз під час створення кнопки: програма відкриється
-вже з відповіддю. Метод повертає None, тому кнопка Flip нічого не робитиме.
--->
-
-            <p>
-              <span class="bold">Г. Сплануй.</span> Кнопка Next поки нічого не
-              робить. Опиши словами, по кроках, що має відбуватися після
-              натискання. Які атрибути треба змінити?
-            </p>
-
-            <!--
-TEACHER KEY
-Вибрати випадкову картку з self.cards, зберегти в self.current_card,
-показати її запитання, встановити self.is_question = True.
-Кнопці додати command. Це Завдання 1 з наступної вкладки.
--->
+main()</code></pre>
+              </div>
+            </details>
           </div>
         </div>
       </section>
 
-      <!-- 🍊 Part 2 -->
+      <!-- 🐍 Part 2 -->
       <section id="part-2" class="lesson-wrapper tab-content">
         <div class="lesson-block">
           <div class="lesson-content">
-            <h3 id="t-random">1. Кнопка Next: випадкова картка</h3>
+            <h3 id="p2-1">1. Перемішуємо колоду</h3>
 
             <p>
-              <span class="accent-string">random.choice()</span> повертає один
-              випадковий елемент списку і не змінює сам список.
+              Уяви колоду з паперовими картками, яку перемішують, а тоді беруть
+              по одній картці зверху. Так порядок карток виходить щоразу інший,
+              а одна картка двічі підряд не повторюються. Щоб відтворити це у
+              нашій програмі, цього потрібні три інструменти.
+            </p>
+
+            <h4>🧩 Копія списку: list()</h4>
+
+            <p>
+              <span class="accent-string">list(старий_список)</span> створює
+              новий список з тими самими елементами. Зміни в копії не чіпають
+              оригінал.
+            </p>
+
+            <pre
+              style="max-height: none"
+            ><code class="language-python">songs = ["Believer", "Yellow", "Halo"]
+queue = list(songs)
+queue.remove("Yellow")
+
+print(queue)
+print(songs)</code></pre>
+
+            <pre
+              style="max-height: none"
+            ><code class="nocopy">['Believer', 'Halo']
+['Believer', 'Yellow', 'Halo']</code></pre>
+
+            <h4>🧩 Перемішування: random.shuffle()</h4>
+
+            <p>
+              <span class="accent-string">shuffle()</span> змінює порядок у
+              самому списку і нічого не повертає. Тому результат не треба нікуди
+              записувати.
             </p>
 
             <pre
               style="max-height: none"
             ><code class="language-python">import random
 
-colors = ["red", "green", "blue"]
-first = random.choice(colors)
-second = random.choice(colors)
+numbers = [1, 2, 3, 4, 5]
+random.shuffle(numbers)
+print(numbers)   # щоразу інший порядок</code></pre>
 
-print(first, second)
-print(len(colors))</code></pre>
+            <h4>🧩 Взяти і прибрати: pop()</h4>
 
-            <p><span class="bold">Передбач до запуску:</span></p>
-            <ol>
-              <li>
-                Чи може перший
-                <span class="accent-string">print()</span> вивести
-                <span class="accent-string">blue blue</span>? Чому?
-              </li>
-              <li>Що виведе другий?</li>
-            </ol>
+            <p>
+              <span class="accent-string">pop()</span> забирає останній елемент
+              зі списку і повертає його, тому його варто зберегти у змінну.
+            </p>
 
-            <!--
-TEACHER KEY
-1. Так: choice не видаляє елемент, тому кожен вибір відбувається з усіх трьох.
-2. 3
--->
+            <pre
+              style="max-height: none"
+            ><code class="language-python">plates = ["blue", "white", "green"]
+plate = plates.pop()
 
-            <!-- 📚 Exercise 1 -->
+print(plate)    # green
+print(plates)   # ['blue', 'white']</code></pre>
+
+            <!-- Task 1 -->
             <details class="task" name="l28-a">
-              <summary><h4>Завдання 1: метод next_card</h4></summary>
+              <summary><h4>Завдання 1: метод start_deck</h4></summary>
               <div>
                 <ol>
                   <li>
-                    Імпортуй модуль <span class="accent-string">random</span>.
+                    Створи метод <span class="accent-string">start_deck</span>:
+                    він кладе в
+                    <span class="accent-string">self.remaining</span> копію
+                    <span class="accent-string">self.cards</span> і перемішує
+                    її.
                   </li>
                   <li>
-                    Створи в
-                    <span class="accent-string">FlashcardApp</span> метод
-                    <span class="accent-string">next_card</span>: він вибирає
-                    випадкову картку, зберігає її в
-                    <span class="accent-string">self.current_card</span> і
-                    показує запитання.
+                    Виклич
+                    <span class="accent-string">self.start_deck()</span> у
+                    самому кінці <span class="accent-string">__init__</span>.
                   </li>
                   <li>
-                    Подумай, який ще атрибут треба оновити, щоб
-                    <span class="bold">Flip</span> працював правильно.
-                  </li>
-                  <li>
-                    Підключи метод до кнопки <span class="bold">Next</span>.
+                    Тимчасово додай у метод
+                    <span class="accent-string">print(len(self.remaining))</span
+                    >.
                   </li>
                 </ol>
                 <p>
-                  <span class="bold">Перевір:</span> натисни Flip, потім Next,
-                  потім знову Flip. Має з’явитися відповідь на нову картку з
-                  першого ж натискання.
+                  <span class="bold">Перевір:</span> після запуску в консолі є
+                  3.
                 </p>
                 <hr />
                 <details>
-                  <summary>💡 Підказка: звідки брати картку</summary>
+                  <summary>💡 Підказка: AttributeError</summary>
                   <p>
-                    Усі картки зберігаються в
-                    <span class="accent-string">self.cards</span>.
+                    Перевір, чи є <span class="accent-string">self.</span> перед
+                    назвою і чи виклик стоїть після
+                    <span class="accent-string">self.cards = cards</span>.
                   </p>
                 </details>
+              </div>
+            </details>
+
+            <!-- Task 2 -->
+            <details class="task" name="l28-a">
+              <summary><h4>Завдання 2: кнопка Next</h4></summary>
+              <div>
+                <ol>
+                  <li>
+                    Створи метод <span class="accent-string">next_card</span>:
+                    забери картку з
+                    <span class="accent-string">self.remaining</span> у
+                    <span class="accent-string">self.current_card</span> і
+                    покажи її запитання.
+                  </li>
+                  <li>
+                    Подумай, який ще атрибут треба оновити, щоб Flip працював
+                    правильно.
+                  </li>
+                  <li>
+                    Підключи метод до кнопки Next. У кінці
+                    <span class="accent-string">start_deck</span> заміни
+                    <span class="accent-string">print</span> на
+                    <span class="accent-string">self.next_card()</span>.
+                  </li>
+                </ol>
+                <p>
+                  <span class="bold">Перевір:</span> натисни Flip, Next, Flip:
+                  має бути відповідь уже на нову картку. Тоді натискай Next,
+                  доки не зʼявиться помилка.
+                </p>
+                <hr />
                 <details>
                   <summary>
                     💡 Підказка: Flip після Next поводиться дивно
                   </summary>
                   <p>
-                    Нова картка завжди починається із запитання. Яке значення
-                    тоді має бути в
-                    <span class="accent-string">self.is_question</span>?
+                    Нова картка завжди починається із запитання. Яким тоді має
+                    бути <span class="accent-string">self.is_question</span>?
                   </p>
                 </details>
               </div>
             </details>
-
-            <!-- 📚 Exercise 2 -->
-            <details class="task" name="l28-a">
-              <summary>
-                <h4>(⭐️ Не обовʼязково) Завдання 2: без повторів</h4>
-              </summary>
-              <div>
-                <ol>
-                  <li>
-                    Зроби так, щоб Next не показував ту саму картку двічі
-                    поспіль.
-                  </li>
-                  <li>
-                    Поясни: що станеться з твоїм кодом, якщо в списку лише одна
-                    картка?
-                  </li>
-                </ol>
-                <p>
-                  <span class="bold">Результат:</span> після кожного натискання
-                  Next з’являється інша картка.
-                </p>
-                <hr />
-                <details>
-                  <summary>💡 Підказка: ідея</summary>
-                  <p>
-                    Вибирай картку ще раз, поки вона така сама, як поточна. Тут
-                    допоможе цикл <span class="accent-string">while</span>.
-                  </p>
-                </details>
-              </div>
-            </details>
-
-            <!--
-TEACHER KEY
-2. З однією карткою цикл while ніколи не завершиться, і вікно "зависне".
--->
 
             <hr />
 
-            <h3 id="t-main">2. Коротка main(): вікно переїжджає в клас</h3>
+            <h3 id="p2-2">2. Коли картки закінчилися</h3>
 
             <p>
-              Зараз <span class="accent-string">main()</span> і створює картки,
-              і налаштовує вікно. Краще розділити відповідальність:
-              <span class="accent-string">main()</span> вирішує,
-              <span class="bold">що</span> запустити, а клас знає,
-              <span class="bold">як</span> влаштований застосунок.
+              Якщо викликати <span class="accent-string">pop()</span> для
+              порожнього списку, програма покаже помилку
+              <span class="accent-string">IndexError: pop from empty list</span
+              >. Тому спочатку треба перевірити, чи щось залишилося.
+            </p>
+
+            <p>
+              Порожній список в умові вважається
+              <span class="accent-string">False</span>. А
+              <span class="accent-string">return</span> одразу завершує метод:
+              рядки після нього не виконуються.
             </p>
 
             <pre
               style="max-height: none"
-            ><code class="language-python">from tkinter import *
+            ><code class="language-python">def take_ticket(tickets):
+    if not tickets:
+        print("Квитків немає")
+        return
 
-def main():
-    hello = HelloApp("Оля")
-    hello.run()
+    print("Твій квиток:", tickets.pop())
 
-class HelloApp:
-    def __init__(self, name):
-        self.window = Tk()
-        self.window.title("Hello")
+take_ticket([7])
+take_ticket([])</code></pre>
+            <pre style="max-height: none"><code class="nocopy">Твій квиток: 7
+Квитків немає</code></pre>
 
-        Label(self.window, text="Привіт, " + name).pack(padx=40, pady=30)
+            <h4>🧩 Кнопки, які змінюються</h4>
 
-    def run(self):
-        self.window.mainloop()
+            <p>
+              Щоб інший метод міг змінити кнопку, її треба зберегти в атрибут з
+              <span class="accent-string">self.</span>. Параметр
+              <span class="accent-string">state</span> вмикає та вимикає кнопку,
+              а <span class="accent-string">text</span> змінює напис.
+            </p>
 
-main()</code></pre>
+            <pre
+              style="max-height: none"
+            ><code class="language-python">self.play_button.config(state=DISABLED)   # не натискається
+self.play_button.config(state=NORMAL)     # знову працює
+self.play_button.config(text="Pause")     # новий напис</code></pre>
 
-            <p><span class="bold">Розбери приклад:</span></p>
-            <ol>
-              <li>
-                Чому тут <span class="accent-string">self.window</span>, а не
-                просто <span class="accent-string">window</span>?
-              </li>
-              <li>
-                <span class="accent-string">name</span> записано без
-                <span class="accent-string">self</span>. Чому це працює?
-              </li>
-              <li>
-                Що станеться, якщо прибрати рядок
-                <span class="accent-string">hello.run()</span>?
-              </li>
-            </ol>
-
-            <!--
-TEACHER KEY
-1. Вікно потрібне і в __init__, і в run.
-2. name використовується тільки всередині __init__.
-3. mainloop не запуститься: програма одразу завершиться, вікно не
-   залишиться на екрані.
--->
-
-            <!-- 📚 Exercise 3 -->
+            <!-- Task 3 -->
             <details class="task" name="l28-a">
-              <summary><h4>Завдання 3: рефакторинг main()</h4></summary>
+              <summary><h4>Завдання 3: кінець колоди</h4></summary>
               <div>
-                <p>
-                  Рефакторинг означає змінити будову коду так, щоб програма
-                  працювала як раніше.
-                </p>
                 <ol>
                   <li>
-                    Перенеси створення та налаштування вікна з
-                    <span class="accent-string">main()</span> в
-                    <span class="accent-string">__init__</span> класу
-                    <span class="accent-string">FlashcardApp</span>. Тепер клас
-                    отримує лише список карток.
+                    Щоб змінювати кнопки в інших методах, зроби їх атрибутами:
+                    <span class="accent-string">self.flip_button</span> та
+                    <span class="accent-string">self.next_button</span>.
                   </li>
                   <li>
-                    Заміни в класі <span class="accent-string">window</span> на
-                    <span class="accent-string">self.window</span>. Рядок із
-                    <span class="accent-string">PlaceWindow</span> постав у
-                    самий кінець <span class="accent-string">__init__</span>.
-                  </li>
-                  <li>
-                    Створи метод <span class="accent-string">start_app</span>,
-                    який запускає <span class="accent-string">mainloop()</span>.
-                  </li>
-                  <li>
-                    Залиш у <span class="accent-string">main()</span> тільки
-                    картки, створення застосунку та його запуск.
+                    На початку <span class="accent-string">next_card</span>:
+                    якщо карток не залишилося, напиши "Картки закінчились.",
+                    вимкни Flip, зміни текст Next на "Again" і заверши метод.
                   </li>
                 </ol>
                 <p>
-                  <span class="bold">Результат:</span> програма працює так само,
-                  а <span class="accent-string">main()</span> стала короткою.
+                  <span class="bold">Перевір:</span> після третьої картки
+                  зʼявляється повідомлення, Flip не натискається, на другій
+                  кнопці написано Again.
                 </p>
                 <hr />
                 <details>
-                  <summary>
-                    💡 Підказка: NameError: name 'window' is not defined
-                  </summary>
-                  <p>
-                    Десь залишилося
-                    <span class="accent-string">window</span> без
-                    <span class="accent-string">self.</span>
-                  </p>
+                  <summary>💡 Підказка: як вимкнути кнопку</summary>
+                  <pre
+                    style="max-height: none"
+                  ><code class="language-python">button.config(state=DISABLED)</code></pre>
                 </details>
                 <details>
-                  <summary>💡 Підказка: вікно не з’являється</summary>
+                  <summary>💡 Підказка: помилка залишилася</summary>
                   <p>
-                    Перевір, чи викликаєш у
-                    <span class="accent-string">main()</span> метод
-                    <span class="accent-string">start_app</span>.
+                    Чи є <span class="accent-string">return</span> перед рядком
+                    із <span class="accent-string">pop()</span>?
                   </p>
                 </details>
               </div>
             </details>
+
+            <h4>🧩 Атрибут-прапорець</h4>
+
+            <p>
+              Кнопка одна, а робити вона може різне. Щоб метод знав, що
+              відбувається зараз, стан записують в атрибут зі значенням
+              <span class="accent-string">True</span> або
+              <span class="accent-string">False</span>. Так уже працює
+              <span class="accent-string">self.is_question</span>.
+            </p>
+
+            <pre
+              style="max-height: none"
+            ><code class="language-python">class Door:
+    def __init__(self):
+        self.is_open = False
+
+    def push(self):
+        if self.is_open:
+            print("Зачиняю")
+            self.is_open = False
+            return
+
+        print("Відчиняю")
+        self.is_open = True</code></pre>
+
+            <!-- Task 4 -->
+            <details class="task" name="l28-a">
+              <summary><h4>Завдання 4: кнопка Again</h4></summary>
+              <div>
+                <ol>
+                  <li>
+                    Додай атрибут
+                    <span class="accent-string">self.finished</span>: у
+                    <span class="accent-string">start_deck</span> він
+                    <span class="accent-string">False</span>, а коли картки
+                    закінчилися, <span class="accent-string">True</span>.
+                  </li>
+                  <li>
+                    На початку <span class="accent-string">next_card</span>:
+                    якщо <span class="accent-string">self.finished</span>, почни
+                    колоду заново і заверши метод.
+                  </li>
+                  <li>
+                    У <span class="accent-string">start_deck</span> поверни
+                    кнопкам початковий вигляд.
+                  </li>
+                </ol>
+                <p>
+                  <span class="bold">Перевір:</span> після Again знову є три
+                  картки, Flip працює, на кнопці написано Next. Пройди колоду
+                  двічі.
+                </p>
+                <hr />
+                <details>
+                  <summary>💡 Підказка: який стан у ввімкненої кнопки</summary>
+                  <pre
+                    style="max-height: none"
+                  ><code class="language-python">button.config(state=NORMAL)</code></pre>
+                </details>
+                <details>
+                  <summary>
+                    💡 Підказка: після Again кнопки не змінилися
+                  </summary>
+                  <p>
+                    Кнопки треба відновити <span class="bold">до</span> виклику
+                    <span class="accent-string">self.next_card()</span>.
+                  </p>
+                </details>
+              </div>
+            </details>
+
+            <!-- TEACHER KEY
+def start_deck(self):
+    self.remaining = list(self.cards)
+    random.shuffle(self.remaining)
+    self.finished = False
+    self.flip_button.config(state=NORMAL)
+    self.next_button.config(text="Next")
+    self.next_card()
+
+def next_card(self):
+    if self.finished:
+        self.start_deck()
+        return
+    if not self.remaining:
+        self.finished = True
+        self.card_label.config(text="Картки закінчились.")
+        self.flip_button.config(state=DISABLED)
+        self.next_button.config(text="Again")
+        return
+    self.current_card = self.remaining.pop()
+    self.is_question = True
+    self.card_label.config(text=self.current_card.get_question())
+-->
           </div>
         </div>
       </section>
 
-      <!-- 🪴Part 3 -->
+      <!-- 🐍 Part 3 -->
       <section id="part-3" class="lesson-wrapper tab-content">
         <div class="lesson-block">
           <div class="lesson-content">
-            <h3 id="p3-intro">1. Один метод для показу картки</h3>
+            <h3 id="p3-1">⭐️ 1. Два боки картки</h3>
+
+            <h4>🧩 Нове: змінні класу</h4>
 
             <p>
-              Зараз варіанти відповіді це просто текст. Далі вони стануть
-              кнопками, тому спочатку зберемо показ картки в одному методі.
-            </p>
-
-            <!-- 📚 Exercise 4 -->
-            <details class="task" name="l28-b">
-              <summary><h4>Завдання 4: метод show_card</h4></summary>
-              <div>
-                <ol>
-                  <li>
-                    Створи метод <span class="accent-string">show_card</span>,
-                    який показує поточну картку: запитання на написі та
-                    <span class="accent-string">self.is_question = True</span>.
-                  </li>
-                  <li>
-                    У <span class="accent-string">next_card</span> залиш вибір
-                    картки, а замість коду, який її показує, виклич
-                    <span class="accent-string">self.show_card()</span>.
-                  </li>
-                  <li>
-                    Виклич
-                    <span class="accent-string">self.show_card()</span> також в
-                    <span class="accent-string">__init__</span>, після створення
-                    кнопок (перед рядком із
-                    <span class="accent-string">PlaceWindow</span>).
-                  </li>
-                </ol>
-                <p>
-                  <span class="bold">Результат:</span> на вигляд нічого не
-                  змінилося. Зате тепер усе, що стосується показу картки, буде в
-                  одному місці.
-                </p>
-              </div>
-            </details>
-
-            <hr />
-
-            <h3 id="t-loop">2. Кнопки з варіантами</h3>
-
-            <div id="sub-inst">
-              <h4>Якого класу об’єкт?</h4>
-              <p>
-                <span class="accent-string">isinstance(обʼєкт, Клас)</span>
-                перевіряє, чи створений об’єкт за цим класом або за його
-                дочірнім класом. <span class="bold">Передбач</span>
-                усі три результати.
-              </p>
-              <pre
-                style="max-height: none"
-              ><code class="language-python">class Animal:
-    pass
-
-class Dog(Animal):
-    pass
-
-rex = Dog()
-thing = Animal()
-
-print(isinstance(rex, Dog))
-print(isinstance(rex, Animal))
-print(isinstance(thing, Dog))</code></pre>
-            </div>
-
-            <!--
-TEACHER KEY
-True, True, False
--->
-
-            <div id="sub-buttons">
-              <h4>Кнопки в циклі</h4>
-              <p>Скільки кнопок з’явиться і як вони розташуються?</p>
-              <pre
-                style="max-height: none"
-              ><code class="language-python">from tkinter import *
-
-window = Tk()
-
-row = Frame(window)
-row.pack(padx=20, pady=20)
-
-for fruit in ["apple", "pear", "plum"]:
-    button = Button(row, text=fruit, width=8)
-    button.pack(side=LEFT, padx=5)
-
-window.mainloop()</code></pre>
-            </div>
-
-            <!--
-TEACHER KEY
-Три кнопки в один ряд (side=LEFT).
--->
-
-            <!-- 📚 Exercise 5 -->
-            <details class="task" name="l28-b">
-              <summary><h4>Завдання 5: кнопки з варіантами</h4></summary>
-              <div>
-                <ol>
-                  <li>
-                    У класі <span class="accent-string">ChoiceCard</span> видали
-                    метод <span class="accent-string">get_question()</span>:
-                    варіанти тепер будуть кнопками.
-                  </li>
-                  <li>
-                    В <span class="accent-string">__init__</span> застосунку
-                    створи порожню рамку
-                    <span class="accent-string">self.options_row</span> між
-                    написом і кнопками Flip та Next. Збільш вікно до
-                    <span class="accent-string">"400x350"</span>.
-                  </li>
-                  <li>
-                    У <span class="accent-string">show_card</span>: якщо поточна
-                    картка це <span class="accent-string">ChoiceCard</span>,
-                    створи в цій рамці по кнопці на кожен варіант.
-                  </li>
-                </ol>
-                <p>
-                  <span class="bold">Результат:</span> на картці з варіантами
-                  з'являються три кнопки. Вони поки нічого не роблять і не
-                  зникають після Next (це виправимо далі).
-                </p>
-                <hr />
-                <details>
-                  <summary>💡 Підказка: схема</summary>
-                  <pre
-                    style="max-height: none"
-                  ><code class="language-python">if ...:    # поточна картка це ChoiceCard?
-    for option in ...:    # її варіанти
-        # створи і розмісти кнопку
-        ...</code></pre>
-                </details>
-                <details>
-                  <summary>💡 Підказка: кнопки стоять одна під одною</summary>
-                  <p>
-                    Подивись на <span class="accent-string">pack()</span> у
-                    прикладі з фруктами.
-                  </p>
-                </details>
-              </div>
-            </details>
-
-            <hr />
-
-            <h3 id="t-destroy">3. Прибираємо старі віджети</h3>
-
-            <p>
-              <span class="accent-string">winfo_children()</span> повертає
-              список віджетів усередині рамки, а
-              <span class="accent-string">destroy()</span> видаляє віджет.
-              Поясни, що зробить кнопка Clear.
+              Досі всі дані ми записували через
+              <span class="accent-string">self.</span> в
+              <span class="accent-string">__init__</span>: це атрибути об'єкта,
+              у кожного свої. <span class="bold">Змінну класу</span> пишуть
+              прямо в класі, поза методами. Вона одна, спільна для всіх
+              об'єктів.
             </p>
 
             <pre
               style="max-height: none"
-            ><code class="language-python">from tkinter import *
+            ><code class="language-python">class Student:
+    SCHOOL = "Ліцей 5"          # змінна класу
 
-window = Tk()
+    def __init__(self, name):
+        self.name = name        # атрибут об'єкта
 
-notes = Frame(window)
-notes.pack(pady=10)
+    def introduce(self):
+        print(self.name, "-", self.SCHOOL)
 
-for text in ["milk", "bread", "tea"]:
-    Label(notes, text=text).pack()
+Student("Оля").introduce()
+Student("Макс").introduce()</code></pre>
 
-def clear():
-    for widget in notes.winfo_children():
-        widget.destroy()
-    notes.config(height=1)    # щоб порожня рамка стиснулася
-
-Button(window, text="Clear", command=clear).pack(pady=10)
-
-window.mainloop()</code></pre>
-
-            <!-- 📚 Exercise 6 -->
-            <details class="task" name="l28-b">
-              <summary><h4>Завдання 6: прибираємо старі кнопки</h4></summary>
-              <div>
-                <ol>
-                  <li>
-                    На початку <span class="accent-string">show_card</span> (або
-                    перед створенням нових кнопок) видали все з
-                    <span class="accent-string">self.options_row</span>.
-                  </li>
-                </ol>
-                <p>
-                  <span class="bold">Результат:</span> кнопки з варіантами є
-                  тільки на картці з варіантами і не накопичуються.
-                </p>
-                <hr />
-                <details>
-                  <summary>
-                    💡 Підказка: після Next залишається порожнє місце
-                  </summary>
-                  <p>
-                    Подивись на останній рядок функції
-                    <span class="accent-string">clear</span> у прикладі.
-                  </p>
-                </details>
-              </div>
-            </details>
-
-            <hr />
-
-            <h3 id="t-lambda">4. command з аргументом: lambda</h3>
+            <pre style="max-height: none"><code class="nocopy">Оля - Ліцей 5
+Макс - Ліцей 5</code></pre>
 
             <p>
-              У <span class="accent-string">command=</span> передають функцію
-              без дужок. Щоб під час натискання вона отримала аргумент, потрібна
-              <span class="accent-string">lambda</span>: коротка функція без
-              назви.
+              У методах до неї звертаються через
+              <span class="accent-string">self.</span> Великими літерами
+              називають значення, які не змінюються під час роботи програми. Так
+              колір записаний в одному місці, і замінити його легко.
             </p>
 
-            <pre
-              style="max-height: none"
-            ><code class="language-python">from tkinter import *
-
-def eat(fruit):
-    print("Смачно:", fruit)
-
-window = Tk()
-
-for fruit in ["apple", "pear", "plum"]:
-    button = Button(window, text=fruit, command=lambda chosen=fruit: eat(chosen))
-    button.pack(pady=5)
-
-window.mainloop()</code></pre>
-
-            <p>
-              <span class="bold">Експеримент:</span> заміни команду на
-              <span class="accent-string">lambda: eat(fruit)</span>. Передбач,
-              що виведе кожна кнопка, а потім перевір.
-            </p>
-
-            <!--
-TEACHER KEY
-Усі три виведуть plum: lambda бере значення fruit у момент натискання, а цикл
-уже завершився. chosen=fruit зберігає значення під час створення кнопки.
--->
-
-            <!-- 📚 Exercise 7 -->
+            <!-- Task 5 -->
             <details class="task" name="l28-b">
-              <summary><h4>Завдання 7: перевіряємо відповідь</h4></summary>
+              <summary><h4>Завдання 5: кольори</h4></summary>
               <div>
                 <ol>
                   <li>
-                    Створи метод
-                    <span class="accent-string">check_answer(self, chosen)</span
-                    >. Якщо <span class="accent-string">chosen</span> збігається
-                    з відповіддю картки, зроби фон напису
-                    <span class="accent-string">"honeydew"</span>, інакше
-                    <span class="accent-string">"mistyrose"</span>.
-                  </li>
-                  <li>
-                    Додай кнопкам із варіантами
-                    <span class="accent-string">command</span>: кожна має
-                    передати в
-                    <span class="accent-string">check_answer</span> свій
-                    варіант.
-                  </li>
-                  <li>
-                    У <span class="accent-string">show_card</span> повертай
-                    напису фон <span class="accent-string">"aliceblue"</span>.
+                    Зроби так, щоб запитання, відповідь і кінець колоди мали
+                    різний фон.
                   </li>
                 </ol>
                 <p>
-                  <span class="bold">Результат:</span> правильний варіант фарбує
-                  картку в зелений, неправильний у рожевий, а нова картка знову
-                  блакитна.
-                </p>
-                <hr />
-                <details>
-                  <summary>💡 Підказка: усі кнопки поводяться однаково</summary>
-                  <p>
-                    Перевір, чи є у
-                    <span class="accent-string">lambda</span> частина
-                    <span class="accent-string">chosen=option</span>.
-                  </p>
-                </details>
-              </div>
-            </details>
-
-            <!-- 📚 Exercise 8 -->
-            <details class="task" name="l28-b">
-              <summary>
-                <h4>(⭐️ Не обовʼязково) Завдання 8: дві сторони картки</h4>
-              </summary>
-              <div>
-                <ol>
-                  <li>
-                    Зроби так, щоб Flip змінював не лише текст, а й колір:
-                    відповідь на <span class="accent-string">"lavender"</span>,
-                    запитання на <span class="accent-string">"aliceblue"</span>.
-                  </li>
-                </ol>
-                <p>
-                  <span class="bold">Результат:</span> у запитання та відповіді
-                  різні кольори фону.
+                  <span class="bold">Перевір:</span> пройди всю колоду і натисни
+                  Again: кольори щоразу правильні.
                 </p>
                 <hr />
                 <details>
                   <summary>💡 Підказка: де змінювати колір</summary>
                   <p>
-                    Там, де <span class="accent-string">flip_card</span> змінює
-                    текст.
+                    Усюди, де змінюється текст картки, додай
+                    <span class="accent-string">bg=...</span>.
                   </p>
                 </details>
               </div>
@@ -1098,35 +700,174 @@ TEACHER KEY
 
             <hr />
 
-            <h3 id="t-bg">(⭐️ Не обовʼязково) 5. Фонова картинка</h3>
+            <h3 id="p3-2">⭐️ 2. Перевірка варіантів</h3>
+
+            <h4>🧩 Нове: raise</h4>
 
             <p>
-              Фон це <span class="accent-string">Label</span> з картинкою
-              замість тексту, а <span class="accent-string">place()</span>
-              розтягує його на все вікно.
+              Ти вже бачила помилки, які Python створює сам. Наприклад,
+              <span class="accent-string">int("abc")</span> дає
+              <span class="accent-string">ValueError</span>: значення не
+              підходить. Команда
+              <span class="accent-string">raise</span> дозволяє створити таку
+              помилку самому, коли дані не мають сенсу для
+              <span class="bold">твоєї</span> програми.
             </p>
 
             <pre
               style="max-height: none"
-            ><code class="language-python">picture = PhotoImage(file="bg1.png")
-background = Label(window, image=picture)
+            ><code class="language-python">def set_age(age):
+    if age &lt; 0:
+        raise ValueError("Вік не може бути від'ємним")
+    print("Вік:", age)
+
+set_age(13)
+set_age(-2)
+print("Кінець")</code></pre>
+
+            <pre style="max-height: none"><code class="nocopy">Вік: 13
+Traceback (most recent call last):
+  ...
+ValueError: Вік не може бути від'ємним</code></pre>
+
+            <p>
+              Після <span class="accent-string">raise</span> код не виконується
+              далі: "Кінець" не надрукується. Текст у дужках ти пишеш сама, щоб
+              було зрозуміло, що виправити.
+            </p>
+
+            <p>
+              Перевірку часто ставлять в
+              <span class="accent-string">__init__</span>. Тоді неправильний
+              об'єкт взагалі не створиться, і помилка з'явиться одразу, а не
+              посеред гри.
+            </p>
+
+            <pre
+              style="max-height: none"
+            ><code class="language-python">class Team:
+    def __init__(self, players):
+        if not players:
+            raise ValueError("У команді нікого немає")
+        self.players = players</code></pre>
+
+            <p>
+              Картка з одним варіантом відповіді не має сенсу, тому
+              <span class="accent-string">ChoiceCard</span> теж потрібна
+              перевірка.
+            </p>
+
+            <!-- Task 6 -->
+            <details class="task" name="l28-b">
+              <summary><h4>Завдання 6: мінімум два варіанти</h4></summary>
+              <div>
+                <ol>
+                  <li>
+                    В
+                    <span class="accent-string">ChoiceCard.__init__</span>
+                    перевір довжину <span class="accent-string">options</span>.
+                    Якщо варіантів менше двох, виклич
+                    <span class="accent-string">raise ValueError</span> з
+                    повідомленням.
+                  </li>
+                </ol>
+                <p>
+                  <span class="bold">Перевір:</span> створи картку з одним
+                  варіантом і прочитай помилку в консолі. Потім виправ картку.
+                </p>
+                <hr />
+                <details>
+                  <summary>💡 Підказка: як дізнатися кількість</summary>
+                  <p><span class="accent-string">len(options)</span></p>
+                </details>
+              </div>
+            </details>
+
+            <hr />
+
+            <h3 id="p3-3">⭐️ 3. Коротка main()</h3>
+
+            <p>
+              <span class="accent-string">main()</span> вирішує,
+              <span class="bold">що</span> запустити, а клас знає,
+              <span class="bold">як</span> виглядає застосунок.
+            </p>
+
+            <p>
+              Параметр <span class="accent-string">window</span> видно тільки
+              всередині <span class="accent-string">__init__</span>. Якщо
+              записати його в <span class="accent-string">self.window</span>,
+              вікном зможуть користуватися всі методи класу.
+            </p>
+
+            <pre
+              style="max-height: none"
+            ><code class="language-python">class Timer:
+    def __init__(self, window):
+        self.window = window
+        self.window.title("Timer")
+
+    def warn(self):
+        self.window.config(bg="mistyrose")</code></pre>
+
+            <!-- Task 7 -->
+            <details class="task" name="l28-b">
+              <summary><h4>Завдання 7: налаштування вікна в класі</h4></summary>
+              <div>
+                <ol>
+                  <li>
+                    В <span class="accent-string">__init__</span> запиши
+                    <span class="accent-string">self.window = window</span>.
+                  </li>
+                  <li>
+                    Перенеси <span class="accent-string">title</span> та
+                    <span class="accent-string">geometry</span> з
+                    <span class="accent-string">main()</span> в
+                    <span class="accent-string">__init__</span>, використовуючи
+                    <span class="accent-string">self.window</span>.
+                  </li>
+                </ol>
+                <p>
+                  <span class="bold">Перевір:</span> програма працює так само,
+                  як раніше.
+                </p>
+                <hr />
+                <details>
+                  <summary>💡 Підказка: NameError</summary>
+                  <p>
+                    У <span class="accent-string">main()</span> вікно
+                    називається <span class="accent-string">window</span>, а в
+                    класі <span class="accent-string">self.window</span>.
+                  </p>
+                </details>
+              </div>
+            </details>
+
+            <hr />
+
+            <h3 id="p3-4">⭐️ 4. Фонова картинка</h3>
+
+            <p>
+              Фон це <span class="accent-string">Label</span> з картинкою, а
+              <span class="accent-string">place()</span> розтягує його на все
+              вікно. Читаються PNG та GIF, але не JPG.
+            </p>
+
+            <pre
+              style="max-height: none"
+            ><code class="language-python">self.bg_image = PhotoImage(file="bg1.png")
+background = Label(window, image=self.bg_image)
 background.place(x=0, y=0, relwidth=1, relheight=1)</code></pre>
 
-            <ul>
-              <li>
-                <span class="accent-string">PhotoImage</span> читає файли PNG і
-                GIF, але не JPG.
-              </li>
-              <li>
-                Фон треба створити <span class="bold">першим</span>: те, що
-                створено пізніше, лежить зверху.
-              </li>
-              <li>
-                Картинку треба зберігати так, щоб вона не зникла після
-                завершення <span class="accent-string">__init__</span>.
-              </li>
-            </ul>
+            <p>
+              Картинку зберігаємо в атрибут
+              <span class="accent-string">self.bg_image</span>: якщо записати її
+              у звичайну змінну, після завершення
+              <span class="accent-string">__init__</span> Python її прибере, і
+              фон буде порожнім.
+            </p>
 
+            <!-- backgrounds -->
             <details class="task">
               <summary><h4>🖼️ Фони на вибір</h4></summary>
               <div class="bg-gallery">
@@ -1153,44 +894,34 @@ background.place(x=0, y=0, relwidth=1, relheight=1)</code></pre>
               </div>
             </details>
 
-            <!-- 📚 Exercise 9 -->
+            <!-- Task 8 -->
             <details class="task" name="l28-b">
-              <summary><h4>(⭐️ Не обовʼязково) Завдання 9: фон</h4></summary>
+              <summary><h4>Завдання 8: фон</h4></summary>
               <div>
                 <ol>
                   <li>
-                    Вибери картинку, клікни по ній правою кнопкою миші, вибери
-                    "Зберегти зображення як..." і збережи поруч із
-                    <span class="accent-string">flashcards.py</span>.
+                    Збережи картинку поруч із файлом програми (права кнопка
+                    миші, "Зберегти зображення як...").
                   </li>
-                  <li>Додай її як фон вікна у своєму класі.</li>
+                  <li>Додай її як фон вікна.</li>
                 </ol>
                 <p>
-                  <span class="bold">Результат:</span> картка та кнопки лежать
+                  <span class="bold">Перевір:</span> картка та кнопки лежать
                   поверх картинки.
                 </p>
                 <hr />
                 <details>
-                  <summary>💡 Підказка: де писати код</summary>
+                  <summary>💡 Підказка: не видно картки</summary>
                   <p>
-                    В <span class="accent-string">__init__</span>, одразу після
-                    налаштування вікна.
+                    Фон треба створити першим: те, що створено пізніше, лежить
+                    зверху.
                   </p>
                 </details>
                 <details>
-                  <summary>💡 Підказка: замість картинки порожньо</summary>
+                  <summary>💡 Підказка: навколо кнопок сіра смуга</summary>
                   <p>
-                    Зроби з <span class="accent-string">picture</span> атрибут:
-                    <span class="accent-string">self.bg_image</span>.
-                  </p>
-                </details>
-                <details>
-                  <summary>💡 Підказка: навколо кнопок сірі смуги</summary>
-                  <p>
-                    Це рамки. Їм можна задати колір:
-                    <span class="accent-string"
-                      >Frame(self.window, bg="lavender")</span
-                    >.
+                    Це рамка. Задай їй колір:
+                    <span class="accent-string">bg=...</span>
                   </p>
                 </details>
               </div>
