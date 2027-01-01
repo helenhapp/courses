@@ -213,6 +213,7 @@
 import random
 
 
+# тут створюємо картки та вікно, а потім запускаємо програму
 def main():
     cards = [
         Card("Яка функція виводить текст на екран?", "print()"),
@@ -226,10 +227,13 @@ def main():
 
     FlashcardApp(window, cards)
 
+    # ставимо вікно по центру екрана
     window.eval("tk::PlaceWindow . center")
+    # вікно працює і чекає на кліки, доки його не закриють
     window.mainloop()
 
 
+# одна картка: запитання та відповідь
 class Card:
     def __init__(self, question, answer):
         self.question = question
@@ -242,21 +246,28 @@ class Card:
         return self.answer
 
 
+# картка з варіантами: успадковує все від Card
 class ChoiceCard(Card):
     def __init__(self, question, answer, options):
+        # батьківський клас зберігає question і answer
         super().__init__(question, answer)
         self.options = options
 
+    # перевизначений метод: додає варіанти під запитанням
     def get_question(self):
         return self.question + "\n\n" + "   ".join(self.options)
 
 
+# віджети та логіка застосунку
 class FlashcardApp:
     def __init__(self, window, cards):
         self.cards = cards
+        # картка, яку зараз видно
         self.current_card = cards[0]
+        # True: видно запитання, False: відповідь
         self.is_question = True
 
+        # напис, який виглядає як картка
         self.card_label = Label(
             window,
             text=self.current_card.get_question(),
@@ -272,9 +283,11 @@ class FlashcardApp:
         )
         self.card_label.pack(pady=20)
 
+        # рамка, щоб кнопки стояли поруч в один ряд
         row = Frame(window)
         row.pack(pady=10)
 
+        # command: метод без дужок, він виконається після кліку
         flip = Button(
             row,
             text="Flip",
@@ -284,11 +297,14 @@ class FlashcardApp:
         )
         flip.pack(side=LEFT, padx=5)
 
+        # у цієї кнопки ще немає command, тому вона нічого не робить
         next_button = Button(row, text="Next", font=("Arial", 12), width=8)
         next_button.pack(side=LEFT, padx=5)
 
+    # перевертає картку: запитання на відповідь і навпаки
     def flip_card(self):
         if self.is_question:
+            # config змінює вже створений віджет
             self.card_label.config(text=self.current_card.get_answer())
             self.is_question = False
         else:
@@ -296,6 +312,7 @@ class FlashcardApp:
             self.is_question = True
 
 
+# запуск стоїть у кінці, коли всі класи вже створені
 main()</code></pre>
               </div>
             </details>
@@ -312,38 +329,35 @@ main()</code></pre>
             <p>
               Уяви колоду з паперовими картками, яку спершу перемішують, а тоді
               беруть з неї по одній картці зверху. Так порядок карток виходить
-              щоразу інший, а одна картка двічі підряд не повторюється. Щоб
-              відтворити це у нашій програмі, потрібні три інструменти.
+              щоразу інший, а одна й та сама картка двічі підряд не
+              повторюється. Щоб відтворити це у нашій програмі, потрібні
+              наступні три інструменти.
             </p>
 
-            <h4>🧩 1 – Копія списку: list()</h4>
+            <h4>🧩 list() – копія списку</h4>
 
             <p>
               <span class="accent-string">list(старий_список)</span> створює
-              новий список з тими самими елементами. Зміни в копії не чіпають
-              оригінал.
+              новий список з тими самими елементами. Далі можна працювати з
+              копією, а оригінал лишатиметься незмінним.
             </p>
 
             <pre
               style="max-height: none"
-            ><code class="language-python">songs = ["Believer", "Yellow", "Halo"]
+            ><code class="language-python">songs = ["Let It Be", "Yesterday", "Imagine"]
+
 queue = list(songs)
-queue.remove("Yellow")
+queue.remove("Yesterday")
 
 print(queue)
 print(songs)</code></pre>
 
-            <pre
-              style="max-height: none"
-            ><code class="nocopy">['Believer', 'Halo']
-['Believer', 'Yellow', 'Halo']</code></pre>
-
-            <h4>🧩 2 – Перемішування: random.shuffle()</h4>
+            <h4>🧩 random.shuffle() – перемішування</h4>
 
             <p>
-              <span class="accent-string">shuffle()</span> змінює порядок у
-              самому списку і нічого не повертає. Тому результат не треба нікуди
-              записувати.
+              <span class="accent-string">shuffle()</span> змінює порядок
+              елементів у списку на місці (і нічого не повертає). Щоб не
+              перемішати оригінальний список, можна спершу зробити його копію.
             </p>
 
             <pre
@@ -354,11 +368,12 @@ numbers = [1, 2, 3, 4, 5]
 random.shuffle(numbers)
 print(numbers)   # щоразу інший порядок</code></pre>
 
-            <h4>🧩 3 – Взяти і прибрати: pop()</h4>
+            <h4>🧩 pop() – вибір і видалення</h4>
 
             <p>
-              <span class="accent-string">pop()</span> забирає останній елемент
-              зі списку і повертає його, тому його варто зберегти у змінну.
+              <span class="accent-string">pop()</span> видаляє останній елемент
+              зі списку і повертає цей елемент, тому його можна зберегти у нову
+              змінну.
             </p>
 
             <pre
@@ -366,8 +381,8 @@ print(numbers)   # щоразу інший порядок</code></pre>
             ><code class="language-python">plates = ["blue", "white", "green"]
 plate = plates.pop()
 
-print(plate)    # green
-print(plates)   # ['blue', 'white']</code></pre>
+print(plates)
+print(plate)</code></pre>
 
             <!-- Task 1 -->
             <details class="task" name="l28-a">
