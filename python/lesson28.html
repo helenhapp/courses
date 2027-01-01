@@ -329,9 +329,9 @@ main()</code></pre>
             <p>
               Уяви колоду з паперовими картками, яку спершу перемішують, а тоді
               беруть з неї по одній картці зверху. Так порядок карток виходить
-              щоразу інший, а одна й та сама картка двічі підряд не
-              повторюється. Щоб відтворити це у нашій програмі, потрібні
-              наступні три інструменти.
+              щоразу інший, а картки не повторюються, доки не закінчиться
+              колода. Щоб відтворити це у нашій програмі, потрібні наступні три
+              інструменти.
             </p>
 
             <h4>🧩 list() – копія списку</h4>
@@ -452,7 +452,7 @@ print(plate)</code></pre>
                     <span class="accent-string">start_deck</span> заміни
                     <span class="accent-string">print</span> на
                     <span class="accent-string">self.next_card()</span>
-                    (щоб...).
+                    (щоб перша картка з'являлася одразу після запуску).
                   </li>
                 </ol>
                 <p>
@@ -465,7 +465,10 @@ print(plate)</code></pre>
                   <summary>
                     💡 Підказка: Flip після Next поводиться дивно
                   </summary>
-                  <p>Нова картка завжди починається із запитання...</p>
+                  <p>
+                    Нова картка завжди починається із запитання. Який атрибут це
+                    запам'ятовує?
+                  </p>
                 </details>
               </div>
             </details>
@@ -529,7 +532,9 @@ self.play_button.config(text="Pause")   # новий напис</code></pre>
                 </p>
                 <ol>
                   <li>
-                    Щоб змінювати кнопки в інших методах, зроби їх атрибутами.
+                    Щоб змінювати кнопки в інших методах, зроби їх атрибутами
+                    <span class="accent-string">self.flip_button</span> та
+                    <span class="accent-string">self.next_button</span>.
                   </li>
                   <li>
                     На початку <span class="accent-string">next_card</span>:
@@ -625,6 +630,13 @@ self.play_button.config(text="Pause")   # новий напис</code></pre>
                     <span class="accent-string">self.next_card()</span>.
                   </p>
                 </details>
+                <details>
+                  <summary>💡 Підказка: AttributeError про finished</summary>
+                  <p>
+                    Прапорець треба задати <span class="bold">до</span> виклику
+                    <span class="accent-string">self.next_card()</span>.
+                  </p>
+                </details>
               </div>
             </details>
 
@@ -691,7 +703,8 @@ Student("Макс").introduce()</code></pre>
 
             <p>
               У методах до неї звертаються через
-              <span class="accent-string">self.</span> Великими літерами
+              <span class="accent-string">self</span>, наприклад
+              <span class="accent-string">self.SCHOOL</span>. Великими літерами
               називають значення, які не змінюються під час роботи програми. Так
               колір записаний в одному місці, і замінити його легко.
             </p>
@@ -888,7 +901,7 @@ ValueError: Вік не може бути від'ємним</code></pre>
             <h3 id="p3-4">⭐️ 4. Фонова картинка</h3>
 
             <p>
-              Фон це <span class="accent-string">Label</span> з картинкою, а
+              Фон – це <span class="accent-string">Label</span> з картинкою, а
               <span class="accent-string">place()</span> розтягує його на все
               вікно. Читаються PNG та GIF, але не JPG.
             </p>
