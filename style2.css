@@ -4023,3 +4023,25 @@ body[data-theme="dark"]::after {
     flex: 1 1 60px;
   }
 }
+
+/* dark tables: one warm accent */
+[data-theme="dark"] {
+  .tablecontainer table {
+    background-color: var(--panel);
+  }
+
+  .tablecontainer th,
+  .tablecontainer td {
+    border-color: #2d4a66;
+  }
+
+  .tablecontainer th {
+    color: var(--brand3);
+    background-color: var(--panel-alt);
+    border-bottom: 2px solid var(--brand3);
+  }
+
+  .tablecontainer tr:hover td {
+    background-color: var(--hover-bg);
+  }
+}
