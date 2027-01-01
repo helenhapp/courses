@@ -199,6 +199,7 @@
     </header>
 
     <main>
+      <!-- tab buttons -->
       <div class="tabs-nav">
         <button class="tab-btn active" data-target="part-1">
           <img src="../media/icons/book-study.svg" alt="" />Повторення
@@ -211,6 +212,7 @@
         </button>
       </div>
 
+      <!-- 🐍 Part 1 -->
       <section id="part-1" class="lesson-wrapper tab-content active show">
         <div class="lesson-block">
           <div class="lesson-content">
@@ -232,7 +234,6 @@
             ><code class="language-python">from tkinter import *
 import random
 
-
 def main():
     cards = [
         Card("Яка функція виводить текст на екран?", "print()"),
@@ -245,9 +246,13 @@ def main():
     window.geometry("400x300")
 
     FlashcardApp(window, cards)
-
+    
     window.eval("tk::PlaceWindow . center")
-    window.mainloop()</code></pre>
+    window.mainloop()
+
+# ...
+
+main()</code></pre>
 
             <ol>
               <li>
@@ -386,8 +391,7 @@ TEACHER KEY
             ><code class="language-python">        row = Frame(window)
         row.pack(pady=10)
 
-        flip = Button(row, text="Flip", font=("Arial", 12), width=8,
-                      command=self.flip_card)
+        flip = Button(row, text="Flip", font=("Arial", 12), width=8, command=self.flip_card)
         flip.pack(side=LEFT, padx=5)
 
         next_button = Button(row, text="Next", font=("Arial", 12), width=8)
@@ -422,10 +426,7 @@ TEACHER KEY
             self.is_question = False
         else:
             self.card_label.config(text=self.current_card.get_question())
-            self.is_question = True
-
-
-main()</code></pre>
+            self.is_question = True</code></pre>
 
             <ol>
               <li>
@@ -443,6 +444,7 @@ TEACHER KEY
         </div>
       </section>
 
+      <!-- 🍊 Part 2 -->
       <section id="part-2" class="lesson-wrapper tab-content">
         <div class="lesson-block">
           <div class="lesson-content">
@@ -634,6 +636,7 @@ main()</code></pre>
         </div>
       </section>
 
+      <!-- 🪴Part 3 -->
       <section id="part-3" class="lesson-wrapper tab-content">
         <div class="lesson-block">
           <div class="lesson-content">
