@@ -3311,7 +3311,8 @@ code.long-code .hljs-ln td.hljs-ln-code {
   font-weight: 600;
   background-color: var(--panel-alt);
   color: var(--text-main);
-  border: 2px solid var(--accent);
+  /* border: 2px solid var(--accent); */
+  border: 2px solid var(--toggle-border);
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.3s ease;
