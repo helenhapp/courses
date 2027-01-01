@@ -551,6 +551,13 @@ self.play_button.config(text="Pause")   # новий напис</code></pre>
             </details>
 
             <h4>🧩 Атрибут-прапорець</h4>
+            <p>
+              Назва "прапорець" (англійською flag) походить від справжнього
+              прапорця-сигналу: піднятий він чи опущений, одразу зрозуміло, як
+              діяти. Так і тут: <span class="accent-string">True</span> означає
+              "прапорець піднятий",
+              <span class="accent-string">False</span> означає "опущений".
+            </p>
 
             <p>
               Кнопка Next одна, а робити вона має дві різні речі: або показувати
@@ -679,34 +686,47 @@ def next_card(self):
               Досі всі дані ми записували через
               <span class="accent-string">self.</span> в
               <span class="accent-string">__init__</span>: це атрибути об'єкта,
-              у кожного свої. <span class="bold">Змінну класу</span> пишуть
-              прямо в класі, поза методами. Вона одна, спільна для всіх
-              об'єктів.
+              у кожного свої. Але існують також
+              <span class="accent">змінні класу</span> – змінні, які пишуть
+              прямо в класі, поза всіма методами. Вони є спільними для всіх
+              об'єктів цього класу.
             </p>
 
             <pre
               style="max-height: none"
-            ><code class="language-python">class Student:
-    SCHOOL = "Ліцей 5"          # змінна класу
+            ><code class="language-python">class Player:
+    MAX_HEALTH = 100       # змінна класу: спільна для всіх
 
     def __init__(self, name):
-        self.name = name        # атрибут об'єкта
+        self.name = name   # атрибути об'єкта: у кожного свої
+        self.health = 40
 
-    def introduce(self):
-        print(self.name, "-", self.SCHOOL)
+    def heal(self):
+        self.health = self.MAX_HEALTH
 
-Student("Оля").introduce()
-Student("Макс").introduce()</code></pre>
+    def show(self):
+        print(f"{self.name}: {self.health} з {self.MAX_HEALTH}")
 
-            <pre style="max-height: none"><code class="nocopy">Оля - Ліцей 5
-Макс - Ліцей 5</code></pre>
+
+sam = Player("Sam")
+nick = Player("Nick")
+
+sam.heal()
+sam.show()
+
+nick.show()</code></pre>
+
+            <pre
+              style="max-height: none"
+            ><code class="nocopy language-plaintext">Sam: 100 з 100
+Nick: 40 з 100</code></pre>
 
             <p>
-              У методах до неї звертаються через
+              У методах до таких змінних теж звертаються через
               <span class="accent-string">self</span>, наприклад
-              <span class="accent-string">self.SCHOOL</span>. Великими літерами
-              називають значення, які не змінюються під час роботи програми. Так
-              колір записаний в одному місці, і замінити його легко.
+              <span class="accent-string">self.MAX_HEALTH</span>. Великими
+              літерами називають значення, які не змінюються під час роботи
+              програми.
             </p>
 
             <!-- Task 5 -->
@@ -715,18 +735,21 @@ Student("Макс").introduce()</code></pre>
               <div>
                 <p>
                   Зараз запитання і відповідь виглядають однаково, і їх легко
-                  сплутати. Різні кольори одразу показують, який бік картки
-                  перед тобою і чи закінчилася колода.
+                  сплутати. Можна зробити їм різні кольори фону, які одразу
+                  показуватимуть, який це бік картки і чи закінчилася вже
+                  колода.
                 </p>
-                <ol>
+
+                <ul>
                   <li>
                     Зроби так, щоб запитання, відповідь і кінець колоди мали
                     різний фон.
                   </li>
-                </ol>
+                </ul>
                 <p>
-                  <span class="bold">Перевір:</span> пройди всю колоду і натисни
-                  Again: кольори щоразу правильні.
+                  <span class="bold">Перевір:</span> пройди всю колоду
+                  (натискаючи іноді Flip) і також натисни Again: кольори щоразу
+                  мають бути правильні.
                 </p>
                 <hr />
                 <details>
@@ -752,7 +775,7 @@ Student("Макс").introduce()</code></pre>
               підходить. Команда
               <span class="accent-string">raise</span> дозволяє створити таку
               помилку самому, коли дані не мають сенсу для
-              <span class="bold">твоєї</span> програми.
+              <span class="accent">твоєї</span> програми.
             </p>
 
             <pre
@@ -766,7 +789,9 @@ set_age(13)
 set_age(-2)
 print("Кінець")</code></pre>
 
-            <pre style="max-height: none"><code class="nocopy">Вік: 13
+            <pre
+              style="max-height: none"
+            ><code class="nocopy language-plaintext">Вік: 13
 Traceback (most recent call last):
   ...
 ValueError: Вік не може бути від'ємним</code></pre>
@@ -778,7 +803,7 @@ ValueError: Вік не може бути від'ємним</code></pre>
             </p>
 
             <p>
-              Перевірку часто ставлять в
+              Таку перевірку часто ставлять в
               <span class="accent-string">__init__</span>. Тоді неправильний
               об'єкт взагалі не створиться, і помилка з'явиться одразу, а не
               посеред гри.
@@ -793,7 +818,7 @@ ValueError: Вік не може бути від'ємним</code></pre>
         self.players = players</code></pre>
 
             <p>
-              Картка з одним варіантом відповіді не має сенсу, тому
+              Картка з лише одним варіантом відповіді не має сенсу, тому
               <span class="accent-string">ChoiceCard</span> теж потрібна
               перевірка.
             </p>
@@ -804,28 +829,26 @@ ValueError: Вік не може бути від'ємним</code></pre>
               <div>
                 <p>
                   Якщо випадково створити картку з одним варіантом, вибирати
-                  буде нічого. Нехай програма одразу повідомить про таку
-                  помилку, щоб її можна було виправити.
+                  буде нічого, просто виведеться готова відповідь. Нехай
+                  програма одразу повідомить про таку помилку, щоб її можна було
+                  виправити.
                 </p>
-                <ol>
+
+                <ul>
                   <li>
                     В
                     <span class="accent-string">ChoiceCard.__init__</span>
                     перевір довжину <span class="accent-string">options</span>.
                     Якщо варіантів менше двох, виклич
                     <span class="accent-string">raise ValueError</span> з
-                    повідомленням.
+                    відповідним повідомленням.
                   </li>
-                </ol>
+                </ul>
                 <p>
                   <span class="bold">Перевір:</span> створи картку з одним
-                  варіантом і прочитай помилку в консолі. Потім виправ картку.
+                  варіантом і прочитай помилку в консолі. Потім виправ або
+                  видали картку.
                 </p>
-                <hr />
-                <details>
-                  <summary>💡 Підказка: як дізнатися кількість</summary>
-                  <p><span class="accent-string">len(options)</span></p>
-                </details>
               </div>
             </details>
 
@@ -834,14 +857,16 @@ ValueError: Вік не може бути від'ємним</code></pre>
             <h3 id="p3-3">⭐️ 3. Коротка main()</h3>
 
             <p>
-              <span class="accent-string">main()</span> вирішує,
-              <span class="bold">що</span> запустити, а клас знає,
-              <span class="bold">як</span> виглядає застосунок.
+              <span class="accent-string">main()</span> працює як головне меню
+              запуску (вирішує, <span class="bold">що</span> і коли запустити),
+              а клас <span class="accent-string">FlashcardApp</span> знає,
+              <span class="bold">як</span> виглядає і працює застосунок з
+              картками.
             </p>
 
             <p>
-              Параметр <span class="accent-string">window</span> видно тільки
-              всередині <span class="accent-string">__init__</span>. Якщо
+              Зараз параметр <span class="accent-string">window</span> видно
+              тільки всередині <span class="accent-string">__init__</span>. Якщо
               записати його в <span class="accent-string">self.window</span>,
               вікном зможуть користуватися всі методи класу.
             </p>
@@ -864,7 +889,7 @@ ValueError: Вік не може бути від'ємним</code></pre>
                   Назва й розмір вікна стосуються самого застосунку, тому
                   перенесемо їх у
                   <span class="accent-string">FlashcardApp</span>. Тоді все про
-                  вигляд буде в одному місці, а
+                  вигляд застосунку буде в одному місці, а функція
                   <span class="accent-string">main()</span> стане коротшою.
                 </p>
                 <ol>
@@ -876,8 +901,7 @@ ValueError: Вік не може бути від'ємним</code></pre>
                     Перенеси <span class="accent-string">title</span> та
                     <span class="accent-string">geometry</span> з
                     <span class="accent-string">main()</span> в
-                    <span class="accent-string">__init__</span>, використовуючи
-                    <span class="accent-string">self.window</span>.
+                    <span class="accent-string">__init__</span>.
                   </li>
                 </ol>
                 <p>
@@ -901,9 +925,11 @@ ValueError: Вік не може бути від'ємним</code></pre>
             <h3 id="p3-4">⭐️ 4. Фонова картинка</h3>
 
             <p>
-              Фон – це <span class="accent-string">Label</span> з картинкою, а
+              Фон – це віджет <span class="accent-string">Label</span> з
+              картинкою замість тексту. Метод
               <span class="accent-string">place()</span> розтягує його на все
-              вікно. Читаються PNG та GIF, але не JPG.
+              вікно. Для картинки потрібні три кроки: завантажити файл, покласти
+              картинку на віджет і розмістити цей віджет у вікні.
             </p>
 
             <pre
@@ -911,6 +937,44 @@ ValueError: Вік не може бути від'ємним</code></pre>
             ><code class="language-python">self.bg_image = PhotoImage(file="bg1.png")
 background = Label(window, image=self.bg_image)
 background.place(x=0, y=0, relwidth=1, relheight=1)</code></pre>
+            <h4>🧩 PhotoImage() – завантаження картинки</h4>
+            <p>
+              <span class="accent-string">PhotoImage(file="...")</span> читає
+              картинку з файлу, щоб Tkinter міг її показати. Підходять формати
+              PNG та GIF, але не JPG. Якщо вказати тільки назву файлу, він має
+              лежати в папці, з якої запускається програма.
+            </p>
+            <p>
+              Розмір картинки при цьому не змінюється: якщо вона більша за
+              вікно, буде видно лише її частину.
+            </p>
+            <h4>🧩 place() – розміщення за координатами</h4>
+            <p>
+              <span class="accent-string">x</span> та
+              <span class="accent-string">y</span> задають, де буде лівий
+              верхній кут віджета, у пікселях від лівого верхнього кута вікна.
+              <span class="accent-string">x</span> рахується вправо, а
+              <span class="accent-string">y</span> вниз.
+            </p>
+            <p>
+              <span class="accent-string">relwidth</span> та
+              <span class="accent-string">relheight</span> задають ширину і
+              висоту віджета як частку від розміру вікна:
+              <span class="accent-string">1</span> означає все вікно,
+              <span class="accent-string">0.5</span> половину.
+            </p>
+            <pre
+              style="max-height: none"
+            ><code class="language-python">box = Label(window, bg="pink")
+box.place(x=20, y=10, relwidth=0.5, relheight=0.25)
+# у вікні 400x300 прямокутник буде 200x75</code></pre>
+            <p>
+              Тому
+              <span class="accent-string"
+                >x=0, y=0, relwidth=1, relheight=1</span
+              >
+              означає: почати з кута і зайняти все вікно.
+            </p>
 
             <p>
               Картинку зберігаємо в атрибут
@@ -953,32 +1017,37 @@ background.place(x=0, y=0, relwidth=1, relheight=1)</code></pre>
               <div>
                 <p>
                   Додамо картинку позаду картки та кнопок, щоб застосунок
-                  виглядав так, як тобі подобається.
+                  виглядав цікавіше.
                 </p>
                 <ol>
                   <li>
                     Збережи картинку поруч із файлом програми (права кнопка
                     миші, "Зберегти зображення як...").
                   </li>
-                  <li>Додай її як фон вікна.</li>
+                  <li>
+                    Додай її як фон вікна у
+                    <span class="accent-string">__init__</span>. Подумай, в
+                    якому місці: до створення картки та кнопок чи після?
+                  </li>
                 </ol>
                 <p>
-                  <span class="bold">Перевір:</span> картка та кнопки лежать
-                  поверх картинки.
+                  <span class="bold">Перевір:</span> фонова картинка є, і вона
+                  зʼявилася за картками та кнопками (а не ховає їх).
                 </p>
                 <hr />
                 <details>
                   <summary>💡 Підказка: не видно картки</summary>
                   <p>
-                    Фон треба створити першим: те, що створено пізніше, лежить
-                    зверху.
+                    Фон треба створити першим (перед картками і кнопками): те,
+                    що створено пізніше, лежить зверху.
                   </p>
                 </details>
                 <details>
                   <summary>💡 Підказка: навколо кнопок сіра смуга</summary>
                   <p>
-                    Це рамка. Задай їй колір:
-                    <span class="accent-string">bg=...</span>
+                    Це рамка. Можна задати їй колір
+                    <span class="accent-string">bg=...</span>, який пасуватиме
+                    до картинки.
                   </p>
                 </details>
               </div>
