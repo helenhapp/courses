@@ -109,6 +109,9 @@
       .match-card[hidden] {
         display: none;
       }
+      .match-translate > p {
+        margin: 16px 0 12px;
+      }
       .match-text {
         min-height: 3.2em;
       }
@@ -289,28 +292,24 @@
     <main>
       <!-- tab buttons -->
       <div class="tabs-nav">
-        <button class="tab-btn active" data-target="part-1">
-          <img src="../media/icons/strawberry.svg" alt="" />Vocabulary
-        </button>
-        <button class="tab-btn" data-target="part-2">
+        <button class="tab-btn active" data-target="part-2">
           <img src="../media/icons/watermelon.svg" alt="" />Grammar
         </button>
         <button class="tab-btn" data-target="part-3">
           <img src="../media/icons/orange.svg" alt="" />Notebook
         </button>
+        <button class="tab-btn" data-target="part-1">
+          <img src="../media/icons/strawberry.svg" alt="" />Homework
+        </button>
       </div>
 
       <!-- 🍀 PART 1 -->
-      <section id="part-1" class="lesson-wrapper tab-content active show">
+      <section id="part-1" class="lesson-wrapper tab-content">
         <div class="lesson-block">
           <div class="lesson-content">
-            <h3 id="p1-wordlist">1. Word list: Running Late</h3>
+            <h3 id="p1-wordlist">1. Word list</h3>
 
-            <!-- vocab tables -->
-
-            <!-- 1 - mornings -->
             <div id="v-group-1">
-              <h4>Mornings</h4>
               <div class="tablecontainer">
                 <table>
                   <thead>
@@ -329,181 +328,84 @@
                       <td>a sound that wakes you up</td>
                       <td><span class="reveal" lang="uk">будильник</span></td>
                       <td>
-                        <span class="italic">My alarm goes off at seven.</span>
+                        <span class="italic">My alarm rings at seven.</span>
                       </td>
                     </tr>
                     <tr>
-                      <td><span class="bold">to oversleep</span></td>
-                      <td><span class="accent-string">/ˌəʊvəˈsliːp/</span></td>
-                      <td>to sleep longer than you planned</td>
-                      <td><span class="reveal" lang="uk">проспати</span></td>
+                      <td><span class="bold">snooze button</span></td>
+                      <td><span class="accent-string">/ˈsnuːz ˌbʌtn/</span></td>
                       <td>
-                        <span class="italic"
-                          >Try not to oversleep tomorrow.</span
-                        >
+                        a button that gives you a few more minutes of sleep
                       </td>
-                    </tr>
-                    <tr>
-                      <td><span class="bold">exhausted</span></td>
-                      <td><span class="accent-string">/ɪɡˈzɔːstɪd/</span></td>
-                      <td>very tired</td>
-                      <td><span class="reveal" lang="uk">виснажений</span></td>
-                      <td>
-                        <span class="italic"
-                          >I was exhausted after the hike.</span
-                        >
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- 2 - being on time -->
-            <div id="v-group-2">
-              <h4>Being on time</h4>
-              <div class="tablecontainer">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Word</th>
-                      <th>Transcription</th>
-                      <th>Meaning</th>
-                      <th>Ukrainian</th>
-                      <th>Example</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><span class="bold">punctual</span></td>
-                      <td><span class="accent-string">/ˈpʌŋktʃuəl/</span></td>
-                      <td>always on time</td>
-                      <td>
-                        <span class="reveal" lang="uk">пунктуальний</span>
-                      </td>
-                      <td>
-                        <span class="italic">Our coach is very punctual.</span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td><span class="bold">unpunctual</span></td>
-                      <td><span class="accent-string">/ʌnˈpʌŋktʃuəl/</span></td>
-                      <td>often late, not on time</td>
-                      <td>
-                        <span class="reveal" lang="uk">непунктуальний</span>
-                      </td>
-                      <td>
-                        <span class="italic"
-                          >My unpunctual cousin missed the start of the
-                          film.</span
-                        >
-                      </td>
-                    </tr>
-                    <tr>
-                      <td><span class="bold">to run late</span></td>
-                      <td><span class="accent-string">/rʌn ˈleɪt/</span></td>
-                      <td>to be later than planned</td>
-                      <td>
-                        <span class="reveal" lang="uk">запізнюватися</span>
-                      </td>
-                      <td>
-                        <span class="italic"
-                          >I'm running late, so start without me.</span
-                        >
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <span class="bold">to keep (someone) waiting</span>
-                      </td>
-                      <td><span class="accent-string">/kiːp ˈweɪtɪŋ/</span></td>
-                      <td>to make someone wait, often because you are late</td>
                       <td>
                         <span class="reveal" lang="uk"
-                          >змушувати когось чекати</span
+                          >кнопка відкладення будильника</span
                         >
                       </td>
-                      <td>
-                        <span class="italic">Sorry to keep you waiting.</span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td><span class="bold">hurry</span></td>
-                      <td><span class="accent-string">/ˈhʌri/</span></td>
-                      <td>the need to do something quickly</td>
-                      <td><span class="reveal" lang="uk">поспіх</span></td>
                       <td>
                         <span class="italic"
-                          >We have time, there's no hurry.</span
+                          >He hit the snooze button twice.</span
                         >
                       </td>
                     </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- 3 - plans and journeys -->
-            <div id="v-group-3">
-              <h4>Plans and journeys</h4>
-              <div class="tablecontainer">
-                <table>
-                  <thead>
                     <tr>
-                      <th>Word</th>
-                      <th>Transcription</th>
-                      <th>Meaning</th>
-                      <th>Ukrainian</th>
-                      <th>Example</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><span class="bold">to set off</span></td>
-                      <td><span class="accent-string">/set ˈɒf/</span></td>
-                      <td>to start a journey</td>
-                      <td><span class="reveal" lang="uk">вирушати</span></td>
+                      <td><span class="bold">in a rush</span></td>
+                      <td><span class="accent-string">/ɪn ə ˈrʌʃ/</span></td>
+                      <td>hurrying because you have little time</td>
+                      <td><span class="reveal" lang="uk">поспіхом</span></td>
                       <td>
-                        <span class="italic"
-                          >We set off for school at eight o'clock.</span
-                        >
+                        <span class="italic">I had breakfast in a rush.</span>
                       </td>
                     </tr>
                     <tr>
-                      <td><span class="bold">delay</span></td>
-                      <td><span class="accent-string">/dɪˈleɪ/</span></td>
-                      <td>a situation when something happens late</td>
-                      <td><span class="reveal" lang="uk">затримка</span></td>
-                      <td>
-                        <span class="italic"
-                          >There was a long delay at the airport.</span
-                        >
-                      </td>
-                    </tr>
-                    <tr>
-                      <td><span class="bold">to postpone</span></td>
-                      <td><span class="accent-string">/pəʊstˈpəʊn/</span></td>
-                      <td>to move an event to a later time</td>
+                      <td><span class="bold">in advance</span></td>
+                      <td><span class="accent-string">/ɪn ədˈvɑːns/</span></td>
+                      <td>before something happens</td>
                       <td>
                         <span class="reveal" lang="uk"
-                          >перенести, відкласти</span
+                          >заздалегідь / наперед</span
                         >
                       </td>
                       <td>
+                        <span class="italic">Pack your bag in advance.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span class="bold">enemy</span></td>
+                      <td><span class="accent-string">/ˈenəmi/</span></td>
+                      <td>a person who is against you</td>
+                      <td><span class="reveal" lang="uk">ворог</span></td>
+                      <td>
+                        <span class="italic">The hero fights his enemy.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span class="bold">bright</span></td>
+                      <td><span class="accent-string">/braɪt/</span></td>
+                      <td>full of light</td>
+                      <td><span class="reveal" lang="uk">яскравий</span></td>
+                      <td>
                         <span class="italic"
-                          >They had to postpone the concert.</span
+                          >The sun is very bright today.</span
                         >
                       </td>
                     </tr>
                     <tr>
-                      <td><span class="bold">to remind</span></td>
-                      <td><span class="accent-string">/rɪˈmaɪnd/</span></td>
-                      <td>to help someone remember</td>
-                      <td><span class="reveal" lang="uk">нагадувати</span></td>
+                      <td><span class="bold">probably</span></td>
+                      <td><span class="accent-string">/ˈprɒbəbli/</span></td>
+                      <td>almost certainly</td>
+                      <td><span class="reveal" lang="uk">ймовірно</span></td>
                       <td>
-                        <span class="italic"
-                          >Can you remind me to call Grandma?</span
-                        >
+                        <span class="italic">It will probably rain.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span class="bold">decision</span></td>
+                      <td><span class="accent-string">/dɪˈsɪʒn/</span></td>
+                      <td>a choice you make after thinking</td>
+                      <td><span class="reveal" lang="uk">рішення</span></td>
+                      <td>
+                        <span class="italic">It was a difficult decision.</span>
                       </td>
                     </tr>
                   </tbody>
@@ -560,49 +462,43 @@
                 <button
                   type="button"
                   class="match-dot"
-                  aria-label="Situation 6"
+                  aria-label="Step 6: translation"
                 >
                   6
-                </button>
-                <button
-                  type="button"
-                  class="match-dot"
-                  aria-label="Situation 7"
-                >
-                  7
                 </button>
               </div>
 
               <!-- 1 -->
-              <div class="match-card" data-answer="to oversleep|to run late">
+              <div class="match-card" data-answer="alarm|snooze button">
                 <p class="match-text">
-                  Nina forgot to turn on her alarm and woke up an hour later
-                  than usual. School starts in ten minutes.
+                  Nina's clock rings at 7 a.m. to wake her up. But she often
+                  presses the part that makes the ringing stop and goes back to
+                  sleep.
                 </p>
                 <div class="match-words">
                   <button type="button" class="match-word" aria-pressed="false">
-                    punctual
+                    enemy
                   </button>
                   <button type="button" class="match-word" aria-pressed="false">
-                    to oversleep
+                    alarm
                   </button>
                   <button type="button" class="match-word" aria-pressed="false">
-                    to remind
+                    decision
                   </button>
                   <button type="button" class="match-word" aria-pressed="false">
-                    to postpone
+                    snooze button
                   </button>
                   <button type="button" class="match-word" aria-pressed="false">
-                    to run late
+                    bright
                   </button>
                 </div>
                 <p>
-                  <span class="bold">Your turn:</span> Build a new sentence or
-                  two with the words you chose.
-                  <em>Example: Nina overslept. Now she is ...</em>
+                  <span class="bold">Your turn:</span> What happens in the
+                  morning and what does Nina do? Use the words you chose.
+                  Example: <span class="italic">The ___ rings and Nina...</span>
                 </p>
                 <textarea
-                  id="l28-s1"
+                  id="l28-hw5-1"
                   class="test-textarea"
                   rows="2"
                   style="margin-top: 0"
@@ -611,34 +507,34 @@
               </div>
 
               <!-- 2 -->
-              <div class="match-card" data-answer="unpunctual|exhausted" hidden>
+              <div class="match-card" data-answer="in a rush" hidden>
                 <p class="match-text">
-                  Tom is never on time. Today he ran all the way to training,
-                  but he was still late. Now he is very tired.
+                  Tom got up very late. Now he is getting dressed fast so that
+                  he isn't late for school.
                 </p>
                 <div class="match-words">
                   <button type="button" class="match-word" aria-pressed="false">
-                    exhausted
+                    in advance
                   </button>
                   <button type="button" class="match-word" aria-pressed="false">
-                    to remind
+                    probably
                   </button>
                   <button type="button" class="match-word" aria-pressed="false">
-                    punctual
+                    enemy
                   </button>
                   <button type="button" class="match-word" aria-pressed="false">
-                    unpunctual
+                    in a rush
                   </button>
                   <button type="button" class="match-word" aria-pressed="false">
-                    to set off
+                    bright
                   </button>
                 </div>
                 <p>
-                  <span class="bold">Your turn:</span> What could Tom's coach
-                  say to him? Use at least one of the words you chose.
+                  <span class="bold">Your turn:</span> Use the words you chose
+                  to describe what Tom is doing.
                 </p>
                 <textarea
-                  id="l28-s2"
+                  id="l28-hw5-2"
                   class="test-textarea"
                   rows="2"
                   style="margin-top: 0"
@@ -647,34 +543,34 @@
               </div>
 
               <!-- 3 -->
-              <div class="match-card" data-answer="to postpone" hidden>
+              <div class="match-card" data-answer="in advance|decision" hidden>
                 <p class="match-text">
-                  It is raining heavily, so today's football match will be
-                  played next week.
+                  On Sunday, Lisa chooses what to wear on Monday, so she does
+                  not need to think about it in the morning.
                 </p>
                 <div class="match-words">
                   <button type="button" class="match-word" aria-pressed="false">
-                    alarm
+                    in a rush
                   </button>
                   <button type="button" class="match-word" aria-pressed="false">
-                    to postpone
+                    decision
                   </button>
                   <button type="button" class="match-word" aria-pressed="false">
-                    unpunctual
+                    enemy
                   </button>
                   <button type="button" class="match-word" aria-pressed="false">
-                    to set off
+                    in advance
                   </button>
                   <button type="button" class="match-word" aria-pressed="false">
-                    punctual
+                    snooze button
                   </button>
                 </div>
                 <p>
-                  <span class="bold">Your turn:</span> What message could the
-                  coach send to the team? Use the word you chose.
+                  <span class="bold">Your turn:</span> Use the words you chose
+                  to describe what Lisa does on Sunday.
                 </p>
                 <textarea
-                  id="l28-s3"
+                  id="l28-hw5-3"
                   class="test-textarea"
                   rows="2"
                   style="margin-top: 0"
@@ -683,35 +579,34 @@
               </div>
 
               <!-- 4 -->
-              <div class="match-card" data-answer="delay|to run late" hidden>
+              <div class="match-card" data-answer="bright|probably" hidden>
                 <p class="match-text">
-                  There are too many cars on the road, so our bus is very slow.
-                  We text our friends that we will arrive 30 minutes later than
-                  we planned.
+                  Max opens the curtains. The sun is very strong. He thinks it
+                  will be a warm day, but he is not 100% sure.
                 </p>
                 <div class="match-words">
                   <button type="button" class="match-word" aria-pressed="false">
-                    to run late
+                    bright
                   </button>
                   <button type="button" class="match-word" aria-pressed="false">
-                    punctual
+                    decision
                   </button>
                   <button type="button" class="match-word" aria-pressed="false">
-                    delay
+                    probably
                   </button>
                   <button type="button" class="match-word" aria-pressed="false">
-                    to postpone
+                    enemy
                   </button>
                   <button type="button" class="match-word" aria-pressed="false">
-                    to oversleep
+                    in a rush
                   </button>
                 </div>
                 <p>
-                  <span class="bold">Your turn:</span> What could they text
-                  their friends? Use the words you chose.
+                  <span class="bold">Your turn:</span> Use the words you chose
+                  to describe the sun and say what the weather will be like.
                 </p>
                 <textarea
-                  id="l28-s4"
+                  id="l28-hw5-4"
                   class="test-textarea"
                   rows="2"
                   style="margin-top: 0"
@@ -720,34 +615,34 @@
               </div>
 
               <!-- 5 -->
-              <div class="match-card" data-answer="to remind|alarm" hidden>
+              <div class="match-card" data-answer="enemy|decision" hidden>
                 <p class="match-text">
-                  Max sends his friend a message: "Don't forget to set your
-                  phone to wake you up at 6 if you don't want to miss our trip."
+                  In a movie, there's a person who wants to destroy the city,
+                  and the hero must choose: fight him or talk to him first.
                 </p>
                 <div class="match-words">
                   <button type="button" class="match-word" aria-pressed="false">
-                    to postpone
+                    snooze button
                   </button>
                   <button type="button" class="match-word" aria-pressed="false">
-                    to remind
+                    enemy
+                  </button>
+                  <button type="button" class="match-word" aria-pressed="false">
+                    bright
+                  </button>
+                  <button type="button" class="match-word" aria-pressed="false">
+                    decision
                   </button>
                   <button type="button" class="match-word" aria-pressed="false">
                     alarm
                   </button>
-                  <button type="button" class="match-word" aria-pressed="false">
-                    punctual
-                  </button>
-                  <button type="button" class="match-word" aria-pressed="false">
-                    delay
-                  </button>
                 </div>
                 <p>
-                  <span class="bold">Your turn:</span> What could Max's friend
-                  answer? Use at least one of the words you chose.
+                  <span class="bold">Your turn:</span> Use the words you chose
+                  to describe what the hero has to do.
                 </p>
                 <textarea
-                  id="l28-s5"
+                  id="l28-hw5-5"
                   class="test-textarea"
                   rows="2"
                   style="margin-top: 0"
@@ -755,80 +650,23 @@
                 ></textarea>
               </div>
 
-              <!-- 6 -->
-              <div class="match-card" data-answer="to set off|hurry" hidden>
-                <p class="match-text">
-                  The train leaves in 20 minutes, so we need to leave home right
-                  now and walk fast.
-                </p>
-                <div class="match-words">
-                  <button type="button" class="match-word" aria-pressed="false">
-                    to postpone
-                  </button>
-                  <button type="button" class="match-word" aria-pressed="false">
-                    hurry
-                  </button>
-                  <button type="button" class="match-word" aria-pressed="false">
-                    exhausted
-                  </button>
-                  <button type="button" class="match-word" aria-pressed="false">
-                    to set off
-                  </button>
-                  <button type="button" class="match-word" aria-pressed="false">
-                    to remind
-                  </button>
-                </div>
+              <!-- 6: translation -->
+              <div class="match-card match-translate" hidden>
                 <p>
-                  <span class="bold">Your turn:</span> Your friend is still
-                  having breakfast. What do you say? Use the words you chose.
+                  <span class="bold">How to say this in English?</span>
                 </p>
+                <ol lang="uk">
+                  <li>Сьогодні сонце було дуже яскраве.</li>
+                  <li>
+                    Вона не почула будильник, тому мусила снідати поспіхом.
+                  </li>
+                  <li>Краще прийняти рішення заздалегідь.</li>
+                </ol>
                 <textarea
-                  id="l28-s6"
+                  id="l28-tr"
                   class="test-textarea"
-                  rows="2"
-                  style="margin-top: 0"
-                  aria-label="Your sentences for situation 6"
-                ></textarea>
-              </div>
-
-              <!-- 7 -->
-              <div
-                class="match-card"
-                data-answer="punctual|to keep (someone) waiting"
-                hidden
-              >
-                <p class="match-text">
-                  Anna always arrives a few minutes early, so her friends never
-                  have to wait for her.
-                </p>
-                <div class="match-words">
-                  <button type="button" class="match-word" aria-pressed="false">
-                    unpunctual
-                  </button>
-                  <button type="button" class="match-word" aria-pressed="false">
-                    punctual
-                  </button>
-                  <button type="button" class="match-word" aria-pressed="false">
-                    exhausted
-                  </button>
-                  <button type="button" class="match-word" aria-pressed="false">
-                    to keep (someone) waiting
-                  </button>
-                  <button type="button" class="match-word" aria-pressed="false">
-                    to oversleep
-                  </button>
-                </div>
-                <p>
-                  <span class="bold">Your turn:</span> Describe Sam – a person
-                  who is the opposite of Anna. Use the words from this situation
-                  in a new way.
-                </p>
-                <textarea
-                  id="l28-s7"
-                  class="test-textarea"
-                  rows="2"
-                  style="margin-top: 0"
-                  aria-label="Your sentences for situation 7"
+                  rows="6"
+                  aria-label="Your translations"
                 ></textarea>
               </div>
 
@@ -867,7 +705,7 @@
       </section>
 
       <!-- 🌸 PART 2 -->
-      <section id="part-2" class="lesson-wrapper tab-content">
+      <section id="part-2" class="lesson-wrapper tab-content active show">
         <div class="lesson-block">
           <div class="lesson-content">
             <h3 id="g-block-1">1: Gerund or infinitive?</h3>
@@ -1603,7 +1441,7 @@ TEACHER KEY
     <script>
       (function () {
         var root = document.getElementById("l28-match");
-        var key = "lms_match_l28v3_" + location.pathname;
+        var key = "lms_match_l28v5_" + location.pathname;
         var all = function (q) {
           return [].slice.call(root.querySelectorAll(q));
         };
@@ -1632,9 +1470,11 @@ TEACHER KEY
           cards.forEach(function (c, i) {
             c.hidden = i !== n;
           });
-          cards[n]
-            .querySelector(".match-words")
-            .after(document.getElementById("match-check-row"));
+          var words = cards[n].querySelector(".match-words");
+          var row = document.getElementById("match-check-row");
+          // the translation step has no words to check
+          row.style.display = words ? "" : "none";
+          if (words) words.after(row);
           dots.forEach(function (d, i) {
             d.setAttribute("aria-current", String(i === n));
           });
