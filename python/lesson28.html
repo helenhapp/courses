@@ -388,13 +388,24 @@ print(plate)</code></pre>
             <details class="task" name="l28-a">
               <summary><h4>Завдання 1: метод start_deck</h4></summary>
               <div>
+                <p>
+                  Зараз програма знає тільки одну картку: першу зі списку.
+                  Створимо атрибут
+                  <span class="accent-string">self.remaining</span>, де
+                  зберігатимуться картки, які ще не практикували. Це буде копія
+                  колоди: з неї можна забирати картки, доки не залишиться
+                  жодної, а повний список
+                  <span class="accent-string">self.cards</span> залишиться
+                  збережений без змін – для наступного кола. Копію перемішуємо,
+                  щоб порядок щоразу був новий.
+                </p>
                 <ol>
                   <li>
                     Створи метод <span class="accent-string">start_deck</span>:
-                    він кладе в
-                    <span class="accent-string">self.remaining</span> копію
-                    <span class="accent-string">self.cards</span> і перемішує
-                    її.
+                    він зберігає копію
+                    <span class="accent-string">self.cards</span> в новий
+                    атрибут <span class="accent-string">self.remaining</span> і
+                    перемішує її.
                   </li>
                   <li>
                     Виклич
@@ -403,23 +414,12 @@ print(plate)</code></pre>
                   </li>
                   <li>
                     Тимчасово додай у метод
-                    <span class="accent-string">print(len(self.remaining))</span
-                    >.
+                    <span class="accent-string"
+                      >print(len(self.remaining))</span
+                    >
+                    для перевірки – після запуску в консолі має вивести цифру 3.
                   </li>
                 </ol>
-                <p>
-                  <span class="bold">Перевір:</span> після запуску в консолі є
-                  3.
-                </p>
-                <hr />
-                <details>
-                  <summary>💡 Підказка: AttributeError</summary>
-                  <p>
-                    Перевір, чи є <span class="accent-string">self.</span> перед
-                    назвою і чи виклик стоїть після
-                    <span class="accent-string">self.cards = cards</span>.
-                  </p>
-                </details>
               </div>
             </details>
 
@@ -427,12 +427,20 @@ print(plate)</code></pre>
             <details class="task" name="l28-a">
               <summary><h4>Завдання 2: кнопка Next</h4></summary>
               <div>
+                <p>
+                  Кнопка Next поки нічого не робить. Навчимо її брати наступну
+                  картку з тих, що залишилися, і показувати запитання. Взяту
+                  картку прибираємо зі списку, тому вона не повториться.
+                  Запам'ятовуємо її в
+                  <span class="accent-string">self.current_card</span> (поточна
+                  картка), щоб Flip знав, чию відповідь показувати.
+                </p>
                 <ol>
                   <li>
                     Створи метод <span class="accent-string">next_card</span>:
-                    забери картку з
-                    <span class="accent-string">self.remaining</span> у
-                    <span class="accent-string">self.current_card</span> і
+                    забери картку з кінця
+                    <span class="accent-string">self.remaining</span>, збережи
+                    її у <span class="accent-string">self.current_card</span> і
                     покажи її запитання.
                   </li>
                   <li>
@@ -443,7 +451,8 @@ print(plate)</code></pre>
                     Підключи метод до кнопки Next. У кінці
                     <span class="accent-string">start_deck</span> заміни
                     <span class="accent-string">print</span> на
-                    <span class="accent-string">self.next_card()</span>.
+                    <span class="accent-string">self.next_card()</span>
+                    (щоб...).
                   </li>
                 </ol>
                 <p>
@@ -456,10 +465,7 @@ print(plate)</code></pre>
                   <summary>
                     💡 Підказка: Flip після Next поводиться дивно
                   </summary>
-                  <p>
-                    Нова картка завжди починається із запитання. Яким тоді має
-                    бути <span class="accent-string">self.is_question</span>?
-                  </p>
+                  <p>Нова картка завжди починається із запитання...</p>
                 </details>
               </div>
             </details>
@@ -507,19 +513,23 @@ take_ticket([])</code></pre>
 
             <pre
               style="max-height: none"
-            ><code class="language-python">self.play_button.config(state=DISABLED)   # не натискається
-self.play_button.config(state=NORMAL)     # знову працює
-self.play_button.config(text="Pause")     # новий напис</code></pre>
+            ><code class="language-python">self.play_button.config(state=DISABLED) # не натискається
+self.play_button.config(state=NORMAL)   # знову працює
+self.play_button.config(text="Pause")   # новий напис</code></pre>
 
             <!-- Task 3 -->
             <details class="task" name="l28-a">
               <summary><h4>Завдання 3: кінець колоди</h4></summary>
               <div>
+                <p>
+                  Після останньої картки брати вже нічого, і програма видає
+                  помилку. Замість цього треба показати, що картки закінчилися.
+                  Перевертати тоді нічого, тому кнопку Flip вимикаємо, а на
+                  другій кнопці пишемо "Again", щоб можна було почати спочатку.
+                </p>
                 <ol>
                   <li>
-                    Щоб змінювати кнопки в інших методах, зроби їх атрибутами:
-                    <span class="accent-string">self.flip_button</span> та
-                    <span class="accent-string">self.next_button</span>.
+                    Щоб змінювати кнопки в інших методах, зроби їх атрибутами.
                   </li>
                   <li>
                     На початку <span class="accent-string">next_card</span>:
@@ -532,31 +542,22 @@ self.play_button.config(text="Pause")     # новий напис</code></pre>
                   зʼявляється повідомлення, Flip не натискається, на другій
                   кнопці написано Again.
                 </p>
-                <hr />
-                <details>
-                  <summary>💡 Підказка: як вимкнути кнопку</summary>
-                  <pre
-                    style="max-height: none"
-                  ><code class="language-python">button.config(state=DISABLED)</code></pre>
-                </details>
-                <details>
-                  <summary>💡 Підказка: помилка залишилася</summary>
-                  <p>
-                    Чи є <span class="accent-string">return</span> перед рядком
-                    із <span class="accent-string">pop()</span>?
-                  </p>
-                </details>
               </div>
             </details>
 
             <h4>🧩 Атрибут-прапорець</h4>
 
             <p>
-              Кнопка одна, а робити вона може різне. Щоб метод знав, що
-              відбувається зараз, стан записують в атрибут зі значенням
+              Кнопка Next одна, а робити вона має дві різні речі: або показувати
+              наступну картку, або починати тренування спочатку.
+            </p>
+
+            <p>
+              Щоб метод знав, що саме відбувається зараз, поточний стан програми
+              записують в атрибут зі значенням
               <span class="accent-string">True</span> або
-              <span class="accent-string">False</span>. Так уже працює
-              <span class="accent-string">self.is_question</span>.
+              <span class="accent-string">False</span> (так вже працює
+              <span class="accent-string">self.is_question</span>).
             </p>
 
             <pre
@@ -578,18 +579,29 @@ self.play_button.config(text="Pause")     # новий напис</code></pre>
             <details class="task" name="l28-a">
               <summary><h4>Завдання 4: кнопка Again</h4></summary>
               <div>
+                <p>
+                  На кнопці вже написано "Again", але вона ще не починає нове
+                  коло. Та сама кнопка має дві дії: показати наступну картку або
+                  почати заново. Щоб програма знала, яку дію вибрати,
+                  запам'ятовуємо, чи картки вже закінчилися (<span
+                    class="accent-string"
+                    >True</span
+                  >), чи тренування ще триває (<span class="accent-string"
+                    >False</span
+                  >, тобто не закінчилися).
+                </p>
                 <ol>
                   <li>
                     Додай атрибут
                     <span class="accent-string">self.finished</span>: у
                     <span class="accent-string">start_deck</span> він
                     <span class="accent-string">False</span>, а коли картки
-                    закінчилися, <span class="accent-string">True</span>.
+                    закінчилися, стає <span class="accent-string">True</span>.
                   </li>
                   <li>
                     На початку <span class="accent-string">next_card</span>:
                     якщо <span class="accent-string">self.finished</span>, почни
-                    колоду заново і заверши метод.
+                    колоду заново (онови копію) і заверши метод.
                   </li>
                   <li>
                     У <span class="accent-string">start_deck</span> поверни
@@ -597,17 +609,13 @@ self.play_button.config(text="Pause")     # новий напис</code></pre>
                   </li>
                 </ol>
                 <p>
-                  <span class="bold">Перевір:</span> після Again знову є три
-                  картки, Flip працює, на кнопці написано Next. Пройди колоду
-                  двічі.
+                  <span class="bold">Перевір:</span> після натискання Again
+                  знову є три картки, Flip працює, на кнопці написано Next.
+                  Пройди колоду двічі.
                 </p>
+
                 <hr />
-                <details>
-                  <summary>💡 Підказка: який стан у ввімкненої кнопки</summary>
-                  <pre
-                    style="max-height: none"
-                  ><code class="language-python">button.config(state=NORMAL)</code></pre>
-                </details>
+
                 <details>
                   <summary>
                     💡 Підказка: після Again кнопки не змінилися
@@ -692,6 +700,11 @@ Student("Макс").introduce()</code></pre>
             <details class="task" name="l28-b">
               <summary><h4>Завдання 5: кольори</h4></summary>
               <div>
+                <p>
+                  Зараз запитання і відповідь виглядають однаково, і їх легко
+                  сплутати. Різні кольори одразу показують, який бік картки
+                  перед тобою і чи закінчилася колода.
+                </p>
                 <ol>
                   <li>
                     Зроби так, щоб запитання, відповідь і кінець колоди мали
@@ -776,6 +789,11 @@ ValueError: Вік не може бути від'ємним</code></pre>
             <details class="task" name="l28-b">
               <summary><h4>Завдання 6: мінімум два варіанти</h4></summary>
               <div>
+                <p>
+                  Якщо випадково створити картку з одним варіантом, вибирати
+                  буде нічого. Нехай програма одразу повідомить про таку
+                  помилку, щоб її можна було виправити.
+                </p>
                 <ol>
                   <li>
                     В
@@ -829,6 +847,13 @@ ValueError: Вік не може бути від'ємним</code></pre>
             <details class="task" name="l28-b">
               <summary><h4>Завдання 7: налаштування вікна в класі</h4></summary>
               <div>
+                <p>
+                  Назва й розмір вікна стосуються самого застосунку, тому
+                  перенесемо їх у
+                  <span class="accent-string">FlashcardApp</span>. Тоді все про
+                  вигляд буде в одному місці, а
+                  <span class="accent-string">main()</span> стане коротшою.
+                </p>
                 <ol>
                   <li>
                     В <span class="accent-string">__init__</span> запиши
@@ -913,6 +938,10 @@ background.place(x=0, y=0, relwidth=1, relheight=1)</code></pre>
             <details class="task" name="l28-b">
               <summary><h4>Завдання 8: фон</h4></summary>
               <div>
+                <p>
+                  Додамо картинку позаду картки та кнопок, щоб застосунок
+                  виглядав так, як тобі подобається.
+                </p>
                 <ol>
                   <li>
                     Збережи картинку поруч із файлом програми (права кнопка
